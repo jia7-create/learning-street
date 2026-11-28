@@ -509,8 +509,29 @@ export function FigmaStreetScene({
   viewBox?: string;
 }) {
   const [paused, setPaused] = React.useState(false);
+  const [residentGreeting, setResidentGreeting] = React.useState<{
+    x: number;
+    y: number;
+    text: string;
+  } | null>(null);
   const hopKidRef = React.useRef<SVGGElement | null>(null);
   const hopStoneRef = React.useRef<SVGGElement | null>(null);
+  const greetingTimerRef = React.useRef<number | null>(null);
+
+  const triggerResidentInteraction = (x: number, y: number, text: string) => {
+    setResidentGreeting({ x, y, text });
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("ls-ambient-cue", { detail: { cue: "wave" } })
+      );
+      if (greetingTimerRef.current) {
+        window.clearTimeout(greetingTimerRef.current);
+      }
+      greetingTimerRef.current = window.setTimeout(() => {
+        setResidentGreeting(null);
+      }, 2800);
+    }
+  };
 
   React.useEffect(() => {
     const onVis = () => setPaused(document.hidden);
@@ -1028,27 +1049,38 @@ export function FigmaStreetScene({
           ================================================================= */}
 
       {/* 3A. Two Aunties Chatting Outside the Veranda (x: 495..538, y: 525..538) */}
-      <StreetResidentSvg
-        id="ls-aunty-chat-1"
-        className="ls-char-talk"
-        x={495}
-        y={525}
-        scale={1.32}
-        kind="aunty"
-        outfitColor="#2b9d8f"
-        sareePalluColor="#f7c948"
-      />
-      <StreetResidentSvg
-        id="ls-aunty-chat-2"
-        className="ls-char-talk ls-char-b"
-        x={534}
-        y={536}
-        scale={1.32}
-        flipped
-        kind="aunty"
-        outfitColor="#8e44ad"
-        sareePalluColor="#f7c948"
-      />
+      <g
+        style={{ cursor: "pointer" }}
+        onClick={() =>
+          triggerResidentInteraction(
+            515,
+            458,
+            "Namaste beta! Going to the Maths or Biology House?"
+          )
+        }
+      >
+        <StreetResidentSvg
+          id="ls-aunty-chat-1"
+          className="ls-char-talk"
+          x={495}
+          y={525}
+          scale={1.32}
+          kind="aunty"
+          outfitColor="#2b9d8f"
+          sareePalluColor="#f7c948"
+        />
+        <StreetResidentSvg
+          id="ls-aunty-chat-2"
+          className="ls-char-talk ls-char-b"
+          x={534}
+          y={536}
+          scale={1.32}
+          flipped
+          kind="aunty"
+          outfitColor="#8e44ad"
+          sareePalluColor="#f7c948"
+        />
+      </g>
 
       {/* 3B. Uncle Watering Potted Plants Outside Lower House Doorstep (x: 682, y: 1094) */}
       <g className="ls-water-drops">
@@ -1063,34 +1095,45 @@ export function FigmaStreetScene({
           />
         ))}
       </g>
-      <StreetResidentSvg
-        id="ls-uncle-watering"
-        className="ls-char-water"
-        x={682}
-        y={1094}
-        scale={1.32}
-        kind="uncle"
-        outfitColor="#fff8e7"
-        pantsColor="#d7ccc8"
-        handProp={
-          <>
-            <rect
-              x="7"
-              y="-20"
-              width="9"
-              height="7"
-              rx="1.5"
-              fill="#4db6ac"
-            />
-            <path
-              d="M16 -17 L22 -22"
-              stroke="#4db6ac"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-          </>
+      <g
+        style={{ cursor: "pointer" }}
+        onClick={() =>
+          triggerResidentInteraction(
+            682,
+            1026,
+            "Watering the roots! Every strong concept starts at the roots."
+          )
         }
-      />
+      >
+        <StreetResidentSvg
+          id="ls-uncle-watering"
+          className="ls-char-water"
+          x={682}
+          y={1094}
+          scale={1.32}
+          kind="uncle"
+          outfitColor="#fff8e7"
+          pantsColor="#d7ccc8"
+          handProp={
+            <>
+              <rect
+                x="7"
+                y="-20"
+                width="9"
+                height="7"
+                rx="1.5"
+                fill="#4db6ac"
+              />
+              <path
+                d="M16 -17 L22 -22"
+                stroke="#4db6ac"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+            </>
+          }
+        />
+      </g>
 
       {/* 3C. Child Running Along the 30° Street Pathway (Between Houses & Courtyard) */}
       <StreetResidentSvg
@@ -1103,16 +1146,27 @@ export function FigmaStreetScene({
       />
 
       {/* 3D. Passing Bicycle Rider Along the 30° Lower Avenue + Waving Doorway Neighbour */}
-      <StreetResidentSvg
-        id="ls-neighbour-waving"
-        className="ls-char-wave"
-        x={634}
-        y={452}
-        scale={1.25}
-        kind="aunty"
-        outfitColor="#d84315"
-        sareePalluColor="#ffe082"
-      />
+      <g
+        style={{ cursor: "pointer" }}
+        onClick={() =>
+          triggerResidentInteraction(
+            634,
+            386,
+            "All the best with your street revision today!"
+          )
+        }
+      >
+        <StreetResidentSvg
+          id="ls-neighbour-waving"
+          className="ls-char-wave"
+          x={634}
+          y={452}
+          scale={1.25}
+          kind="aunty"
+          outfitColor="#d84315"
+          sareePalluColor="#ffe082"
+        />
+      </g>
 
       <g className="ls-street-bicycle">
         <g transform="scale(1.22) scaleX(-1)">
@@ -1182,6 +1236,67 @@ export function FigmaStreetScene({
           pantsColor="#2c3e50"
         />
       </g>
+
+      {/* =================================================================
+          LAYER 5 (STAGE 6): AI AUNTY CAFÉ CORNER PRESENCE & RESIDENT SPEECH BUBBLES
+          (Right at the street café tables: x: 865, y: 1125)
+          ================================================================= */}
+      {/* Warm Chai Steam Rising from AI Aunty's Café Tables */}
+      {[0.2, 1.8].map((delay, idx) => (
+        <circle
+          key={`cafe-steam-${idx}`}
+          cx={815 + idx * 125}
+          cy={1135}
+          r="4.5"
+          fill="#ffffff"
+          className="ls-env-steam"
+          style={{ animationDelay: `-${delay}s` }}
+        />
+      ))}
+
+      {/* Subtle Welcoming Ring Around AI Aunty at Her Street Café Corner (x: 868, y: 1138) */}
+      <ellipse
+        cx="868"
+        cy="1158"
+        rx="34"
+        ry="14"
+        fill="none"
+        stroke="#f48fb1"
+        strokeWidth="3"
+        strokeDasharray="6 4"
+        className="ls-env-lamp"
+      />
+
+      {/* Contextual Resident Speech Bubble When a Neighbour Is Tapped */}
+      {residentGreeting && (
+        <g
+          transform={`translate(${residentGreeting.x}, ${residentGreeting.y})`}
+          style={{ pointerEvents: "none" }}
+        >
+          <rect
+            x="-155"
+            y="-34"
+            width="310"
+            height="32"
+            rx="16"
+            fill="#0f1014"
+            stroke="#ffffff"
+            strokeWidth="2"
+          />
+          <polygon points="-6,-2 6,-2 0,7" fill="#0f1014" />
+          <text
+            x="0"
+            y="-14"
+            textAnchor="middle"
+            fill="#ffffff"
+            fontFamily="'DM Sans', sans-serif"
+            fontSize="13"
+            fontWeight="700"
+          >
+            {residentGreeting.text}
+          </text>
+        </g>
+      )}
     </svg>
   );
 }

@@ -4,7 +4,6 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { StreetShell } from "@/components/StreetShell";
-import { StreetAudioController } from "@/components/StreetAudioController";
 import {
   FigmaStreetScene,
   FigmaHouseArt,
@@ -245,9 +244,6 @@ export default function Hub() {
 
           {/* Central & Right: Large Colourful Isometric Neighbourhood with Interactive Labelled Houses */}
           <div className="ls-hub-street-stage">
-            {/* Stage 5: Accessible Ambient Audio & Soundscape Controller */}
-            <StreetAudioController />
-
             <div className="ls-hub-street-artwork">
               <FigmaStreetScene />
             </div>
@@ -313,6 +309,44 @@ export default function Hub() {
               <span>Let&apos;s Revise!</span>
               <span aria-hidden="true" style={{ fontSize: 22 }}>
                 →
+              </span>
+            </Link>
+
+            {/* AI Aunty Living Street Presence Right at Her Neighbourhood Café Tables */}
+            <Link
+              href="/ai-screen"
+              className="ls-house-hotspot"
+              onClick={() => {
+                if (typeof window !== "undefined") {
+                  window.dispatchEvent(
+                    new CustomEvent("ls-ambient-cue", {
+                      detail: { cue: "wave" },
+                    })
+                  );
+                }
+              }}
+              style={{
+                top: "65%",
+                right: "8%",
+                backgroundColor: "var(--ls-pink-soft)",
+                color: "var(--ls-pink-ink)",
+                border: "1.5px solid var(--ls-ink)",
+              }}
+              title="Tap AI Aunty at the street café corner for step-by-step explanations!"
+            >
+              <div>
+                <span style={{ display: "block", lineHeight: 1.15 }}>
+                  👩‍🏫 AI Aunty&apos;s Corner
+                </span>
+                <span
+                  className="ls-house-hotspot-sub"
+                  style={{ color: "var(--ls-pink-ink)" }}
+                >
+                  Ask a Doubt • Café Table
+                </span>
+              </div>
+              <span className="ls-house-hotspot-arrow" aria-hidden="true">
+                ›
               </span>
             </Link>
 

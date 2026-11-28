@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 interface AudioVolumes {
   ambience: number;
@@ -10,12 +11,15 @@ interface AudioVolumes {
 const STORAGE_KEY = "learning-street-audio-vol-v1";
 
 /**
- * STAGE 5: Layered Procedural Web Audio Soundscape & Accessible Controls
+ * STAGE 5 & 6: Top-Bar Ambient Soundscape & Accessible Audio Controls
+ * - Lives cleanly in the top header bar.
  * - Never autoplays before explicit user interaction.
- * - Provides separate Street Ambience and Interaction Effects volume sliders.
- * - Automatically pauses when browser tab is inactive or when leaving the street (/hub unmount).
+ * - Provides separate Street Ambience and Interaction Effects volume sliders in a clean dropdown popover.
+ * - Automatically pauses street ambience when leaving /hub or when browser tab is inactive.
  */
 export function StreetAudioController() {
+  const pathname = usePathname();
+  const isStreetHome = pathname === "/hub" || pathname === "/";
   const [soundOn, setSoundOn] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [vol, setVol] = useState<AudioVolumes>({ ambience: 0.55, effects: 0.7 });
@@ -25,7 +29,18 @@ export function StreetAudioController() {
   const fxGainRef = useRef<GainNode | null>(null);
   const noiseBufRef = useRef<AudioBuffer | null>(null);
   const soundOnRef = useRef(false);
+  const isStreetHomeRef = useRef(isStreetHome);
   const timersRef = useRef<number[]>([]);
+
+  useEffect(() => {
+    isStreetHomeRef.current = isStreetHome;
+    if (ambGainRef.current && fxGainRef.current) {
+      // Mute continuous street crowd/cowbell ambience on non-street pages while keeping interaction effects available
+      ambGainRef.current.gain.value =
+        soundOn && isStreetHome ? vol.ambience * 0.75 : 0;
+      fxGainRef.current.gain.value = soundOn ? vol.effects : 0;
+    }
+  }, [isStreetHome, soundOn, vol]);
 
   useEffect(() => {
     try {
@@ -46,7 +61,8 @@ export function StreetAudioController() {
   useEffect(() => {
     soundOnRef.current = soundOn;
     if (ambGainRef.current && fxGainRef.current) {
-      ambGainRef.current.gain.value = soundOn ? vol.ambience * 0.75 : 0;
+      ambGainRef.current.gain.value =
+        soundOn && isStreetHomeRef.current ? vol.ambience * 0.75 : 0;
       fxGainRef.current.gain.value = soundOn ? vol.effects : 0;
     }
   }, [soundOn, vol]);
@@ -69,22 +85,20 @@ export function StreetAudioController() {
     const ctx = new AudioCtx();
     const ambGain = ctx.createGain();
     const fxGain = ctx.createGain();
-    ambGain.gain.value = vol.ambience * 0.75;
+    ambGain.gain.value = isStreetHomeRef.current ? vol.ambience * 0.75 : 0;
     fxGain.gain.value = vol.effects;
     ambGain.connect(ctx.destination);
     fxGain.connect(ctx.destination);
 
-    // 2-second white/pink noise buffer for breeze, leaves, stone landings, and indistinct distant chatter
     const noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     const data = noiseBuf.getChannelData(0);
     for (let i = 0; i < data.length; i++) {
       data[i] = Math.random() * 2 - 1;
     }
 
-    // Continuous subtle background street murmur & warm afternoon breeze LFO filters
     const murmurBands: [number, number][] = [
-      [310, 0.055], // Indistinct distant neighbour chatter warmth
-      [720, 0.032], // Soft afternoon street hum
+      [310, 0.055],
+      [720, 0.032],
     ];
     murmurBands.forEach(([freq, gainVal], idx) => {
       const src = ctx.createBufferSource();
@@ -128,6 +142,7 @@ export function StreetAudioController() {
     const target = dest === "amb" ? ambGainRef.current : fxGainRef.current;
     if (!ctx || !target || !soundOnRef.current || ctx.state !== "running")
       return;
+    if (dest === "amb" && !isStreetHomeRef.current) return;
 
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
@@ -164,6 +179,7 @@ export function StreetAudioController() {
       ctx.state !== "running"
     )
       return;
+    if (dest === "amb" && !isStreetHomeRef.current) return;
 
     const src = ctx.createBufferSource();
     const filter = ctx.createBiquadFilter();
@@ -181,9 +197,17 @@ export function StreetAudioController() {
     src.stop(t0 + durSec);
   };
 
-  // Sound Effects Catalog
   const playSoundCue = (
-    cue: "bird" | "cowbell" | "bikebell" | "leaves" | "stone" | "hop" | "chime" | "door"
+    cue:
+      | "bird"
+      | "cowbell"
+      | "bikebell"
+      | "leaves"
+      | "stone"
+      | "hop"
+      | "chime"
+      | "door"
+      | "wave"
   ) => {
     if (!soundOnRef.current || document.hidden) return;
     switch (cue) {
@@ -211,7 +235,7 @@ export function StreetAudioController() {
       }
       case "bikebell": {
         [0, 0.16, 0.32].forEach((t) =>
-          playTone(2050, t, 0.26, "sine", 0.055, "fx")
+          playTone(2050, t, 0.26, "sine", 0.05, "amb")
         );
         break;
       }
@@ -220,11 +244,11 @@ export function StreetAudioController() {
         break;
       }
       case "stone": {
-        playFilteredNoise(0, 0.075, 680, "lowpass", 0.24, "fx");
+        playFilteredNoise(0, 0.075, 680, "lowpass", 0.22, "fx");
         break;
       }
       case "hop": {
-        playFilteredNoise(0, 0.055, 420, "lowpass", 0.11, "fx");
+        playFilteredNoise(0, 0.055, 420, "lowpass", 0.1, "fx");
         break;
       }
       case "chime": {
@@ -238,10 +262,15 @@ export function StreetAudioController() {
         playTone(440, 0.05, 0.28, "triangle", 0.07, "fx", 660);
         break;
       }
+      case "wave": {
+        [659.25, 880].forEach((f, idx) =>
+          playTone(f, idx * 0.09, 0.28, "sine", 0.055, "fx")
+        );
+        break;
+      }
     }
   };
 
-  // Set up randomized ambient loops, visibility handler, and hopscotch / house event listeners
   useEffect(() => {
     const scheduleRandom = (
       cue: "bird" | "cowbell" | "leaves" | "bikebell",
@@ -270,7 +299,8 @@ export function StreetAudioController() {
         detail?.cue === "stone" ||
         detail?.cue === "chime" ||
         detail?.cue === "hop" ||
-        detail?.cue === "door"
+        detail?.cue === "door" ||
+        detail?.cue === "wave"
       ) {
         playSoundCue(detail.cue);
       }
@@ -308,7 +338,7 @@ export function StreetAudioController() {
     setSoundOn(nextState);
     if (nextState) {
       ctx.resume();
-      setTimeout(() => playSoundCue("bird"), 180);
+      setTimeout(() => playSoundCue("bird"), 160);
     } else {
       ctx.suspend();
     }
@@ -317,19 +347,15 @@ export function StreetAudioController() {
   return (
     <div
       style={{
-        position: "absolute",
-        top: 12,
-        right: 12,
-        zIndex: 12,
-        display: "flex",
+        position: "relative",
+        display: "inline-flex",
         alignItems: "center",
-        gap: 8,
-        padding: "6px 10px",
+        gap: 6,
+        padding: "3px 6px",
         borderRadius: 999,
-        backgroundColor: "rgba(255, 255, 255, 0.94)",
+        backgroundColor: "#ffffff",
         border: "1.5px solid var(--ls-ink)",
-        boxShadow: "0 8px 24px rgba(15, 23, 42, 0.12)",
-        backdropFilter: "blur(8px)",
+        flexShrink: 0,
       }}
       role="region"
       aria-label="Neighbourhood Ambient Audio Controls"
@@ -341,20 +367,21 @@ export function StreetAudioController() {
         style={{
           display: "inline-flex",
           alignItems: "center",
-          gap: 6,
-          padding: "5px 12px",
+          gap: 5,
+          padding: "5px 11px",
           borderRadius: 999,
           border: "none",
           backgroundColor: soundOn ? "var(--ls-mint)" : "var(--ls-ink)",
           color: soundOn ? "var(--ls-mint-ink)" : "#ffffff",
-          fontSize: 12,
+          fontSize: 11.5,
           fontWeight: 800,
           cursor: "pointer",
+          whiteSpace: "nowrap",
           transition: "all 0.16s ease",
         }}
       >
         <span aria-hidden="true">{soundOn ? "🔊" : "🔇"}</span>
-        <span>{soundOn ? "Street Sound On" : "Street Sound Off"}</span>
+        <span>{soundOn ? "Street Sound On" : "Sound Off"}</span>
       </button>
 
       <button
@@ -366,30 +393,74 @@ export function StreetAudioController() {
           padding: "4px 8px",
           borderRadius: 999,
           border: "1px solid var(--ls-line)",
-          backgroundColor: "#ffffff",
+          backgroundColor: expanded ? "var(--ls-blue)" : "#ffffff",
           color: "var(--ls-ink)",
           fontSize: 11,
           fontWeight: 700,
           cursor: "pointer",
+          whiteSpace: "nowrap",
         }}
       >
-        {expanded ? "Hide Mixer" : "Mixer 🎚️"}
+        Mixer 🎚️
       </button>
 
       {expanded && (
         <div
           style={{
+            position: "absolute",
+            top: "calc(100% + 8px)",
+            right: 0,
+            zIndex: 95,
+            backgroundColor: "#ffffff",
+            border: "1.5px solid var(--ls-ink)",
+            borderRadius: 16,
+            boxShadow: "var(--ls-shadow-md)",
+            padding: "12px 14px",
             display: "flex",
-            alignItems: "center",
-            gap: 12,
-            padding: "0 8px",
-            fontSize: 11,
+            flexDirection: "column",
+            gap: 10,
+            minWidth: 210,
+            fontSize: 11.5,
             fontWeight: 700,
             color: "var(--ls-ink)",
           }}
         >
-          <label style={{ display: "flex", alignItems: "center", gap: 5 }}>
-            <span>Street</span>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              borderBottom: "1px solid var(--ls-line)",
+              paddingBottom: 6,
+            }}
+          >
+            <span className="ls-eyebrow" style={{ fontSize: 10 }}>
+              🎚️ STREET AUDIO MIXER
+            </span>
+            <button
+              type="button"
+              onClick={() => setExpanded(false)}
+              style={{
+                border: "none",
+                background: "transparent",
+                fontSize: 12,
+                fontWeight: 800,
+                cursor: "pointer",
+              }}
+            >
+              ✕
+            </button>
+          </div>
+
+          <label
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 10,
+            }}
+          >
+            <span>Street Ambience</span>
             <input
               type="range"
               min="0"
@@ -400,12 +471,19 @@ export function StreetAudioController() {
                 saveVol({ ...vol, ambience: Number(e.target.value) })
               }
               aria-label="Street ambience volume"
-              style={{ width: 64, accentColor: "var(--ls-ink)" }}
+              style={{ width: 95, accentColor: "var(--ls-ink)" }}
             />
           </label>
 
-          <label style={{ display: "flex", alignItems: "center", gap: 5 }}>
-            <span>Effects</span>
+          <label
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 10,
+            }}
+          >
+            <span>Sound Effects</span>
             <input
               type="range"
               min="0"
@@ -416,7 +494,7 @@ export function StreetAudioController() {
                 saveVol({ ...vol, effects: Number(e.target.value) })
               }
               aria-label="Interaction effects volume"
-              style={{ width: 64, accentColor: "var(--ls-ink)" }}
+              style={{ width: 95, accentColor: "var(--ls-ink)" }}
             />
           </label>
         </div>

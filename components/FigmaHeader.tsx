@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLearning } from "@/components/LearningProvider";
 import { getSubjectsForClass } from "@/lib/curriculum";
+import { StreetAudioController } from "@/components/StreetAudioController";
 
 export function FigmaHeader({
   backHref,
@@ -256,8 +257,10 @@ export function FigmaHeader({
         )}
       </div>
 
-      {/* Right: Figma Navigation Links, Prominent Pill Buttons & Resident Profile */}
+      {/* Right: Top Audio Mixer + Figma Navigation Links, Prominent Pill Buttons & Resident Profile */}
       <div className="ls-header-right">
+        <StreetAudioController />
+
         <Link
           href="/saa-boo-three"
           className={`ls-nav-link ${pathname === "/saa-boo-three" ? "is-active" : ""}`}
