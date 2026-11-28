@@ -928,6 +928,189 @@
   }
 }
 
+/* ==========================================================================
+   STAGE 2 — LIVING NEIGHBOURHOOD ENVIRONMENTAL ANIMATIONS
+   (Clouds, Birds, Swaying Trees & Plants, Glowing Windows, Curtains, Steam)
+   ========================================================================== */
+.ls-living-svg.ls-scene-paused * {
+  animation-play-state: paused !important;
+}
+
+/* 1. Drifting Clouds */
+@keyframes ls-cloud-drift {
+  0% {
+    transform: translateX(-280px);
+  }
+  100% {
+    transform: translateX(1320px);
+  }
+}
+.ls-env-cloud {
+  animation: ls-cloud-drift 110s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+.ls-env-cloud-slow {
+  animation-duration: 145s;
+}
+.ls-env-cloud-fast {
+  animation-duration: 85s;
+}
+
+/* 2. Flying Birds with Wing Flap */
+@keyframes ls-bird-flight {
+  0% {
+    transform: translate(-120px, 140px) scale(0.9);
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.85;
+  }
+  92% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(1240px, -60px) scale(1.05);
+    opacity: 0;
+  }
+}
+@keyframes ls-bird-flap {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.22);
+  }
+}
+.ls-env-bird {
+  animation: ls-bird-flight 32s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+.ls-env-bird-wing {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ls-bird-flap 0.48s ease-in-out infinite;
+}
+
+/* 3. Swaying Trees, Canopy Leaves & Potted Plants */
+@keyframes ls-tree-sway {
+  0%, 100% {
+    transform: rotate(-2.2deg) skewX(-1deg);
+  }
+  50% {
+    transform: rotate(2.4deg) skewX(1.2deg);
+  }
+}
+@keyframes ls-plant-sway {
+  0%, 100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.8deg);
+  }
+}
+.ls-env-tree {
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+  animation: ls-tree-sway 5.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.ls-env-plant {
+  transform-box: fill-box;
+  transform-origin: 50% 95%;
+  animation: ls-plant-sway 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 4. Glowing Windows & Streetlamp Halo */
+@keyframes ls-window-glow {
+  0%, 48%, 100% {
+    opacity: 0.08;
+  }
+  62%, 86% {
+    opacity: 0.78;
+  }
+}
+@keyframes ls-lamp-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.08);
+  }
+}
+.ls-env-window {
+  animation: ls-window-glow 13s ease-in-out infinite;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.ls-env-lamp {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ls-lamp-pulse 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 5. Breeze Curtains & Kite Tails */
+@keyframes ls-curtain-flutter {
+  0%, 100% {
+    transform: skewY(0deg) translateX(0px);
+  }
+  45% {
+    transform: skewY(-5deg) translateX(3.5px);
+  }
+  75% {
+    transform: skewY(2deg) translateX(1.5px);
+  }
+}
+.ls-env-curtain {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: ls-curtain-flutter 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 6. Rising Chai / Vendor Cart Steam & Chimney Wisps */
+@keyframes ls-steam-rise {
+  0% {
+    transform: translate(0px, 0px) scale(0.55);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(12px, -42px) scale(1.65);
+    opacity: 0;
+  }
+}
+.ls-env-steam {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ls-steam-rise 4.4s ease-out infinite;
+  pointer-events: none;
+}
+
+/* 7. Rotating Interior Ceiling Fan Silhouette */
+@keyframes ls-fan-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.ls-env-fan {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ls-fan-spin 1.4s linear infinite;
+  pointer-events: none;
+}
+
+
 .ls-aunty-banner {
   border-radius: 26px;
   background-color: var(--ls-pink-soft);

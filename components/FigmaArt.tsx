@@ -332,6 +332,8 @@ export function FigmaSubjectMotifBadge({
 
 /**
  * Full isometric Learning Street scene (3 houses + kites + Snake & Ladder + Checkers + Hopscotch + School Bus)
+ * Stage 2: Enriched with Living Neighbourhood Environmental Animations
+ * (Drifting clouds, flocking birds, swaying tree canopies & potted plants, glowing windows, fluttering curtains, rotating ceiling fan, and rising chai steam)
  */
 export function FigmaStreetScene({
   className = "",
@@ -342,18 +344,266 @@ export function FigmaStreetScene({
   style?: React.CSSProperties;
   viewBox?: string;
 }) {
+  const [paused, setPaused] = React.useState(false);
+
+  React.useEffect(() => {
+    const onVis = () => setPaused(document.hidden);
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
   return (
     <svg
       viewBox={viewBox}
-      className={className}
+      className={`ls-living-svg ${paused ? "ls-scene-paused" : ""} ${className}`}
       style={{ width: "100%", height: "100%", display: "block", ...style }}
-      aria-label="Learning Street isometric village"
+      aria-label="Learning Street living isometric Indian neighbourhood"
     >
+      <defs>
+        <radialGradient id="ls-win-warm" cx="50%" cy="50%" r="65%">
+          <stop offset="0%" stopColor="#fff3b0" stopOpacity="0.95" />
+          <stop offset="65%" stopColor="#ffd166" stopOpacity="0.75" />
+          <stop offset="100%" stopColor="#f4a261" stopOpacity="0.1" />
+        </radialGradient>
+        <radialGradient id="ls-lamp-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#ffe57f" stopOpacity="0.9" />
+          <stop offset="60%" stopColor="#ffd166" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#ffd166" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      {/* LAYER 1: Original Isometric Learning Street Base Artwork */}
       <image
         href="/figma/assets/ai-screen-img-0.png"
         width="1200"
         height="1697"
       />
+
+      {/* =================================================================
+          LAYER 2 (STAGE 2): ENVIRONMENTAL ANIMATIONS
+          ================================================================= */}
+
+      {/* 2A. Drifting Sky Clouds */}
+      <g className="ls-env-cloud" style={{ animationDelay: "-18s" }} opacity="0.78">
+        <ellipse cx="140" cy="115" rx="68" ry="20" fill="#ffffff" />
+        <ellipse cx="172" cy="102" rx="42" ry="18" fill="#ffffff" />
+        <ellipse cx="110" cy="120" rx="36" ry="14" fill="#ffffff" />
+      </g>
+      <g
+        className="ls-env-cloud ls-env-cloud-slow"
+        style={{ animationDelay: "-75s" }}
+        opacity="0.68"
+      >
+        <ellipse cx="220" cy="195" rx="82" ry="22" fill="#ffffff" />
+        <ellipse cx="258" cy="180" rx="48" ry="20" fill="#ffffff" />
+      </g>
+      <g
+        className="ls-env-cloud ls-env-cloud-fast"
+        style={{ animationDelay: "-42s" }}
+        opacity="0.72"
+      >
+        <ellipse cx="90" cy="270" rx="54" ry="15" fill="#ffffff" />
+        <ellipse cx="118" cy="260" rx="32" ry="14" fill="#ffffff" />
+      </g>
+
+      {/* 2B. Swaying Tree Canopies & Rustling Potted Plants */}
+      {/* Top-Left Neem/Banyan Tree Foliage Overlay (x: 215..365, y: 265..430) */}
+      <g className="ls-env-tree" style={{ animationDelay: "-0.8s" }}>
+        <circle cx="285" cy="335" r="46" fill="#7cb342" opacity="0.38" />
+        <circle cx="248" cy="360" r="34" fill="#8bc34a" opacity="0.42" />
+        <circle cx="322" cy="355" r="36" fill="#689f38" opacity="0.35" />
+        <circle cx="275" cy="302" r="28" fill="#9ccc65" opacity="0.45" />
+      </g>
+
+      {/* Bottom-Right Courtyard Mango Tree Foliage Overlay (x: 885..1065, y: 720..955) */}
+      <g
+        className="ls-env-tree"
+        style={{ animationDuration: "6.4s", animationDelay: "-2.6s" }}
+      >
+        <circle cx="968" cy="815" r="56" fill="#689f38" opacity="0.36" />
+        <circle cx="922" cy="785" r="40" fill="#8bc34a" opacity="0.4" />
+        <circle cx="1012" cy="842" r="44" fill="#7cb342" opacity="0.38" />
+        <circle cx="955" cy="755" r="34" fill="#9ccc65" opacity="0.44" />
+      </g>
+
+      {/* Swaying Potted Plants Outside Shopfronts & Doorways */}
+      <g className="ls-env-plant" style={{ animationDelay: "-0.4s" }}>
+        <ellipse cx="718" cy="1084" rx="14" ry="9" fill="#43a047" opacity="0.7" />
+        <path
+          d="M718 1092 Q708 1074 700 1078 M718 1092 Q728 1072 735 1077 M718 1092 Q718 1070 718 1066"
+          stroke="#2e7d32"
+          strokeWidth="3"
+          strokeLinecap="round"
+          fill="none"
+        />
+      </g>
+      <g
+        className="ls-env-plant"
+        style={{ animationDuration: "4.5s", animationDelay: "-1.9s" }}
+      >
+        <path
+          d="M452 936 Q442 918 435 922 M452 936 Q462 918 469 922 M452 936 Q452 914 452 910"
+          stroke="#388e3c"
+          strokeWidth="3"
+          strokeLinecap="round"
+          fill="none"
+        />
+      </g>
+
+      {/* 2C. Glowing Isometric Windows, Rotating Ceiling Fan & Breeze Curtains */}
+      {/* Top House (CHIM COIN) Left & Right Upper Windows */}
+      <polygon
+        points="383,296 410,312 410,352 383,336"
+        fill="url(#ls-win-warm)"
+        className="ls-env-window"
+        style={{ animationDelay: "-1.5s" }}
+      />
+      <polygon
+        points="436,327 464,343 464,383 436,367"
+        fill="url(#ls-win-warm)"
+        className="ls-env-window"
+        style={{ animationDelay: "-6.2s" }}
+      />
+      <polygon
+        points="584,328 625,305 625,350 584,373"
+        fill="url(#ls-win-warm)"
+        className="ls-env-window"
+        style={{ animationDelay: "-3.8s" }}
+      />
+      {/* Fluttering Curtain in Top House Window */}
+      <polygon
+        points="437,328 447,334 445,372 436,367"
+        fill="#f48fb1"
+        opacity="0.72"
+        className="ls-env-curtain"
+        style={{ animationDelay: "-0.9s" }}
+      />
+
+      {/* Middle House (IKSHA STORE) Upper Windows + Rotating Ceiling Fan + Curtains */}
+      <polygon
+        points="270,655 304,675 304,728 270,708"
+        fill="url(#ls-win-warm)"
+        className="ls-env-window"
+        style={{ animationDuration: "15s", animationDelay: "-4.1s" }}
+      />
+      <polygon
+        points="350,702 384,722 384,775 350,755"
+        fill="url(#ls-win-warm)"
+        className="ls-env-window"
+        style={{ animationDuration: "12s", animationDelay: "-8.4s" }}
+      />
+      {/* Rotating Ceiling Fan Inside Middle House Window */}
+      <g className="ls-env-fan" opacity="0.45">
+        <line x1="358" y1="736" x2="376" y2="736" stroke="#5d4037" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="367" y1="727" x2="367" y2="745" stroke="#5d4037" strokeWidth="2.5" strokeLinecap="round" />
+      </g>
+      <polygon
+        points="351,703 361,709 359,758 350,753"
+        fill="#ffab91"
+        opacity="0.76"
+        className="ls-env-curtain"
+        style={{ animationDelay: "-2.1s" }}
+      />
+
+      {/* Bottom House (ALAMAN) Upper Windows & Curtains */}
+      <polygon
+        points="655,890 692,912 692,962 655,940"
+        fill="url(#ls-win-warm)"
+        className="ls-env-window"
+        style={{ animationDuration: "14s", animationDelay: "-2.3s" }}
+      />
+      <polygon
+        points="734,908 762,892 762,934 734,950"
+        fill="url(#ls-win-warm)"
+        className="ls-env-window"
+        style={{ animationDuration: "16s", animationDelay: "-9.7s" }}
+      />
+      <polygon
+        points="656,891 667,897 665,944 655,939"
+        fill="#f48fb1"
+        opacity="0.78"
+        className="ls-env-curtain"
+        style={{ animationDelay: "-1.4s" }}
+      />
+
+      {/* Streetlamp Warm Evening Halos */}
+      <circle
+        cx="808"
+        cy="238"
+        r="24"
+        fill="url(#ls-lamp-halo)"
+        className="ls-env-lamp"
+      />
+      <circle
+        cx="134"
+        cy="610"
+        r="24"
+        fill="url(#ls-lamp-halo)"
+        className="ls-env-lamp"
+        style={{ animationDelay: "-2.3s" }}
+      />
+
+      {/* 2D. Rising Chai & Street Food Vendor Steam Wisps */}
+      {/* Tea/Snack stall under right mango tree (x: 982, y: 905) */}
+      {[0, 1.4, 2.8].map((delay, i) => (
+        <circle
+          key={`steam-a-${i}`}
+          cx={982 + i * 3}
+          cy={905}
+          r="6"
+          fill="#ffffff"
+          className="ls-env-steam"
+          style={{ animationDelay: `-${delay}s` }}
+        />
+      ))}
+      {/* Bottom-left umbrella street vendor cart (x: 268, y: 1405) */}
+      {[0.5, 2.0, 3.3].map((delay, i) => (
+        <circle
+          key={`steam-b-${i}`}
+          cx={268 + i * 3}
+          cy={1405}
+          r="5.5"
+          fill="#ffffff"
+          className="ls-env-steam"
+          style={{ animationDelay: `-${delay}s` }}
+        />
+      ))}
+
+      {/* 2E. Flocking Birds Gliding Across the Neighbourhood Sky */}
+      {[
+        { delay: 0, yOffset: 110, dur: "30s" },
+        { delay: 11, yOffset: 165, dur: "36s" },
+        { delay: 21, yOffset: 85, dur: "33s" },
+      ].map((b, idx) => (
+        <g
+          key={`bird-${idx}`}
+          className="ls-env-bird"
+          style={{
+            animationDelay: `-${b.delay}s`,
+            animationDuration: b.dur,
+          }}
+        >
+          <g transform={`translate(0, ${b.yOffset})`}>
+            <path
+              d="M0 0 Q 7 -9 14 0 Q 21 -9 28 0"
+              stroke="#3a2418"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              fill="none"
+              className="ls-env-bird-wing"
+            />
+            <path
+              d="M24 12 Q 30 4 36 12 Q 42 4 48 12"
+              stroke="#3a2418"
+              strokeWidth="2"
+              strokeLinecap="round"
+              fill="none"
+              className="ls-env-bird-wing"
+              style={{ animationDelay: "-0.22s" }}
+            />
+          </g>
+        </g>
+      ))}
     </svg>
   );
 }
