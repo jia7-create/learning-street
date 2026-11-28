@@ -91,85 +91,36 @@ export function FigmaHeader({
   };
 
   return (
-    <header
-      style={{
-        width: "100%",
-        maxWidth: "100%",
-        margin: 0,
-        padding: "12px clamp(20px, 3vw, 44px)",
-        borderBottom: "1px solid #e6e7ec",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 16,
-        backgroundColor: "#ffffff",
-        fontFamily: "'DM Sans', sans-serif",
-        boxSizing: "border-box",
-        flexShrink: 0,
-      }}
-    >
-      {/* Left: Home Icon + Back Arrow + Direct Topic Discovery Search + Persistent Class/Board Context */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-          flex: "1 1 520px",
-        }}
-      >
-        <Link
-          href={learner ? "/hub" : "/landing"}
-          title="Learning Street Home"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 34,
-            height: 34,
-            borderRadius: 8,
-            flexShrink: 0,
-          }}
-        >
-          <img
-            src="/figma/home-icon.svg"
-            alt="Home"
-            style={{ width: 22, height: 22, display: "block" }}
-          />
-        </Link>
-
+    <header className="ls-header">
+      {/* Left: Integrated Figma Search Pill with Home Icon + Back Link + Class/Board Context */}
+      <div className="ls-header-left">
         {backHref && (
           <Link
             href={backHref}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 5,
-              fontSize: 13,
-              fontWeight: 600,
-              color: "#333",
-              textDecoration: "none",
-              whiteSpace: "nowrap",
-            }}
+            className="ls-btn ls-btn-ghost ls-btn-sm"
+            style={{ gap: 4, padding: "0 12px" }}
           >
-            <span style={{ fontSize: 16 }}>‹</span> {backLabel || "Back"}
+            <span style={{ fontSize: 16, lineHeight: 1 }}>‹</span>{" "}
+            {backLabel || "Back"}
           </Link>
         )}
 
-        {/* PAIN POINT 2: Direct Topic Discovery & 1-Click Revision Search */}
-        <div style={{ position: "relative", width: "100%", maxWidth: 340 }}>
+        {/* PAIN POINT 2: Direct Topic Discovery & 1-Click Revision Search (Integrated Home Icon inside Search Pill as in Figma) */}
+        <div style={{ position: "relative", width: "100%", maxWidth: 380 }}>
           <form onSubmit={onSearchSubmit}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                height: 38,
-                padding: "0 14px",
-                borderRadius: 999,
-                border: focused ? "1.5px solid #0d0e11" : "1px solid #6b7079",
-                backgroundColor: "#ffffff",
-              }}
-            >
+            <div className={`ls-search-pill ${focused ? "is-focused" : ""}`}>
+              <Link
+                href={learner ? "/hub" : "/"}
+                title="Learning Street Home"
+                className="ls-search-home-btn"
+              >
+                <img
+                  src="/figma/home-icon.svg"
+                  alt="Home"
+                  style={{ width: 19, height: 19, display: "block" }}
+                />
+              </Link>
+
               <svg
                 width="14"
                 height="14"
@@ -184,42 +135,21 @@ export function FigmaHeader({
                 <circle cx="11" cy="11" r="8" />
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
+
               <input
                 type="search"
                 value={searchQuery}
                 onFocus={() => setFocused(true)}
                 onBlur={() => setTimeout(() => setFocused(false), 200)}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={`Jump to any Class ${classLevel} ${board} topic...`}
+                placeholder={`Search Class ${classLevel} ${board} topics...`}
                 aria-label="Direct topic discovery search"
-                style={{
-                  border: "none",
-                  outline: "none",
-                  width: "100%",
-                  fontSize: 12.5,
-                  color: "#111",
-                  backgroundColor: "transparent",
-                  fontFamily: "'DM Sans', sans-serif",
-                }}
               />
             </div>
           </form>
 
           {focused && discoveryItems.length > 0 && (
-            <div
-              style={{
-                position: "absolute",
-                top: "calc(100% + 6px)",
-                left: 0,
-                width: 440,
-                backgroundColor: "#ffffff",
-                border: "1.5px solid #0d0e11",
-                borderRadius: 16,
-                boxShadow: "0 16px 36px rgba(13,14,17,0.14)",
-                padding: 8,
-                zIndex: 80,
-              }}
-            >
+            <div className="ls-search-dropdown">
               <div
                 style={{
                   display: "flex",
@@ -230,18 +160,16 @@ export function FigmaHeader({
                   marginBottom: 4,
                 }}
               >
+                <span className="ls-eyebrow" style={{ fontSize: 10 }}>
+                  ⚡ DIRECT TOPIC DISCOVERY • CLASS {classLevel} {board}
+                </span>
                 <span
                   style={{
                     fontSize: 10,
-                    fontWeight: 800,
-                    letterSpacing: "0.06em",
-                    textTransform: "uppercase",
-                    color: "#6b7079",
+                    color: "var(--ls-mint-ink)",
+                    fontWeight: 700,
                   }}
                 >
-                  ⚡ DIRECT TOPIC DISCOVERY • CLASS {classLevel} {board}
-                </span>
-                <span style={{ fontSize: 10, color: "#14532d", fontWeight: 700 }}>
                   1-Click Revise
                 </span>
               </div>
@@ -267,7 +195,7 @@ export function FigmaHeader({
                     style={{
                       flex: 1,
                       textDecoration: "none",
-                      color: "#0d0e11",
+                      color: "var(--ls-ink)",
                     }}
                   >
                     <strong
@@ -279,23 +207,15 @@ export function FigmaHeader({
                     >
                       {m.label}
                     </strong>
-                    <span style={{ fontSize: 11, color: "#6b7079" }}>
+                    <span style={{ fontSize: 11, color: "var(--ls-muted)" }}>
                       {m.sub}
                     </span>
                   </Link>
 
                   <Link
                     href={m.reviseHref}
-                    style={{
-                      padding: "5px 10px",
-                      borderRadius: 8,
-                      backgroundColor: "#0d0e11",
-                      color: "#ffffff",
-                      fontSize: 11,
-                      fontWeight: 700,
-                      textDecoration: "none",
-                      whiteSpace: "nowrap",
-                    }}
+                    className="ls-btn ls-btn-primary ls-btn-sm"
+                    style={{ minHeight: 28, padding: "0 10px", fontSize: 11 }}
                   >
                     ⚡ Revise →
                   </Link>
@@ -305,56 +225,27 @@ export function FigmaHeader({
           )}
         </div>
 
-        {/* PAIN POINTS 4 & 5: Persistent Class-Level & Board Curriculum Context Bar */}
+        {/* PAIN POINTS 4 & 5: Persistent Class-Level & Board Curriculum Context Pill */}
         {learner && (
           <div
+            className="ls-context-pill"
             title="Active Class & Board Syllabus (Remains visible across all revision screens)"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "4px 10px",
-              borderRadius: 10,
-              backgroundColor: "#e5f9ed",
-              border: "1px solid #b7ebc9",
-              flexShrink: 0,
-            }}
           >
             <select
               aria-label="Select Class Level"
               value={String(classLevel)}
               onChange={(e) => handleGradeChange(e.target.value)}
-              style={{
-                border: "none",
-                backgroundColor: "transparent",
-                color: "#14532d",
-                fontSize: 11.5,
-                fontWeight: 800,
-                cursor: "pointer",
-                outline: "none",
-                fontFamily: "'DM Sans', sans-serif",
-              }}
             >
               <option value="5">Class 5</option>
               <option value="6">Class 6</option>
               <option value="10">Class 10</option>
               <option value="12">Class 12 (Senior)</option>
             </select>
-            <span style={{ color: "#14532d", opacity: 0.4 }}>•</span>
+            <span style={{ color: "var(--ls-mint-ink)", opacity: 0.4 }}>•</span>
             <select
               aria-label="Select Curriculum Board"
               value={board.toUpperCase() === "ICSE" ? "ICSE" : "CBSE"}
               onChange={(e) => handleBoardChange(e.target.value)}
-              style={{
-                border: "none",
-                backgroundColor: "transparent",
-                color: "#14532d",
-                fontSize: 11.5,
-                fontWeight: 800,
-                cursor: "pointer",
-                outline: "none",
-                fontFamily: "'DM Sans', sans-serif",
-              }}
             >
               <option value="CBSE">CBSE (NCERT)</option>
               <option value="ICSE">
@@ -365,55 +256,25 @@ export function FigmaHeader({
         )}
       </div>
 
-      {/* Right: Figma Navigation Buttons + Profile */}
-      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+      {/* Right: Figma Navigation Links, Prominent Pill Buttons & Resident Profile */}
+      <div className="ls-header-right">
         <Link
           href="/saa-boo-three"
-          style={{
-            padding: "8px 12px",
-            borderRadius: 10,
-            fontSize: 13,
-            fontWeight: 600,
-            color: pathname === "/saa-boo-three" ? "#111" : "#555861",
-            backgroundColor:
-              pathname === "/saa-boo-three" ? "#f1f3f7" : "transparent",
-            textDecoration: "none",
-            whiteSpace: "nowrap",
-          }}
+          className={`ls-nav-link ${pathname === "/saa-boo-three" ? "is-active" : ""}`}
         >
           Saa-Boo-Three
         </Link>
 
         <Link
           href="/mental-ability"
-          style={{
-            padding: "8px 12px",
-            borderRadius: 10,
-            fontSize: 13,
-            fontWeight: 600,
-            color: pathname === "/mental-ability" ? "#111" : "#555861",
-            backgroundColor:
-              pathname === "/mental-ability" ? "#f1f3f7" : "transparent",
-            textDecoration: "none",
-            whiteSpace: "nowrap",
-          }}
+          className={`ls-nav-link ${pathname === "/mental-ability" ? "is-active" : ""}`}
         >
           Mental Ability
         </Link>
 
         <Link
           href="/ai-screen"
-          style={{
-            padding: "8px 12px",
-            borderRadius: 10,
-            fontSize: 13,
-            fontWeight: 600,
-            color: pathname === "/ai-screen" ? "#111" : "#555861",
-            backgroundColor:
-              pathname === "/ai-screen" ? "#f1f3f7" : "transparent",
-            textDecoration: "none",
-            whiteSpace: "nowrap",
-          }}
+          className={`ls-nav-link ${pathname === "/ai-screen" ? "is-active" : ""}`}
         >
           AI Aunty
         </Link>
@@ -421,43 +282,15 @@ export function FigmaHeader({
         {/* Figma Progress Pill Button */}
         <Link
           href="/progress"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 8,
-            height: 38,
-            padding: "0 16px",
-            borderRadius: 10,
-            backgroundColor: pathname === "/progress" ? "#dfe7f6" : "#0d0e11",
-            color: pathname === "/progress" ? "#111" : "#ffffff",
-            fontSize: 13,
-            fontWeight: 600,
-            textDecoration: "none",
-            whiteSpace: "nowrap",
-          }}
+          className={`ls-nav-pill ${pathname === "/progress" ? "is-active" : ""}`}
         >
-          <span>🗼</span> Progress
+          <span aria-hidden="true">🗼</span> Progress
         </Link>
 
         {/* Figma Subjects Pill Button */}
         <Link
           href="/subjects"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            height: 38,
-            padding: "0 18px",
-            borderRadius: 10,
-            backgroundColor: pathname?.startsWith("/subjects")
-              ? "#dfe7f6"
-              : "#0d0e11",
-            color: pathname?.startsWith("/subjects") ? "#111" : "#ffffff",
-            fontSize: 13,
-            fontWeight: 600,
-            textDecoration: "none",
-            whiteSpace: "nowrap",
-          }}
+          className={`ls-nav-pill ${pathname?.startsWith("/subjects") ? "is-active" : ""}`}
         >
           Subjects
         </Link>
@@ -466,42 +299,19 @@ export function FigmaHeader({
         <div
           style={{
             width: 1,
-            height: 28,
-            backgroundColor: "#dcdde2",
+            height: 26,
+            backgroundColor: "var(--ls-line)",
             margin: "0 2px",
           }}
         />
 
-        {/* User Profile Link */}
-        <Link
-          href="/profile"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 8,
-            textDecoration: "none",
-            color: "#111",
-            fontSize: 14,
-            fontWeight: 600,
-            whiteSpace: "nowrap",
-          }}
-        >
-          <span
-            style={{
-              width: 30,
-              height: 30,
-              borderRadius: "50%",
-              border: "2px solid #111",
-              display: "grid",
-              placeItems: "center",
-              fontSize: 13,
-              fontWeight: 700,
-            }}
-          >
+        {/* User Profile Chip */}
+        <Link href="/profile" className="ls-profile-chip">
+          <span className="ls-profile-avatar">
             {(learner?.name || "J").charAt(0).toUpperCase()}
           </span>
           <span>{learner?.name || "Jia Arun"}</span>
-          <span style={{ fontSize: 11, color: "#666" }}>⌄</span>
+          <span style={{ fontSize: 11, color: "var(--ls-muted)" }}>⌄</span>
         </Link>
       </div>
     </header>

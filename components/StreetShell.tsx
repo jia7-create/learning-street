@@ -19,31 +19,10 @@ export function StreetShell({
   hideNav = false,
 }: StreetShellProps) {
   return (
-    <div
-      style={{
-        minHeight: "100dvh",
-        width: "100%",
-        display: "flex",
-        flexDirection: "column",
-        backgroundColor: bg,
-        color: "#111111",
-        fontFamily: "'DM Sans', sans-serif",
-      }}
-    >
+    <div className="ls-shell" style={{ backgroundColor: bg }}>
       {!hideNav && <FigmaHeader backHref={backHref} backLabel={backLabel} />}
 
-      <main
-        style={{
-          flex: 1,
-          width: "100%",
-          maxWidth: "100%",
-          margin: 0,
-          padding: "20px clamp(20px, 3vw, 44px) 28px",
-          boxSizing: "border-box",
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
+      <main className="ls-main">
         {children}
       </main>
     </div>

@@ -8,6 +8,32 @@ import { FigmaHouseArt, FigmaSubjectMotifBadge } from "@/components/FigmaArt";
 import { useLearning } from "@/components/LearningProvider";
 import { getSubjectsForClass } from "@/lib/curriculum";
 
+const HOUSE_THEME: Record<
+  string,
+  { spotClass: string; number: string; badgeClass: string }
+> = {
+  biology: {
+    spotClass: "ls-house-spot-biology",
+    number: "01",
+    badgeClass: "ls-badge-mint",
+  },
+  maths: {
+    spotClass: "ls-house-spot-maths",
+    number: "02",
+    badgeClass: "ls-badge-blue",
+  },
+  english: {
+    spotClass: "ls-house-spot-english",
+    number: "03",
+    badgeClass: "ls-badge-pink",
+  },
+  history: {
+    spotClass: "ls-house-spot-history",
+    number: "04",
+    badgeClass: "ls-badge-yellow",
+  },
+};
+
 export default function Subjects() {
   const router = useRouter();
   const { learner, progress, addSubjectHouse } = useLearning();
@@ -26,61 +52,41 @@ export default function Subjects() {
 
   return (
     <StreetShell bg="#ffffff" backHref="/hub" backLabel="Back to Street">
-      <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-        {/* Header */}
-        <div
+      <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+        {/* Figma Neighbourhood Directory Header */}
+        <section
           style={{
             display: "flex",
+            flexWrap: "wrap",
             alignItems: "flex-end",
             justifyContent: "space-between",
             gap: 16,
+            paddingBottom: 16,
+            borderBottom: "1px solid var(--ls-line)",
           }}
         >
           <div>
-            <span
-              style={{
-                display: "inline-block",
-                padding: "4px 12px",
-                borderRadius: 6,
-                backgroundColor: "#e5f9ed",
-                color: "#14532d",
-                fontSize: 11,
-                fontWeight: 700,
-                letterSpacing: "0.05em",
-                textTransform: "uppercase",
-                marginBottom: 8,
-              }}
-            >
-              LEARNING STREET HOUSES • CLASS {classLevel} •{" "}
-              {board === "ICSE" ? "ICSE (CISCE)" : "CBSE (NCERT)"}
+            <span className="ls-badge ls-badge-mint" style={{ marginBottom: 10 }}>
+              ✦ LEARNING STREET NEIGHBOURHOOD • CLASS {classLevel} •{" "}
+              {board === "ICSE"
+                ? classLevel >= 11
+                  ? "ISC (CISCE)"
+                  : "ICSE (CISCE)"
+                : "CBSE (NCERT)"}
             </span>
-            <h1
-              style={{
-                margin: 0,
-                fontSize: "clamp(26px, 2.8vw, 36px)",
-                fontWeight: 700,
-                letterSpacing: "-0.03em",
-                color: "#0d0e11",
-              }}
-            >
-              Subject Houses
-            </h1>
+            <h1 className="ls-h1">Explore Subject Houses</h1>
           </div>
 
-          <p style={{ margin: 0, fontSize: 14, color: "#555861" }}>
-            Click any house to step inside and revise its Hopscotch concepts.
+          <p className="ls-body" style={{ maxWidth: 460 }}>
+            Every subject has its own house on the street. Step inside any house
+            to hop across its 1–6 concept stones and revise through street
+            games.
           </p>
-        </div>
+        </section>
 
-        {/* Subject Houses Grid (Preserving House Metaphor: Artwork + Subject + Progress + Available Learning + Action) */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-            gap: 20,
-          }}
-        >
-          {allSubjects.map((subj) => {
+        {/* Subject Houses Grid (Figma Pastel Houses + Single-House Art + Rooftop Motif + Progress + Next Stone) */}
+        <div className="ls-neighbourhood-strip">
+          {allSubjects.map((subj, index) => {
             const isBuilt = enrolledIds.includes(subj.id);
             const concepts = subj.chapters.flatMap((c) => c.concepts);
             const done = concepts.filter((c) =>
@@ -90,144 +96,193 @@ export default function Subjects() {
               concepts.length > 0
                 ? Math.round((done / concepts.length) * 100)
                 : 0;
+            const nextUnmastered =
+              concepts.find((c) => !progress.masteredConcepts.includes(c.id)) ||
+              concepts[0];
+            const theme = HOUSE_THEME[subj.id] || {
+              spotClass: "ls-house-spot-maths",
+              number: `0${index + 1}`,
+              badgeClass: "ls-badge-blue",
+            };
 
             return (
               <div
                 key={subj.id}
                 onClick={() => router.push(`/subjects/${subj.slug}`)}
+                className={`ls-house-spot ${theme.spotClass}`}
                 style={{
-                  padding: "16px 18px 20px",
-                  borderRadius: 22,
-                  backgroundColor: isBuilt ? "#ffffff" : "#fafbfc",
-                  border: isBuilt ? "1px solid #e6e8ee" : "1.5px dashed #cfd4dc",
-                  boxShadow: isBuilt
-                    ? "0 8px 26px rgba(15, 23, 42, 0.04)"
-                    : "none",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  gap: 12,
-                  cursor: "pointer",
+                  minHeight: 390,
+                  opacity: isBuilt ? 1 : 0.85,
+                  border: isBuilt
+                    ? "1px solid rgba(15, 16, 20, 0.06)"
+                    : "1.5px dashed #b9c0ce",
                 }}
               >
-                {/* Dominant House Artwork (Single House + Single Integrated Icon) */}
-                <div style={{ height: 165 }}>
+                {/* Top Header: Plot Number + Subject Name + Motif Badge */}
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 8,
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 800,
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      color: "var(--ls-ink-secondary)",
+                    }}
+                  >
+                    PLOT {theme.number} • {subj.name}
+                  </span>
+                  <FigmaSubjectMotifBadge subjectId={subj.id} />
+                </div>
+
+                {/* Dominant Single-House Artwork with Integrated Rooftop Icon */}
+                <div
+                  style={{
+                    height: 175,
+                    margin: "8px 0",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
                   <FigmaHouseArt subjectId={subj.id} />
                 </div>
 
-                {/* Cohesive Subject + Progress + Available Learning + Action Group */}
+                {/* Bottom Information Group */}
                 <div>
                   <div
                     style={{
                       display: "flex",
                       justifyContent: "space-between",
-                      alignItems: "center",
+                      alignItems: "baseline",
+                      gap: 8,
                       marginBottom: 4,
                     }}
                   >
-                    <span
+                    <h2
                       style={{
-                        fontSize: 11,
+                        margin: 0,
+                        fontSize: 21,
                         fontWeight: 700,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.06em",
-                        color: "#6b7079",
+                        letterSpacing: "-0.02em",
+                        color: "var(--ls-ink)",
                       }}
                     >
-                      {subj.name}
-                    </span>
+                      {subj.houseName}
+                    </h2>
                     <span
                       style={{
                         fontSize: 12,
-                        fontWeight: 700,
-                        color: "#0d0e11",
+                        fontWeight: 800,
+                        color: "var(--ls-ink)",
+                        flexShrink: 0,
                       }}
                     >
                       {pct}% Mastered
                     </span>
                   </div>
 
-                  <h2
-                    style={{
-                      margin: "0 0 4px",
-                      fontSize: 19,
-                      fontWeight: 700,
-                      color: "#0d0e11",
-                    }}
-                  >
-                    {subj.houseName}
-                  </h2>
-
                   <p
                     style={{
-                      margin: "0 0 12px",
-                      fontSize: 13,
-                      color: "#555861",
+                      margin: "0 0 10px",
+                      fontSize: 12.5,
+                      color: "var(--ls-ink-secondary)",
+                      lineHeight: 1.45,
                     }}
                   >
-                    {concepts.length} concepts across {subj.chapters.length}{" "}
-                    {subj.chapters.length === 1 ? "chapter" : "chapters"}
+                    {concepts.length} hopscotch stones across{" "}
+                    {subj.chapters.length}{" "}
+                    {subj.chapters.length === 1 ? "chapter" : "chapters"} (
+                    {subj.syllabusTag})
                   </p>
 
+                  {/* Mastery Bar */}
                   <div
                     style={{
                       height: 6,
                       borderRadius: 999,
-                      backgroundColor: "#eef0f4",
+                      backgroundColor: "rgba(255, 255, 255, 0.8)",
                       overflow: "hidden",
-                      marginBottom: 14,
+                      marginBottom: 10,
                     }}
                   >
                     <div
                       style={{
-                        width: `${Math.max(pct, 4)}%`,
+                        width: `${Math.max(pct, 5)}%`,
                         height: "100%",
-                        backgroundColor: "#0d0e11",
+                        backgroundColor: "var(--ls-ink)",
                         borderRadius: 999,
                       }}
                     />
                   </div>
 
+                  {/* Next Concept + 1-Click Revise */}
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 8,
+                      fontSize: 11.5,
+                      marginBottom: 14,
+                      color: "var(--ls-ink-secondary)",
+                    }}
+                  >
+                    <span
+                      style={{
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      Up next: <strong>{nextUnmastered?.title}</strong>
+                    </span>
+                    <Link
+                      href={`/saa-boo-three?subject=${subj.slug}&concept=${nextUnmastered?.id}&from=/subjects`}
+                      onClick={(e) => e.stopPropagation()}
+                      style={{
+                        fontWeight: 700,
+                        color: "var(--ls-ink)",
+                        textDecoration: "underline",
+                        flexShrink: 0,
+                      }}
+                    >
+                      ⚡ Revise
+                    </Link>
+                  </div>
+
+                  {/* Primary Action Row */}
                   <div
                     style={{ display: "flex", gap: 8 }}
                     onClick={(e) => e.stopPropagation()}
                   >
                     <Link
                       href={`/subjects/${subj.slug}`}
+                      className="ls-btn ls-btn-primary ls-btn-sm"
                       style={{
                         flex: 1,
-                        display: "inline-flex",
-                        alignItems: "center",
                         justifyContent: "space-between",
-                        padding: "10px 14px",
-                        borderRadius: 12,
-                        backgroundColor: "#0d0e11",
-                        color: "#ffffff",
-                        fontSize: 13,
-                        fontWeight: 600,
-                        textDecoration: "none",
+                        minHeight: 40,
                       }}
                     >
                       <span>Enter House</span>
-                      <span>→</span>
+                      <span aria-hidden="true">→</span>
                     </Link>
 
                     {!isBuilt && (
                       <button
                         type="button"
                         onClick={() => addSubjectHouse(subj.id)}
-                        style={{
-                          padding: "10px 12px",
-                          borderRadius: 12,
-                          backgroundColor: "#e5ecf9",
-                          color: "#1e293b",
-                          border: "none",
-                          fontSize: 12,
-                          fontWeight: 700,
-                          cursor: "pointer",
-                        }}
+                        className="ls-btn ls-btn-ghost ls-btn-sm"
+                        style={{ minHeight: 40 }}
                       >
-                        + Add
+                        + Build
                       </button>
                     )}
                   </div>

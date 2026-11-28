@@ -1,11 +1,39 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { StreetShell } from "@/components/StreetShell";
 import { FigmaHouseArt, FigmaSubjectMotifBadge } from "@/components/FigmaArt";
 import { useLearning } from "@/components/LearningProvider";
 import { getSubjectById } from "@/lib/curriculum";
+import { games } from "@/lib/games";
+import { ctaMap } from "@/lib/cta-map";
+
+const HOUSE_HERO_TINTS: Record<
+  string,
+  { bg: string; border: string; badgeClass: string }
+> = {
+  biology: {
+    bg: "#eef9f1",
+    border: "#ccecd7",
+    badgeClass: "ls-badge-mint",
+  },
+  maths: {
+    bg: "#eef2fc",
+    border: "#d5e0f7",
+    badgeClass: "ls-badge-blue",
+  },
+  english: {
+    bg: "#fdf0f4",
+    border: "#f7d4df",
+    badgeClass: "ls-badge-pink",
+  },
+  history: {
+    bg: "#fef8e4",
+    border: "#f5e3ab",
+    badgeClass: "ls-badge-yellow",
+  },
+};
 
 export default function SubjectClient({ slug }: { slug: string }) {
   const { learner, progress, markConceptMastered } = useLearning();
@@ -27,13 +55,29 @@ export default function SubjectClient({ slug }: { slug: string }) {
   const activeConcept =
     activeChapter.concepts[selectedStoneIdx] || activeChapter.concepts[0];
 
+  // Support deep-linking to a specific concept via ?concept=<id> from the header search bar
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const conceptParam = params.get("concept");
+    if (!conceptParam) return;
+    subject.chapters.forEach((ch, cIdx) => {
+      const sIdx = ch.concepts.findIndex((c) => c.id === conceptParam);
+      if (sIdx !== -1) {
+        setSelectedChapterIdx(cIdx);
+        setSelectedStoneIdx(sIdx);
+      }
+    });
+  }, [subject]);
+
   const allConcepts = useMemo(
     () => subject.chapters.flatMap((ch) => ch.concepts),
     [subject]
   );
   const masteredCount = useMemo(
     () =>
-      allConcepts.filter((c) => progress.masteredConcepts.includes(c.id)).length,
+      allConcepts.filter((c) => progress.masteredConcepts.includes(c.id))
+        .length,
     [allConcepts, progress.masteredConcepts]
   );
   const masteryPct =
@@ -47,28 +91,31 @@ export default function SubjectClient({ slug }: { slug: string }) {
     : `/saa-boo-three?subject=${subject.slug}&from=/subjects/${subject.slug}`;
 
   const stones = activeChapter.concepts.slice(0, 6);
+  const heroTheme = HOUSE_HERO_TINTS[subject.id] || HOUSE_HERO_TINTS.maths;
 
   return (
     <StreetShell
       bg="#ffffff"
       backHref="/hub"
-      backLabel="Back to Learner's Hub"
+      backLabel="Back to Study Street"
     >
-      <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
         {/* ============================================================
-            TOP SECTION: SUBJECT HEADER + CURRENT PROGRESS + HOUSE ART
+            TOP SECTION: FIGMA PASTEL SUBJECT HOUSE HERO + POWERLINE PROGRESS
             ============================================================ */}
         <section
           style={{
             display: "grid",
-            gridTemplateColumns: "1.25fr 0.75fr",
+            gridTemplateColumns: "1.28fr 0.72fr",
             gap: 28,
             alignItems: "center",
-            paddingBottom: 18,
-            borderBottom: "1px solid #eceef2",
+            padding: "24px 28px",
+            borderRadius: 28,
+            backgroundColor: heroTheme.bg,
+            border: `1px solid ${heroTheme.border}`,
           }}
         >
-          {/* Left: Subject Header + Current Progress Kept Together */}
+          {/* Left: Subject Identity + Syllabus Context + Powerline Mastery Strip */}
           <div>
             <div
               style={{
@@ -76,120 +123,94 @@ export default function SubjectClient({ slug }: { slug: string }) {
                 flexWrap: "wrap",
                 alignItems: "center",
                 gap: 8,
-                marginBottom: 8,
+                marginBottom: 10,
               }}
             >
-              <span
-                style={{
-                  display: "inline-block",
-                  padding: "4px 12px",
-                  borderRadius: 6,
-                  backgroundColor: "#e5f9ed",
-                  color: "#14532d",
-                  fontSize: 11,
-                  fontWeight: 700,
-                  letterSpacing: "0.05em",
-                  textTransform: "uppercase",
-                }}
-              >
-                {subject.name} • Class {classLevel} •{" "}
-                {board === "ICSE" ? "ICSE (CISCE)" : "CBSE (NCERT)"}
+              <span className={`ls-badge ${heroTheme.badgeClass}`}>
+                ✦ {subject.name} • Class {classLevel} •{" "}
+                {board === "ICSE"
+                  ? classLevel >= 11
+                    ? "ISC (CISCE)"
+                    : "ICSE (CISCE)"
+                  : "CBSE (NCERT)"}
               </span>
 
               <FigmaSubjectMotifBadge subjectId={subject.id} />
             </div>
 
-            <h1
-              style={{
-                margin: "0 0 8px",
-                fontSize: "clamp(28px, 3vw, 40px)",
-                fontWeight: 700,
-                letterSpacing: "-0.03em",
-                color: "#0d0e11",
-              }}
-            >
+            <h1 className="ls-h1" style={{ marginBottom: 8 }}>
               {subject.houseName}
             </h1>
 
             <p
+              className="ls-body"
               style={{
-                margin: "0 0 16px",
-                fontSize: 14,
-                lineHeight: 1.5,
-                color: "#555861",
-                maxWidth: 620,
+                marginBottom: 18,
+                maxWidth: 640,
+                fontSize: 14.5,
               }}
             >
               {subject.description}
             </p>
 
-            {/* CURRENT PROGRESS GROUP (Mastered % + Remaining + Current Chapter + Primary Action) */}
+            {/* Current Progress & Active Chapter Strip */}
             <div
               style={{
                 display: "flex",
                 flexWrap: "wrap",
                 alignItems: "center",
                 gap: 18,
-                padding: "12px 18px",
-                borderRadius: 16,
-                backgroundColor: "#f7f9fc",
-                border: "1px solid #e6eaf0",
+                padding: "14px 18px",
+                borderRadius: 18,
+                backgroundColor: "rgba(255, 255, 255, 0.88)",
+                border: "1px solid rgba(15, 16, 20, 0.08)",
               }}
             >
               <div>
                 <strong
                   style={{
                     display: "block",
-                    fontSize: 15,
-                    fontWeight: 700,
-                    color: "#0d0e11",
+                    fontSize: 16,
+                    fontWeight: 800,
+                    color: "var(--ls-ink)",
                   }}
                 >
-                  {masteryPct}% mastered
+                  {masteryPct}% Mastered
                 </strong>
-                <span style={{ fontSize: 12, color: "#6b7079" }}>
-                  {remainingCount} concepts remaining
+                <span style={{ fontSize: 12, color: "var(--ls-muted)" }}>
+                  {masteredCount} of {allConcepts.length} stones lit (
+                  {remainingCount} left)
                 </span>
               </div>
 
               <div
-                style={{ width: 1, height: 28, backgroundColor: "#dcdde2" }}
+                style={{
+                  width: 1,
+                  height: 30,
+                  backgroundColor: "var(--ls-line)",
+                }}
               />
 
               <div>
-                <span
+                <span className="ls-eyebrow" style={{ fontSize: 10 }}>
+                  ACTIVE CHAPTER
+                </span>
+                <strong
                   style={{
                     display: "block",
-                    fontSize: 11,
-                    fontWeight: 700,
-                    textTransform: "uppercase",
-                    color: "#6b7079",
+                    fontSize: 14,
+                    color: "var(--ls-ink)",
+                    marginTop: 2,
                   }}
                 >
-                  Current Chapter
-                </span>
-                <strong style={{ fontSize: 14, color: "#0d0e11" }}>
                   Ch {activeChapter.number} — {activeChapter.title}
                 </strong>
               </div>
 
               <div style={{ marginLeft: "auto" }}>
-                <Link
-                  href={reviseHref}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 8,
-                    padding: "10px 20px",
-                    borderRadius: 12,
-                    backgroundColor: "#e4ebf8",
-                    color: "#0d0e11",
-                    fontSize: 13,
-                    fontWeight: 700,
-                    textDecoration: "none",
-                  }}
-                >
-                  Let&apos;s Study! <span>→</span>
+                <Link href={reviseHref} className="ls-btn ls-btn-primary">
+                  <span>Let&apos;s Revise!</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
@@ -199,10 +220,10 @@ export default function SubjectClient({ slug }: { slug: string }) {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "1.2fr 0.8fr",
+              gridTemplateColumns: "1.25fr 0.75fr",
               alignItems: "center",
-              gap: 10,
-              height: 185,
+              gap: 12,
+              height: 195,
             }}
           >
             <div style={{ height: "100%" }}>
@@ -214,91 +235,84 @@ export default function SubjectClient({ slug }: { slug: string }) {
                 flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
+                padding: "12px",
+                borderRadius: 20,
+                backgroundColor: "rgba(255, 255, 255, 0.72)",
               }}
             >
               <img
                 src="/figma/assets/individual-subject-house-img-1.png"
                 alt="Telephone Powerline"
-                style={{ width: 96, height: 96, objectFit: "contain" }}
+                style={{ width: 92, height: 92, objectFit: "contain" }}
               />
-              <span style={{ fontSize: 11, fontWeight: 600, color: "#6b7079" }}>
-                {masteredCount}/{allConcepts.length} Stones Lit
+              <span
+                style={{
+                  fontSize: 11.5,
+                  fontWeight: 700,
+                  color: "var(--ls-ink)",
+                  marginTop: 4,
+                }}
+              >
+                🗼 {masteredCount}/{allConcepts.length} Stones Lit
               </span>
             </div>
           </div>
         </section>
 
         {/* ============================================================
-            BOTTOM SECTION: CHAPTERS / TOPICS + HOPSCOTCH COURT +
-            SELECTED CONCEPT & [REVISE] ACTION ALL VISUALLY TOGETHER
+            BOTTOM SECTION: CHAPTERS + LIVELY HOPSCOTCH COURT (LEFT)
+            + SELECTED CONCEPT STUDY CARD & GAME LAUNCHERS (RIGHT)
             ============================================================ */}
         <section
           style={{
             display: "grid",
-            gridTemplateColumns: "1.15fr 0.85fr",
+            gridTemplateColumns: "1.12fr 0.88fr",
             gap: 28,
             alignItems: "start",
           }}
         >
-          {/* Left: Chapter Header + Horizontal Figma Hopscotch 1-6 Court */}
+          {/* Left: Chapter Switcher + Lively Hopscotch 1-6 Court (Preserved 100%) */}
           <div>
             <div
               style={{
                 display: "flex",
+                flexWrap: "wrap",
                 alignItems: "center",
                 justifyContent: "space-between",
-                marginBottom: 12,
+                gap: 12,
+                marginBottom: 14,
               }}
             >
               <div>
-                <span
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 700,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.06em",
-                    color: "#6b7079",
-                  }}
-                >
-                  CHAPTER {activeChapter.number} — {activeChapter.title.toUpperCase()}
+                <span className="ls-eyebrow">
+                  CHAPTER {activeChapter.number} —{" "}
+                  {activeChapter.title.toUpperCase()}
                 </span>
-                <h2
-                  style={{
-                    margin: "2px 0 0",
-                    fontSize: 20,
-                    fontWeight: 700,
-                    color: "#0d0e11",
-                  }}
-                >
-                  Hopscotch Concept Stones (Select a concept to revise)
+                <h2 className="ls-h2" style={{ fontSize: 22, marginTop: 3 }}>
+                  Hopscotch Concept Stones
                 </h2>
               </div>
 
               {subject.chapters.length > 1 && (
-                <div style={{ display: "flex", gap: 6 }}>
-                  {subject.chapters.map((ch, idx) => (
-                    <button
-                      key={ch.id}
-                      type="button"
-                      onClick={() => {
-                        setSelectedChapterIdx(idx);
-                        setSelectedStoneIdx(0);
-                      }}
-                      style={{
-                        padding: "6px 12px",
-                        borderRadius: 8,
-                        border: "1px solid #d5d8e0",
-                        backgroundColor:
-                          idx === selectedChapterIdx ? "#0d0e11" : "#ffffff",
-                        color: idx === selectedChapterIdx ? "#ffffff" : "#111",
-                        fontSize: 12,
-                        fontWeight: 600,
-                        cursor: "pointer",
-                      }}
-                    >
-                      Ch {ch.number}
-                    </button>
-                  ))}
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                  {subject.chapters.map((ch, idx) => {
+                    const active = idx === selectedChapterIdx;
+                    return (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedChapterIdx(idx);
+                          setSelectedStoneIdx(0);
+                        }}
+                        className={`ls-btn ls-btn-sm ${
+                          active ? "ls-btn-primary" : "ls-btn-ghost"
+                        }`}
+                      >
+                        Ch {ch.number}: {ch.title}
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -342,7 +356,7 @@ export default function SubjectClient({ slug }: { slug: string }) {
                 />
               </svg>
 
-              {/* Start Footprint Marker (Inspired by Hopscotch Footprint Diagrams) */}
+              {/* Start Footprint Marker */}
               <div
                 style={{
                   display: "flex",
@@ -357,7 +371,7 @@ export default function SubjectClient({ slug }: { slug: string }) {
               >
                 <div
                   style={{
-                     display: "flex",
+                    display: "flex",
                     gap: 3,
                     padding: "6px 7px",
                     borderRadius: 12,
@@ -439,7 +453,7 @@ export default function SubjectClient({ slug }: { slug: string }) {
                 display: "flex",
                 flexWrap: "wrap",
                 gap: 8,
-                marginTop: 12,
+                marginTop: 14,
               }}
             >
               {stones.map((st, idx) => {
@@ -451,39 +465,41 @@ export default function SubjectClient({ slug }: { slug: string }) {
                     type="button"
                     onClick={() => setSelectedStoneIdx(idx)}
                     style={{
-                      padding: "6px 12px",
+                      padding: "7px 13px",
                       borderRadius: 999,
-                      border: isSel ? "1.5px solid #0d0e11" : "1px solid #dcdde2",
+                      border: isSel
+                        ? "1.5px solid var(--ls-ink)"
+                        : "1px solid var(--ls-line)",
                       backgroundColor: isSel
-                        ? "#e4ebf8"
+                        ? "var(--ls-blue)"
                         : isDone
-                          ? "#e5f9ed"
+                          ? "var(--ls-mint)"
                           : "#ffffff",
                       fontSize: 12,
-                      fontWeight: 600,
-                      color: "#111",
+                      fontWeight: 700,
+                      color: "var(--ls-ink)",
                       cursor: "pointer",
+                      transition: "all 0.15s ease",
                     }}
                   >
-                    {idx + 1}. {st.title} {isDone ? "✓" : ""}
+                    Stone {idx + 1}: {st.title} {isDone ? "✓" : ""}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Right: Selected Concept Details + Associated [Revise] Action Kept Visually Together */}
+          {/* Right: Selected Concept Study Card + Direct Street Game Launchers */}
           {activeConcept && (
             <div
+              className="ls-card"
               style={{
-                padding: "22px 24px",
-                borderRadius: 22,
-                backgroundColor: "#f7f9fc",
-                border: "1px solid #e4e8f0",
+                backgroundColor: "var(--ls-surface-muted)",
+                border: "1px solid var(--ls-line)",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
-                gap: 14,
+                gap: 16,
               }}
             >
               <div>
@@ -492,128 +508,161 @@ export default function SubjectClient({ slug }: { slug: string }) {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    marginBottom: 8,
+                    gap: 10,
+                    marginBottom: 10,
                   }}
                 >
-                  <span
-                    style={{
-                      fontSize: 11,
-                      fontWeight: 700,
-                      letterSpacing: "0.06em",
-                      textTransform: "uppercase",
-                      color: "#3d548f",
-                    }}
-                  >
-                    CONCEPT {activeConcept.stoneNumber} OF {stones.length} •{" "}
+                  <span className="ls-badge ls-badge-blue">
+                    STONE {activeConcept.stoneNumber} OF {stones.length} •{" "}
                     {activeChapter.title}
                   </span>
 
                   <button
                     type="button"
                     onClick={() => markConceptMastered(activeConcept.id, 15)}
+                    className={`ls-btn ls-btn-sm ${
+                      progress.masteredConcepts.includes(activeConcept.id)
+                        ? "ls-btn-secondary"
+                        : "ls-btn-ghost"
+                    }`}
                     style={{
-                      padding: "4px 10px",
+                      minHeight: 30,
+                      padding: "0 12px",
                       borderRadius: 999,
-                      border: "1px solid #cfd4dc",
                       backgroundColor: progress.masteredConcepts.includes(
                         activeConcept.id
                       )
-                        ? "#e5f9ed"
+                        ? "var(--ls-mint)"
                         : "#ffffff",
-                      fontSize: 11,
-                      fontWeight: 600,
-                      cursor: "pointer",
+                      color: progress.masteredConcepts.includes(
+                        activeConcept.id
+                      )
+                        ? "var(--ls-mint-ink)"
+                        : "var(--ls-ink)",
                     }}
                   >
                     {progress.masteredConcepts.includes(activeConcept.id)
-                      ? "✓ Mastered"
+                      ? "✓ Mastered (+15 XP)"
                       : "Mark Mastered"}
                   </button>
                 </div>
 
-                <h3
-                  style={{
-                    margin: "0 0 8px",
-                    fontSize: 22,
-                    fontWeight: 700,
-                    color: "#0d0e11",
-                  }}
-                >
+                <h3 className="ls-h2" style={{ marginBottom: 8 }}>
                   {activeConcept.title}
                 </h3>
 
                 <p
+                  className="ls-body"
                   style={{
-                    margin: "0 0 12px",
+                    marginBottom: 14,
                     fontSize: 14,
-                    lineHeight: 1.55,
-                    color: "#333740",
+                    color: "var(--ls-ink)",
                   }}
                 >
                   {activeConcept.summary}
                 </p>
 
-                <div
-                  style={{
-                    padding: "10px 14px",
-                    borderRadius: 12,
-                    backgroundColor: "#ffffff",
-                    border: "1px solid #e6eaf0",
-                    fontSize: 12,
-                    color: "#555861",
-                    lineHeight: 1.45,
-                  }}
-                >
-                  <strong style={{ color: "#111" }}>Key takeaway: </strong>
-                  {activeConcept.keyFacts[1] || activeConcept.keyFacts[0]}
-                </div>
+                {/* Key Takeaway & Street Watch-Out Tip */}
+                {activeConcept.keyFacts?.length > 1 && (
+                  <div
+                    style={{
+                      padding: "12px 16px",
+                      borderRadius: 16,
+                      backgroundColor: "#ffffff",
+                      border: "1px solid var(--ls-line)",
+                      marginBottom: 10,
+                      fontSize: 12.5,
+                      color: "var(--ls-ink-secondary)",
+                      lineHeight: 1.45,
+                    }}
+                  >
+                    <strong style={{ color: "var(--ls-ink)" }}>
+                      📌 Key takeaway:{" "}
+                    </strong>
+                    {activeConcept.keyFacts[1] || activeConcept.keyFacts[0]}
+                  </div>
+                )}
+
+                {activeConcept.keyFacts?.[2] && (
+                  <div
+                    style={{
+                      padding: "10px 14px",
+                      borderRadius: 14,
+                      backgroundColor: "var(--ls-yellow-soft)",
+                      color: "var(--ls-yellow-ink)",
+                      fontSize: 12.5,
+                      lineHeight: 1.45,
+                    }}
+                  >
+                    <strong>💡 Street Tip: </strong>
+                    {activeConcept.keyFacts[2]}
+                  </div>
+                )}
               </div>
 
-              {/* Primary [Revise] CTA + AI Aunty helper link right together */}
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10,
-                  paddingTop: 4,
-                }}
-              >
-                <Link
-                  href={reviseHref}
-                  style={{
-                    flex: 1,
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    padding: "12px 18px",
-                    borderRadius: 14,
-                    backgroundColor: "#0d0e11",
-                    color: "#ffffff",
-                    fontSize: 14,
-                    fontWeight: 600,
-                    textDecoration: "none",
-                  }}
-                >
-                  <span>Revise &ldquo;{activeConcept.title}&rdquo;</span>
-                  <span>→</span>
-                </Link>
+              {/* Primary Revision Action + Ask AI Aunty */}
+              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <Link
+                    href={reviseHref}
+                    className="ls-btn ls-btn-primary"
+                    style={{ flex: 1, justifyContent: "space-between" }}
+                  >
+                    <span>Revise &ldquo;{activeConcept.title}&rdquo;</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
 
-                <Link
-                  href={`/ai-screen?q=${encodeURIComponent(`Explain ${activeConcept.title}`)}`}
+                  <Link
+                    href={`/ai-screen?q=${encodeURIComponent(
+                      `Explain ${activeConcept.title}`
+                    )}`}
+                    className="ls-btn ls-btn-pink"
+                  >
+                    👩‍🏫 Ask AI Aunty
+                  </Link>
+                </div>
+
+                {/* Quick Direct Game Launchers for This Concept */}
+                <div
                   style={{
-                    padding: "12px 14px",
-                    borderRadius: 14,
-                    backgroundColor: "#ffffff",
-                    border: "1px solid #d5d8e0",
-                    color: "#111",
-                    fontSize: 13,
-                    fontWeight: 600,
-                    textDecoration: "none",
-                    whiteSpace: "nowrap",
+                    paddingTop: 10,
+                    borderTop: "1px solid var(--ls-line)",
+                    display: "flex",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                    gap: 6,
                   }}
                 >
-                  Ask AI Aunty
-                </Link>
+                  <span
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 700,
+                      color: "var(--ls-muted)",
+                      marginRight: 4,
+                    }}
+                  >
+                    Jump straight into a game:
+                  </span>
+                  {games.map((g) => (
+                    <Link
+                      key={g.slug}
+                      href={ctaMap.gameIntro(
+                        g.slug,
+                        subject.slug,
+                        activeConcept.id
+                      )}
+                      className="ls-btn ls-btn-ghost ls-btn-sm"
+                      style={{
+                        minHeight: 28,
+                        padding: "0 10px",
+                        fontSize: 11,
+                        borderRadius: 999,
+                      }}
+                    >
+                      {g.name}
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
           )}
@@ -682,7 +731,8 @@ function FigmaHopscotchTile({
   isApex?: boolean;
   onClick: () => void;
 }) {
-  const palette = HOPSCOTCH_STONE_PALETTE[stoneNumber] || HOPSCOTCH_STONE_PALETTE[1];
+  const palette =
+    HOPSCOTCH_STONE_PALETTE[stoneNumber] || HOPSCOTCH_STONE_PALETTE[1];
   const bgColor = mastered
     ? "#CCFBF1"
     : selected
@@ -714,7 +764,8 @@ function FigmaHopscotchTile({
         textAlign: "center",
         gap: compact ? 3 : 5,
         overflow: "hidden",
-        transition: "transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease",
+        transition:
+          "transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease",
       }}
     >
       {/* Subtle Geometric Chalk Diagonal Lines (Inspired by Street Hopscotch Art) */}
@@ -730,8 +781,22 @@ function FigmaHopscotchTile({
           opacity: 0.18,
         }}
       >
-        <line x1="0" y1="0" x2="100" y2="100" stroke={palette.accent} strokeWidth="2" />
-        <line x1="100" y1="0" x2="0" y2="100" stroke={palette.accent} strokeWidth="2" />
+        <line
+          x1="0"
+          y1="0"
+          x2="100"
+          y2="100"
+          stroke={palette.accent}
+          strokeWidth="2"
+        />
+        <line
+          x1="100"
+          y1="0"
+          x2="0"
+          y2="100"
+          stroke={palette.accent}
+          strokeWidth="2"
+        />
       </svg>
 
       {/* Active Hopscotch Marker / Mastered Star */}

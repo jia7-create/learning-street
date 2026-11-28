@@ -60,76 +60,83 @@ export default function MentalAbilityPage() {
   };
 
   return (
-    <StreetShell bg="#ffffff" backHref="/hub" backLabel="Back to Street">
-      {/* Matches Figma mental-ability.svg: Left content + CTA, Right isometric Cow */}
+    <StreetShell bg="#ffffff" backHref="/hub" backLabel="Back to Study Street">
+      {/* Matches Figma mental-ability.svg: Left interactive riddle + CTA, Right isometric Cow */}
       <div
         style={{
           flex: 1,
           display: "grid",
-          gridTemplateColumns: "1.15fr 0.85fr",
+          gridTemplateColumns: "1.18fr 0.82fr",
           gap: 36,
           alignItems: "center",
-          padding: "16px 0",
+          padding: "12px 0",
         }}
       >
         <div>
-          <span
+          <div
             style={{
-              display: "inline-block",
-              padding: "4px 12px",
-              borderRadius: 6,
-              backgroundColor: "#e5f9ed",
-              color: "#14532d",
-              fontSize: 11,
-              fontWeight: 700,
-              letterSpacing: "0.05em",
-              textTransform: "uppercase",
-              marginBottom: 8,
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: 8,
+              marginBottom: 12,
             }}
           >
-            MENTAL ABILITY • {current.category}
-          </span>
+            <span className="ls-badge ls-badge-mint">
+              ✦ MENTAL ABILITY • {current.category}
+            </span>
 
-          <h1
-            style={{
-              margin: "0 0 8px",
-              fontSize: "clamp(28px, 3vw, 40px)",
-              fontWeight: 700,
-              letterSpacing: "-0.03em",
-              color: "#0d0e11",
-            }}
-          >
-            Mental Ability
+            <div style={{ display: "inline-flex", gap: 6 }}>
+              {RIDDLES.map((r, rIdx) => (
+                <button
+                  key={r.id}
+                  type="button"
+                  onClick={() => {
+                    setIdx(rIdx);
+                    setSelected(null);
+                  }}
+                  className={`ls-btn ls-btn-sm ${
+                    rIdx === idx ? "ls-btn-primary" : "ls-btn-ghost"
+                  }`}
+                  style={{ minHeight: 28, padding: "0 10px", fontSize: 11 }}
+                >
+                  Riddle {rIdx + 1}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <h1 className="ls-display" style={{ marginBottom: 10 }}>
+            Mental <span className="ls-display-accent">Ability</span>
           </h1>
 
           <p
+            className="ls-body"
             style={{
-              margin: "0 0 20px",
-              fontSize: 14,
-              color: "#555861",
-              lineHeight: 1.5,
+              marginBottom: 22,
+              maxWidth: 540,
             }}
           >
-            Logic puzzles, patterns &amp; number riddles on Learning Street.
+            Quick logic puzzles, number patterns, and spatial direction riddles
+            on Study Street. Solve each riddle to earn <strong>+15 XP</strong>!
           </p>
 
-          {/* Interactive Riddle Group */}
+          {/* Interactive Riddle Card */}
           <div
+            className="ls-card"
             style={{
-              padding: "20px 22px",
-              borderRadius: 20,
-              backgroundColor: "#f7f9fc",
-              border: "1px solid #e4e8f0",
-              marginBottom: 20,
+              backgroundColor: "var(--ls-blue-soft)",
+              border: "1px solid #d8e2f7",
+              marginBottom: 22,
             }}
           >
             <p
               style={{
-                margin: "0 0 14px",
-                fontSize: 16,
+                margin: "0 0 16px",
+                fontSize: 17,
                 fontWeight: 700,
-                color: "#0d0e11",
-                lineHeight: 1.4,
+                color: "var(--ls-ink)",
+                lineHeight: 1.45,
               }}
             >
               {current.question}
@@ -139,7 +146,7 @@ export default function MentalAbilityPage() {
               style={{
                 display: "grid",
                 gridTemplateColumns: "1fr 1fr",
-                gap: 10,
+                gap: 12,
               }}
             >
               {current.options.map((opt, i) => {
@@ -155,23 +162,25 @@ export default function MentalAbilityPage() {
                     disabled={selected !== null}
                     onClick={() => handleSelect(i)}
                     style={{
-                      padding: "12px 16px",
-                      borderRadius: 12,
+                      padding: "14px 18px",
+                      borderRadius: 14,
                       border: isCorrect
-                        ? "1.5px solid #166534"
+                        ? "2px solid #15803d"
                         : isWrong
-                          ? "1.5px solid #991b1b"
-                          : "1px solid #d5d8e0",
+                          ? "2px solid #b91c1c"
+                          : "1.5px solid rgba(15, 16, 20, 0.12)",
                       backgroundColor: isCorrect
-                        ? "#dcfce7"
+                        ? "var(--ls-mint)"
                         : isWrong
-                          ? "#fee2e2"
+                          ? "var(--ls-pink-soft)"
                           : "#ffffff",
-                      color: "#0d0e11",
-                      fontSize: 14,
-                      fontWeight: 600,
+                      color: "var(--ls-ink)",
+                      fontSize: 15,
+                      fontWeight: 700,
                       textAlign: "left",
                       cursor: selected !== null ? "default" : "pointer",
+                      boxShadow: "var(--ls-shadow-xs)",
+                      transition: "transform 0.16s ease",
                     }}
                   >
                     {String.fromCharCode(65 + i)}. {opt}
@@ -183,33 +192,44 @@ export default function MentalAbilityPage() {
             {selected !== null && (
               <div
                 style={{
-                  marginTop: 14,
+                  marginTop: 16,
+                  padding: "12px 16px",
+                  borderRadius: 14,
+                  backgroundColor: "#ffffff",
+                  border: "1px solid var(--ls-line)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  gap: 12,
-                  fontSize: 13,
-                  color: "#333740",
+                  gap: 14,
+                  fontSize: 13.5,
+                  color: "var(--ls-ink)",
                 }}
               >
-                <span>{current.explanation}</span>
+                <div>
+                  <strong
+                    style={{
+                      display: "block",
+                      color:
+                        selected === current.correctIndex
+                          ? "var(--ls-mint-ink)"
+                          : "var(--ls-pink-ink)",
+                      marginBottom: 2,
+                    }}
+                  >
+                    {selected === current.correctIndex
+                      ? "✓ Spot on! (+15 XP earned)"
+                      : "Not quite — here is how it works:"}
+                  </strong>
+                  <span>{current.explanation}</span>
+                </div>
+
                 <button
                   type="button"
                   onClick={() => {
                     setSelected(null);
                     setIdx((p) => (p + 1) % RIDDLES.length);
                   }}
-                  style={{
-                    padding: "8px 14px",
-                    borderRadius: 10,
-                    border: "none",
-                    backgroundColor: "#0d0e11",
-                    color: "#ffffff",
-                    fontSize: 12,
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    whiteSpace: "nowrap",
-                  }}
+                  className="ls-btn ls-btn-primary ls-btn-sm"
                 >
                   Next Riddle →
                 </button>
@@ -219,30 +239,25 @@ export default function MentalAbilityPage() {
 
           <Link
             href="/saa-boo-three?subject=mathematics&from=/mental-ability"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 12,
-              padding: "14px 26px",
-              borderRadius: 14,
-              backgroundColor: "#0d0e11",
-              color: "#ffffff",
-              fontSize: 14,
-              fontWeight: 600,
-              textDecoration: "none",
-            }}
+            className="ls-btn ls-btn-primary ls-btn-lg"
           >
             <span>Let’s Revise!</span>
-            <span>→</span>
+            <span aria-hidden="true">→</span>
           </Link>
         </div>
 
-        {/* Right: Figma Isometric Cow Illustration */}
+        {/* Right: Figma Isometric Street Cow Illustration */}
         <div
           style={{
+            padding: 28,
+            borderRadius: 32,
+            backgroundColor: "#f7faf4",
+            border: "1px solid #e3eedb",
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
+            gap: 12,
           }}
         >
           <img
@@ -250,11 +265,14 @@ export default function MentalAbilityPage() {
             alt="Mental Ability Cow"
             style={{
               width: "100%",
-              maxWidth: 360,
-              maxHeight: 360,
+              maxWidth: 340,
+              maxHeight: 340,
               objectFit: "contain",
             }}
           />
+          <span className="ls-badge ls-badge-mint">
+            🐄 Study Street Brain Warm-Up
+          </span>
         </div>
       </div>
     </StreetShell>

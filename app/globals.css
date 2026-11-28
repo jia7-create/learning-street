@@ -58,3 +58,942 @@
 .figma-frame>.figma-hotspot[aria-pressed="true"]{border-bottom:0}
 .site-back-button{position:fixed;z-index:10;top:16px;left:16px;min-height:42px;padding:0 16px;border:1px solid #d7d9df;border-radius:999px;background:#fff;color:#17191e;box-shadow:0 3px 14px #00000016;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;cursor:pointer}.site-back-button span{font-size:20px;line-height:1}.site-back-button:hover{background:#f4f6fa}
 .site-back-button.back-onboarding{left:auto;right:18px;top:18px}.site-back-button.back-below-header{top:94px}.site-back-button.back-game{top:76px;left:20px}
+
+/* ==========================================================================
+   PHASE 1 — LEARNING STREET SHARED VISUAL DESIGN SYSTEM (FIGMA DIRECTION)
+   ========================================================================== */
+:root {
+  /* 1. Typography System */
+  --ls-font-sans: 'DM Sans', 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ls-font-display: 'DM Sans', 'Nunito Sans', sans-serif;
+  --ls-text-xs: 0.6875rem;    /* 11px */
+  --ls-text-sm: 0.8125rem;    /* 13px */
+  --ls-text-base: 0.9375rem;  /* 15px */
+  --ls-text-lg: 1.125rem;     /* 18px */
+  --ls-text-xl: 1.375rem;     /* 22px */
+  --ls-text-2xl: clamp(1.5rem, 2.2vw, 2rem);
+  --ls-text-3xl: clamp(2rem, 3.2vw, 2.75rem);
+  --ls-text-display: clamp(2.5rem, 4.4vw, 4.25rem);
+
+  /* 2. Colour Palette (Figma Neighbourhood Tokens) */
+  --ls-bg: #ffffff;
+  --ls-bg-warm: #fcfbf9;
+  --ls-surface: #ffffff;
+  --ls-surface-muted: #f7f8fc;
+  --ls-ink: #0f1014;
+  --ls-ink-secondary: #4e535e;
+  --ls-muted: #6b707b;
+  --ls-subtle: #9499a3;
+  --ls-line: #e4e6ed;
+  --ls-line-strong: #111214;
+
+  /* Figma Pastel Accents */
+  --ls-pink: #f4aebe;
+  --ls-pink-soft: #fde4ea;
+  --ls-pink-deep: #d96b86;
+  --ls-pink-ink: #591629;
+
+  --ls-blue: #e3eaf8;
+  --ls-blue-soft: #eef2fb;
+  --ls-blue-strong: #4666bc;
+  --ls-blue-ink: #1e2f5d;
+
+  --ls-mint: #dff7ea;
+  --ls-mint-strong: #84d9a8;
+  --ls-mint-ink: #14532d;
+
+  --ls-green: #bedc88;
+  --ls-green-soft: #eaf5d8;
+
+  --ls-yellow: #ffe494;
+  --ls-yellow-soft: #fef6d8;
+  --ls-yellow-ink: #5c3c00;
+
+  /* 3. Spacing & Sizing Scale */
+  --ls-space-1: 4px;
+  --ls-space-2: 8px;
+  --ls-space-3: 12px;
+  --ls-space-4: 16px;
+  --ls-space-5: 20px;
+  --ls-space-6: 24px;
+  --ls-space-7: 32px;
+  --ls-space-8: 40px;
+  --ls-space-9: 56px;
+  --ls-page-pad-x: clamp(20px, 3.5vw, 48px);
+  --ls-page-pad-y: clamp(16px, 2.2vw, 28px);
+
+  /* 8. Border Radius & Shadow System */
+  --ls-radius-xs: 8px;
+  --ls-radius-sm: 12px;
+  --ls-radius-md: 16px;
+  --ls-radius-lg: 22px;
+  --ls-radius-xl: 28px;
+  --ls-radius-pill: 999px;
+
+  --ls-shadow-xs: 0 2px 8px rgba(15, 16, 20, 0.04);
+  --ls-shadow-sm: 0 6px 20px rgba(15, 16, 20, 0.05);
+  --ls-shadow-md: 0 12px 32px rgba(15, 16, 20, 0.08);
+  --ls-shadow-lg: 0 20px 48px rgba(15, 16, 20, 0.14);
+  --ls-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Typography Hierarchy */
+.ls-display {
+  font-family: var(--ls-font-display);
+  font-size: var(--ls-text-display);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: var(--ls-ink);
+  margin: 0;
+}
+.ls-display-accent {
+  color: var(--ls-pink);
+}
+.ls-h1 {
+  font-family: var(--ls-font-display);
+  font-size: var(--ls-text-3xl);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--ls-ink);
+  margin: 0;
+}
+.ls-h2 {
+  font-family: var(--ls-font-display);
+  font-size: var(--ls-text-2xl);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ls-ink);
+  margin: 0;
+}
+.ls-h3 {
+  font-family: var(--ls-font-display);
+  font-size: var(--ls-text-lg);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ls-ink);
+  margin: 0;
+}
+.ls-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--ls-text-xs);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ls-muted);
+}
+.ls-body {
+  font-size: var(--ls-text-base);
+  line-height: 1.55;
+  color: var(--ls-ink-secondary);
+  margin: 0;
+}
+.ls-caption {
+  font-size: var(--ls-text-sm);
+  line-height: 1.45;
+  color: var(--ls-muted);
+}
+
+/* 4 & 9. Button System & Interaction States */
+.ls-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: var(--ls-radius-sm);
+  border: 1.5px solid transparent;
+  font-family: var(--ls-font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.18s var(--ls-ease), box-shadow 0.18s var(--ls-ease), background-color 0.18s var(--ls-ease), color 0.18s var(--ls-ease), border-color 0.18s var(--ls-ease);
+}
+.ls-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.ls-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+.ls-btn:focus-visible {
+  outline: 3px solid var(--ls-blue-strong);
+  outline-offset: 2px;
+}
+.ls-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ls-btn-primary {
+  background-color: var(--ls-ink);
+  color: #ffffff;
+  box-shadow: var(--ls-shadow-xs);
+}
+.ls-btn-primary:hover:not(:disabled) {
+  background-color: var(--ls-blue);
+  color: var(--ls-ink);
+  box-shadow: var(--ls-shadow-sm);
+}
+
+.ls-btn-secondary {
+  background-color: var(--ls-blue);
+  color: var(--ls-ink);
+}
+.ls-btn-secondary:hover:not(:disabled) {
+  background-color: #d4e0f7;
+  box-shadow: var(--ls-shadow-xs);
+}
+
+.ls-btn-pink {
+  background-color: var(--ls-pink-soft);
+  color: var(--ls-pink-ink);
+}
+.ls-btn-pink:hover:not(:disabled) {
+  background-color: var(--ls-pink);
+  color: var(--ls-ink);
+}
+
+.ls-btn-ghost {
+  background-color: #ffffff;
+  color: var(--ls-ink);
+  border-color: var(--ls-line);
+}
+.ls-btn-ghost:hover:not(:disabled) {
+  background-color: var(--ls-surface-muted);
+  border-color: #cfd4e0;
+}
+
+.ls-btn-sm {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  border-radius: 10px;
+}
+.ls-btn-lg {
+  min-height: 58px;
+  padding: 0 28px;
+  font-size: 17px;
+  border-radius: var(--ls-radius-md);
+}
+
+/* 5. Input, Select & Search Field Styles */
+.ls-input,
+.ls-select {
+  height: 44px;
+  width: 100%;
+  padding: 0 14px;
+  border-radius: var(--ls-radius-sm);
+  border: 1.5px solid var(--ls-line);
+  background-color: #ffffff;
+  color: var(--ls-ink);
+  font-family: var(--ls-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.ls-input:hover,
+.ls-select:hover {
+  border-color: #c6cbd6;
+}
+.ls-input:focus,
+.ls-select:focus {
+  border-color: var(--ls-ink);
+  box-shadow: 0 0 0 3px var(--ls-blue);
+}
+
+.ls-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px 0 8px;
+  border-radius: 13px;
+  border: 1.5px solid #2b2d33;
+  background-color: #ffffff;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+.ls-search-pill.is-focused {
+  border-color: var(--ls-ink);
+  box-shadow: 0 0 0 3px var(--ls-blue);
+}
+.ls-search-pill input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ls-ink);
+  background: transparent;
+}
+.ls-search-pill input::placeholder {
+  color: #7c818c;
+}
+.ls-search-home-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+.ls-search-home-btn:hover {
+  background-color: var(--ls-blue);
+  transform: scale(1.06);
+}
+.ls-search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(460px, 92vw);
+  background-color: #ffffff;
+  border: 1.5px solid var(--ls-ink);
+  border-radius: var(--ls-radius-md);
+  box-shadow: var(--ls-shadow-lg);
+  padding: 10px;
+  z-index: 90;
+}
+
+/* 6. Card, Panel & Badge Styles */
+.ls-card {
+  background-color: var(--ls-surface);
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius-lg);
+  padding: var(--ls-space-6);
+  box-shadow: var(--ls-shadow-xs);
+  transition: transform 0.2s var(--ls-ease), box-shadow 0.2s var(--ls-ease);
+}
+.ls-card-interactive {
+  cursor: pointer;
+}
+.ls-card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ls-shadow-md);
+}
+.ls-card-blue {
+  background-color: var(--ls-blue);
+  border-color: transparent;
+}
+.ls-card-pink {
+  background-color: var(--ls-pink-soft);
+  border-color: transparent;
+}
+.ls-card-mint {
+  background-color: var(--ls-mint);
+  border-color: transparent;
+}
+.ls-card-yellow {
+  background-color: var(--ls-yellow-soft);
+  border-color: transparent;
+}
+.ls-card-dashed {
+  background-color: #fafbfd;
+  border: 1.5px dashed #cfd4e0;
+  box-shadow: none;
+}
+
+.ls-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--ls-radius-xs);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.ls-badge-mint {
+  background-color: var(--ls-mint);
+  color: var(--ls-mint-ink);
+}
+.ls-badge-blue {
+  background-color: var(--ls-blue);
+  color: var(--ls-blue-ink);
+}
+.ls-badge-pink {
+  background-color: var(--ls-pink-soft);
+  color: var(--ls-pink-ink);
+}
+.ls-badge-yellow {
+  background-color: var(--ls-yellow);
+  color: var(--ls-yellow-ink);
+}
+
+/* 7. Navigation & Shell Styling (Figma Minimal Topbar) */
+.ls-shell {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ls-bg);
+  color: var(--ls-ink);
+  font-family: var(--ls-font-sans);
+}
+.ls-main {
+  flex: 1;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--ls-page-pad-y) var(--ls-page-pad-x) 36px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+.ls-header {
+  width: 100%;
+  padding: 14px var(--ls-page-pad-x);
+  border-bottom: 1px solid var(--ls-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  box-sizing: border-box;
+}
+.ls-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 480px;
+  min-width: 0;
+}
+.ls-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.ls-nav-link {
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ls-ink-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.ls-nav-link:hover,
+.ls-nav-link.is-active {
+  background-color: var(--ls-blue-soft);
+  color: var(--ls-ink);
+}
+.ls-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background-color: var(--ls-ink);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s var(--ls-ease), color 0.18s var(--ls-ease), transform 0.18s var(--ls-ease);
+}
+.ls-nav-pill:hover,
+.ls-nav-pill.is-active {
+  background-color: var(--ls-blue);
+  color: var(--ls-ink);
+  transform: translateY(-1px);
+}
+.ls-context-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 11px;
+  background-color: var(--ls-mint);
+  border: 1px solid #bdecd0;
+  flex-shrink: 0;
+}
+.ls-context-pill select {
+  border: none;
+  background: transparent;
+  color: var(--ls-mint-ink);
+  font-family: var(--ls-font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  outline: none;
+}
+.ls-profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 10px 4px 6px;
+  border-radius: var(--ls-radius-pill);
+  color: var(--ls-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease;
+}
+.ls-profile-chip:hover {
+  background-color: var(--ls-surface-muted);
+}
+.ls-profile-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--ls-ink);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  background-color: #ffffff;
+}
+
+/* 10. Responsive Layout Conventions */
+.ls-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ls-space-5);
+}
+.ls-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ls-space-5);
+}
+.ls-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ls-space-5);
+}
+
+@media (max-width: 1100px) {
+  .ls-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ls-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ls-header-left {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .ls-grid-2,
+  .ls-grid-3,
+  .ls-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .ls-header-right {
+    width: 100%;
+    justify-content: space-between;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .ls-nav-link {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+}
+
+/* ==========================================================================
+   PHASE 2 — LEARNING STREET HOMEPAGE (/hub) FIGMA NEIGHBOURHOOD LAYOUT
+   ========================================================================== */
+.ls-hub-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+}
+
+/* Top Hero: Left Editorial Intro + Central/Right Isometric Neighbourhood */
+.ls-hub-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(340px, 0.82fr) minmax(480px, 1.38fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+  min-height: clamp(500px, 64vh, 660px);
+  padding: 12px 0 8px;
+}
+
+.ls-hub-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  z-index: 3;
+}
+
+.ls-hub-context-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ls-hub-title {
+  font-family: var(--ls-font-display);
+  font-size: clamp(2.4rem, 4.3vw, 4.1rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: var(--ls-ink);
+  margin: 0;
+}
+
+.ls-hub-title-pink {
+  color: var(--ls-pink);
+}
+
+.ls-hub-subtitle {
+  font-size: clamp(14.5px, 1.15vw, 16.5px);
+  line-height: 1.6;
+  color: var(--ls-ink-secondary);
+  max-width: 490px;
+  margin: 0;
+}
+
+.ls-hub-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.ls-hub-revise-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 230px;
+  min-height: 60px;
+  padding: 0 26px;
+  border-radius: 16px;
+  background-color: var(--ls-ink);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(15, 16, 20, 0.14);
+  transition: transform 0.2s var(--ls-ease), background-color 0.2s var(--ls-ease), color 0.2s var(--ls-ease), box-shadow 0.2s var(--ls-ease);
+}
+.ls-hub-revise-btn:hover {
+  background-color: var(--ls-blue);
+  color: var(--ls-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(70, 102, 188, 0.2);
+}
+
+/* Compact Progress Preview inside Hero */
+.ls-hub-progress-preview {
+  width: 100%;
+  max-width: 500px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background-color: var(--ls-blue-soft);
+  border: 1px solid #dce5f7;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Central / Right Isometric Neighbourhood Canvas */
+.ls-hub-street-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(470px, 62vh, 630px);
+  border-radius: 32px;
+  background: radial-gradient(circle at 54% 48%, #f8faff 0%, #ffffff 74%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.ls-hub-street-artwork {
+  width: 100%;
+  height: 100%;
+  max-height: 620px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Interactive Floating House Markers Positioned Over the Isometric Neighbourhood */
+.ls-house-hotspot {
+  position: absolute;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border-radius: 13px;
+  background-color: var(--ls-blue);
+  color: var(--ls-ink);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s var(--ls-ease), box-shadow 0.2s var(--ls-ease), background-color 0.2s var(--ls-ease);
+}
+.ls-house-hotspot:hover {
+  transform: translateY(-3px) scale(1.03);
+  background-color: #ffffff;
+  border-color: var(--ls-ink);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+}
+.ls-house-hotspot-sub {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ls-ink-secondary);
+}
+.ls-house-hotspot-arrow {
+  font-size: 16px;
+  font-weight: 700;
+  margin-left: 4px;
+  color: var(--ls-ink);
+}
+
+/* Floating "Let's Revise!" Anchor Button on the Right Edge of the Street (Matching Figma) */
+.ls-street-floating-revise {
+  position: absolute;
+  right: 2%;
+  top: 43%;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  min-width: 215px;
+  min-height: 64px;
+  padding: 0 24px;
+  border-radius: 16px;
+  background-color: var(--ls-ink);
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  box-shadow: 0 16px 36px rgba(15, 16, 20, 0.22);
+  transition: transform 0.2s var(--ls-ease), background-color 0.2s var(--ls-ease), color 0.2s var(--ls-ease);
+}
+.ls-street-floating-revise:hover {
+  background-color: var(--ls-blue);
+  color: var(--ls-ink);
+  transform: translateY(-3px);
+}
+
+/* Interactive Neighbourhood Houses Strip (Visual House + Motif + Next Concept + Enter) */
+.ls-neighbourhood-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ls-house-spot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px 20px;
+  border-radius: 26px;
+  cursor: pointer;
+  transition: transform 0.22s var(--ls-ease), box-shadow 0.22s var(--ls-ease);
+}
+.ls-house-spot:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ls-shadow-md);
+}
+.ls-house-spot-maths {
+  background-color: #e6ecf9;
+}
+.ls-house-spot-biology {
+  background-color: #e4f3df;
+}
+.ls-house-spot-english {
+  background-color: #fde4ea;
+}
+.ls-house-spot-history {
+  background-color: #fff2c6;
+}
+
+/* Character-Led Neighbourhood Companions Section (AI Aunty, Saa-Boo-Three) */
+.ls-companions-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Interactive Walking Cow on Study Street (Locked to Exact 30° Isometric Road Axis) */
+.ls-walking-cow-link {
+  position: absolute;
+  top: 46%;
+  left: 44%;
+  z-index: 6;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+  animation: ls-cow-stroll-30deg 14s linear infinite;
+  will-change: transform, opacity;
+}
+.ls-walking-cow-link:hover {
+  animation-play-state: paused;
+}
+.ls-walking-cow-badge {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background-color: var(--ls-yellow);
+  color: var(--ls-ink);
+  border: 1.5px solid var(--ls-ink);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  margin-bottom: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.18s var(--ls-ease), background-color 0.18s var(--ls-ease);
+}
+.ls-walking-cow-link:hover .ls-walking-cow-badge {
+  background-color: #ffffff;
+  transform: translateY(-3px) scale(1.05);
+}
+.ls-walking-cow-sprite {
+  width: 94px;
+  height: 94px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.22));
+  animation: ls-cow-bob 0.75s ease-in-out infinite;
+}
+
+/* Exact 30-degree isometric trajectory: tan(30°) = 0.57735
+   Moving from (+170px, -98px) down-left at 30° to (-170px, +98px)
+   so the cow walks strictly along its 30° isometric facing direction! */
+@keyframes ls-cow-stroll-30deg {
+  0% {
+    opacity: 0;
+    transform: translate(170px, -98px);
+  }
+  8% {
+    opacity: 1;
+    transform: translate(145px, -84px);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(0px, 0px);
+  }
+  92% {
+    opacity: 1;
+    transform: translate(-145px, 84px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-170px, 98px);
+  }
+}
+
+@keyframes ls-cow-bob {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1.5deg);
+  }
+}
+
+.ls-aunty-banner {
+  border-radius: 26px;
+  background-color: var(--ls-pink-soft);
+  padding: 24px 26px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.ls-sbt-banner {
+  border-radius: 26px;
+  background-color: #f5f7fc;
+  padding: 24px 26px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.ls-mental-banner {
+  border-radius: 26px;
+  background-color: #f6f8f3;
+  padding: 24px 24px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 12px;
+  align-items: center;
+}
+
+@media (max-width: 1180px) {
+  .ls-hub-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .ls-hub-street-stage {
+    height: 500px;
+  }
+  .ls-neighbourhood-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ls-companions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .ls-hub-street-stage {
+    height: 400px;
+  }
+  .ls-street-floating-revise {
+    right: 4%;
+    top: auto;
+    bottom: 4%;
+    min-height: 52px;
+    min-width: 180px;
+    font-size: 16px;
+  }
+  .ls-neighbourhood-strip {
+    grid-template-columns: 1fr;
+  }
+  .ls-aunty-banner,
+  .ls-sbt-banner,
+  .ls-mental-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+

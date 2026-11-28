@@ -15,6 +15,13 @@ import {
 } from "@/lib/study-session";
 import { ctaMap } from "@/lib/cta-map";
 
+const SUBJECT_SWITCH_OPTIONS = [
+  { slug: "science", label: "🌿 Biology House" },
+  { slug: "mathematics", label: "📐 Maths House" },
+  { slug: "english", label: "📖 English House" },
+  { slug: "social-science", label: "🏛️ History House" },
+];
+
 export default function SaaBooThree() {
   const router = useRouter();
   const { learner, attempts, ready } = useLearning();
@@ -57,6 +64,14 @@ export default function SaaBooThree() {
   const currentConcept =
     currentSubject.concepts.find((c) => c.id === conceptId) ||
     currentSubject.concepts[0];
+
+  function handleSwitchSubject(newSlug: string) {
+    const nextSubj =
+      getSubject(newSlug, learner?.grade, learner?.board) || currentSubject;
+    const firstConcept = nextSubj.concepts[0]?.id || "roots";
+    setSubjectSlug(nextSubj.slug);
+    setConceptId(firstConcept);
+  }
 
   function handleChooseGame(gameSlug: string) {
     const session =
@@ -123,196 +138,139 @@ export default function SaaBooThree() {
           ? "/figma/hand-3.svg"
           : "/figma/hands-all.svg";
 
+  const classLevel = learner?.classLevel || Number(learner?.grade) || 6;
+  const board = learner?.board || "CBSE";
+
   return (
-    <StreetShell bg="#ffffff" backHref={backPath} backLabel="Back">
-      <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+    <StreetShell bg="#ffffff" backHref={backPath} backLabel="Back to Street">
+      <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
         {/* ============================================================
-            STAGE 1A — SAA-BOO-THREE HAND TOSS & REVISION CONTEXT
+            STAGE 1 — FIGMA SAA-BOO-THREE HAND TOSS & TOPIC SWITCHER
             ============================================================ */}
         <section
           style={{
             display: "grid",
-            gridTemplateColumns: "1.25fr 0.75fr",
+            gridTemplateColumns: "1.28fr 0.72fr",
             gap: 28,
             alignItems: "center",
-            padding: "20px 26px",
-            borderRadius: 24,
-            backgroundColor: "#f7f9fc",
-            border: "1px solid #e6e9f2",
+            padding: "24px 28px",
+            borderRadius: 28,
+            backgroundColor: "var(--ls-blue-soft)",
+            border: "1px solid #d8e2f7",
           }}
         >
           <div>
-            {/* Mode Selector Pills + Active Topic Context */}
+            {/* Top Context Bar: Solo/Friends Mode + Active Class/Board/House Badge */}
             <div
               style={{
                 display: "flex",
                 flexWrap: "wrap",
                 alignItems: "center",
                 gap: 8,
-                marginBottom: 12,
+                marginBottom: 14,
               }}
             >
-              <button
-                type="button"
-                onClick={() => setStudyMode("solo")}
+              <div
                 style={{
-                  padding: "7px 14px",
-                  borderRadius: 10,
-                  border: "none",
-                  backgroundColor: studyMode === "solo" ? "#0d0e11" : "#e4ebf8",
-                  color: studyMode === "solo" ? "#ffffff" : "#0d0e11",
-                  fontSize: 12,
-                  fontWeight: 600,
-                  cursor: "pointer",
+                  display: "inline-flex",
+                  padding: 3,
+                  borderRadius: 12,
+                  backgroundColor: "#ffffff",
+                  border: "1px solid var(--ls-line)",
+                  gap: 4,
                 }}
               >
-                Study by yourself
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setStudyMode("solo")}
+                  style={{
+                    padding: "6px 13px",
+                    borderRadius: 9,
+                    border: "none",
+                    backgroundColor:
+                      studyMode === "solo" ? "var(--ls-ink)" : "transparent",
+                    color:
+                      studyMode === "solo"
+                        ? "#ffffff"
+                        : "var(--ls-ink-secondary)",
+                    fontSize: 12,
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  Study by yourself
+                </button>
 
-              <button
-                type="button"
-                onClick={() => setStudyMode("friends")}
-                style={{
-                  padding: "7px 14px",
-                  borderRadius: 10,
-                  border: "none",
-                  backgroundColor:
-                    studyMode === "friends" ? "#0d0e11" : "#e4ebf8",
-                  color: studyMode === "friends" ? "#ffffff" : "#0d0e11",
-                  fontSize: 12,
-                  fontWeight: 600,
-                  cursor: "pointer",
-                }}
-              >
-                Study with friends
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setStudyMode("friends")}
+                  style={{
+                    padding: "6px 13px",
+                    borderRadius: 9,
+                    border: "none",
+                    backgroundColor:
+                      studyMode === "friends" ? "var(--ls-ink)" : "transparent",
+                    color:
+                      studyMode === "friends"
+                        ? "#ffffff"
+                        : "var(--ls-ink-secondary)",
+                    fontSize: 12,
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  Study with friends
+                </button>
+              </div>
 
-              <span
-                style={{
-                  padding: "6px 12px",
-                  borderRadius: 8,
-                  backgroundColor: "#e5f9ed",
-                  color: "#14532d",
-                  fontSize: 11,
-                  fontWeight: 800,
-                }}
-              >
-                Class {learner?.classLevel || learner?.grade || 6} •{" "}
-                {learner?.board || "CBSE"} • {currentSubject.house} •{" "}
-                {currentConcept?.title}
+              <span className="ls-badge ls-badge-mint">
+                ✦ Class {classLevel} •{" "}
+                {board === "ICSE"
+                  ? classLevel >= 11
+                    ? "ISC (CISCE)"
+                    : "ICSE (CISCE)"
+                  : "CBSE (NCERT)"}{" "}
+                • {currentSubject.house} • {currentConcept?.title}
               </span>
             </div>
 
-            {/* PAIN POINT 2: Quick Concept Switcher Pill Bar so experienced users can switch topics in 1 click */}
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                alignItems: "center",
-                gap: 6,
-                marginBottom: 10,
-              }}
-            >
-              <span
-                style={{
-                  fontSize: 10,
-                  fontWeight: 800,
-                  textTransform: "uppercase",
-                  color: "#6b7079",
-                  marginRight: 4,
-                }}
-              >
-                Topic:
-              </span>
-              {currentSubject.concepts.slice(0, 6).map((c) => {
-                const isSelected = c.id === currentConcept?.id;
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => setConceptId(c.id)}
-                    style={{
-                      padding: "4px 9px",
-                      borderRadius: 999,
-                      border: isSelected
-                        ? "1.5px solid #0d0e11"
-                        : "1px solid #d7dbe4",
-                      backgroundColor: isSelected ? "#0d0e11" : "#ffffff",
-                      color: isSelected ? "#ffffff" : "#2d3748",
-                      fontSize: 11,
-                      fontWeight: 600,
-                      cursor: "pointer",
-                    }}
-                  >
-                    {c.title}
-                  </button>
-                );
-              })}
-            </div>
-
-            <span
-              style={{
-                display: "block",
-                fontSize: 10,
-                fontWeight: 700,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "#6b7079",
-                marginBottom: 4,
-              }}
-            >
-              STEP 1 • SAA-BOO-THREE STREET TOSS
-            </span>
-
-            <h1
-              style={{
-                margin: "0 0 6px",
-                fontSize: "clamp(26px, 2.8vw, 36px)",
-                fontWeight: 700,
-                letterSpacing: "-0.03em",
-                lineHeight: 1.1,
-                color: "#0d0e11",
-              }}
-            >
+            <h1 className="ls-h1" style={{ marginBottom: 8 }}>
               Saa, Boo, Three! — Choose Your Street Game
             </h1>
 
             <p
+              className="ls-body"
               style={{
-                margin: "0 0 14px",
-                fontSize: 13,
-                lineHeight: 1.5,
-                color: "#555861",
-                maxWidth: 560,
+                marginBottom: 18,
+                maxWidth: 580,
+                fontSize: 14,
               }}
             >
-              Flip your hand on &ldquo;Saa, Boo, Three!&rdquo; to toss a random street game, or pick any of the 5 Learning Street games below to practise{" "}
-              <strong>{currentConcept?.title}</strong> ({currentSubject.name}).
+              Flip your hand on <strong>&ldquo;Saa, Boo, Three!&rdquo;</strong>{" "}
+              to toss a surprise street game, or pick any of the 5 neighbourhood
+              games below to revise <strong>{currentConcept?.title}</strong> (
+              {currentSubject.name}).
             </p>
 
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 12,
+                alignItems: "center",
+              }}
+            >
               <button
                 type="button"
                 onClick={handleFlip}
                 disabled={flipping}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 10,
-                  padding: "11px 20px",
-                  borderRadius: 12,
-                  border: "none",
-                  backgroundColor: "#0d0e11",
-                  color: "#ffffff",
-                  fontSize: 13,
-                  fontWeight: 600,
-                  cursor: flipping ? "wait" : "pointer",
-                }}
+                className="ls-btn ls-btn-primary"
+                style={{ minHeight: 50, padding: "0 24px", fontSize: 14.5 }}
               >
                 <span>
                   {flipping
                     ? chant || "Flipping hands..."
-                    : "✋ Flip your hand (Saa-Boo-Three Toss)"}
+                    : "✋ Flip Your Hand (Saa-Boo-Three Toss)"}
                 </span>
               </button>
 
@@ -320,39 +278,44 @@ export default function SaaBooThree() {
                 <button
                   type="button"
                   onClick={() => handleChooseGame(tossedGame)}
+                  className="ls-btn ls-btn-pink"
                   style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 8,
-                    padding: "11px 18px",
-                    borderRadius: 12,
-                    border: "1.5px solid #0d0e11",
-                    backgroundColor: "#e4ebf8",
-                    color: "#0d0e11",
-                    fontSize: 13,
-                    fontWeight: 700,
-                    cursor: "pointer",
+                    minHeight: 50,
+                    padding: "0 22px",
+                    fontSize: 14.5,
+                    border: "1.5px solid var(--ls-ink)",
                   }}
                 >
                   <span>
-                    Play {games.find((g) => g.slug === tossedGame)?.name}
+                    ★ Play {games.find((g) => g.slug === tossedGame)?.name}
                   </span>
-                  <span>→</span>
+                  <span aria-hidden="true">→</span>
                 </button>
               )}
             </div>
           </div>
 
-          {/* Right: Figma Kids Flipping Hands Illustration */}
+          {/* Right: Interactive Figma Hand-Toss Stage */}
           <div
             onClick={handleFlip}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") handleFlip();
+            }}
+            title="Click to flip your hand!"
             style={{
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
               cursor: "pointer",
-              height: 165,
+              height: 225,
+              padding: 18,
+              borderRadius: 24,
+              backgroundColor: "#ffffff",
+              border: "1.5px solid rgba(15, 16, 20, 0.08)",
+              boxShadow: "var(--ls-shadow-sm)",
               position: "relative",
             }}
           >
@@ -360,131 +323,123 @@ export default function SaaBooThree() {
               src={handSvgSrc}
               alt="Kids flipping hands in Saa-Boo-Three"
               style={{
-                height: "100%",
-                maxWidth: 240,
+                height: "82%",
+                maxWidth: 260,
                 objectFit: "contain",
-                transform: flipping ? "scale(1.06)" : "scale(1)",
+                transform: flipping
+                  ? "scale(1.08) rotate(-3deg)"
+                  : "scale(1)",
                 transition: "transform 0.25s ease",
               }}
             />
-            {chant && (
-              <div
-                style={{
-                  position: "absolute",
-                  bottom: 4,
-                  padding: "5px 14px",
-                  borderRadius: 999,
-                  backgroundColor: "#0d0e11",
-                  color: "#ffffff",
-                  fontSize: 12,
-                  fontWeight: 700,
-                }}
-              >
-                {chant}
-              </div>
-            )}
+            <span
+              style={{
+                marginTop: 8,
+                padding: "5px 14px",
+                borderRadius: 999,
+                backgroundColor: chant
+                  ? "var(--ls-ink)"
+                  : "var(--ls-pink-soft)",
+                color: chant ? "#ffffff" : "var(--ls-pink-ink)",
+                fontSize: 12,
+                fontWeight: 700,
+              }}
+            >
+              {chant || "Tap hands to chant Saa, Boo, Three!"}
+            </span>
           </div>
         </section>
 
         {/* ============================================================
-            1. GAME SELECTION — THE 5 DISTINCT LEARNING STREET GAMES
+            STAGE 2 — THE 5 DISTINCT LEARNING STREET GAMES (PASTEL CARDS)
             ============================================================ */}
         <section>
           <div
             style={{
               display: "flex",
-              alignItems: "baseline",
+              flexWrap: "wrap",
+              alignItems: "flex-end",
               justifyContent: "space-between",
-              marginBottom: 12,
+              gap: 12,
+              marginBottom: 14,
             }}
           >
             <div>
-              <span
-                style={{
-                  fontSize: 10,
-                  fontWeight: 700,
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  color: "#6b7079",
-                }}
-              >
-                CHOOSE A GAME • 5 PLAYFUL STREET ACTIVITIES
+              <span className="ls-eyebrow">
+                5 DISTINCT PLAYGROUND MECHANICS • NOT A STATIC QUIZ
               </span>
-              <h2
-                style={{
-                  margin: "2px 0 0",
-                  fontSize: 20,
-                  fontWeight: 700,
-                  color: "#0d0e11",
-                }}
-              >
-                Pick a street game to start revising
+              <h2 className="ls-h2" style={{ fontSize: 22, marginTop: 3 }}>
+                Or pick a street game directly
               </h2>
             </div>
-            <span style={{ fontSize: 12, color: "#555861" }}>
-              Next step: Choose session length (10 / 15 / 20 min) →
+            <span className="ls-caption" style={{ fontWeight: 600 }}>
+              Next step: Choose session difficulty (10 / 15 / 20 mins) →
             </span>
           </div>
 
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
-              gap: 14,
+              gridTemplateColumns: "repeat(auto-fit, minmax(215px, 1fr))",
+              gap: 16,
             }}
           >
-            {games.map((g) => {
+            {games.map((g, idx) => {
               const isTossed = tossedGame === g.slug;
               return (
                 <div
                   key={g.slug}
                   onClick={() => handleChooseGame(g.slug)}
                   style={{
-                    borderRadius: 20,
-                    padding: 16,
-                    backgroundColor: "#ffffff",
+                    borderRadius: 24,
+                    padding: 18,
+                    backgroundColor: g.accentBg,
                     border: isTossed
-                      ? "2px solid #0d0e11"
-                      : "1px solid #e4e7ef",
+                      ? "2.5px solid var(--ls-ink)"
+                      : "1px solid rgba(15, 16, 20, 0.08)",
                     boxShadow: isTossed
-                      ? "0 10px 24px rgba(13, 14, 17, 0.08)"
-                      : "none",
+                      ? "0 14px 32px rgba(15, 16, 20, 0.14)"
+                      : "var(--ls-shadow-xs)",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    gap: 10,
+                    gap: 12,
                     cursor: "pointer",
-                    transition: "transform 0.18s ease, box-shadow 0.18s ease",
+                    transition:
+                      "transform 0.2s var(--ls-ease), box-shadow 0.2s var(--ls-ease)",
                   }}
                 >
                   <div>
-                    {/* Game Visual Identity Header + Unique Figma Illustration */}
+                    {/* Top Row: Game Number + Mechanic Badge */}
                     <div
                       style={{
-                        height: 118,
-                        borderRadius: 14,
-                        backgroundColor: g.accentBg,
-                        padding: 8,
-                        marginBottom: 10,
-                        position: "relative",
-                        overflow: "hidden",
                         display: "flex",
                         alignItems: "center",
-                        justifyContent: "center",
+                        justifyContent: "space-between",
+                        gap: 6,
+                        marginBottom: 10,
                       }}
                     >
-                      <FigmaGameArt gameSlug={g.slug} />
                       <span
                         style={{
-                          position: "absolute",
-                          top: 8,
-                          left: 8,
-                          padding: "3px 8px",
-                          borderRadius: 6,
-                          backgroundColor: "rgba(255,255,255,0.9)",
-                          color: "#0d0e11",
-                          fontSize: 9,
-                          fontWeight: 700,
+                          fontSize: 10.5,
+                          fontWeight: 800,
+                          letterSpacing: "0.08em",
+                          color: "var(--ls-ink-secondary)",
+                        }}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <span
+                        style={{
+                          padding: "3px 9px",
+                          borderRadius: 999,
+                          backgroundColor: isTossed
+                            ? "var(--ls-ink)"
+                            : "rgba(255, 255, 255, 0.88)",
+                          color: isTossed ? "#ffffff" : "var(--ls-ink)",
+                          fontSize: 9.5,
+                          fontWeight: 800,
                           letterSpacing: "0.05em",
                         }}
                       >
@@ -492,57 +447,62 @@ export default function SaaBooThree() {
                       </span>
                     </div>
 
-                    {/* Game Name */}
+                    {/* Crisp Illustration Frame */}
+                    <div
+                      style={{
+                        height: 122,
+                        borderRadius: 16,
+                        backgroundColor: "rgba(255, 255, 255, 0.88)",
+                        padding: 8,
+                        marginBottom: 12,
+                        overflow: "hidden",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <FigmaGameArt gameSlug={g.slug} />
+                    </div>
+
                     <h3
                       style={{
-                        margin: "0 0 4px",
-                        fontSize: 17,
+                        margin: "0 0 6px",
+                        fontSize: 19,
                         fontWeight: 700,
                         letterSpacing: "-0.02em",
-                        color: "#0d0e11",
+                        color: "var(--ls-ink)",
                       }}
                     >
                       {g.name}
                     </h3>
 
-                    {/* One-Line Explanation */}
                     <p
                       style={{
                         margin: 0,
-                        fontSize: 12,
-                        lineHeight: 1.42,
-                        color: "#555861",
+                        fontSize: 12.5,
+                        lineHeight: 1.45,
+                        color: "var(--ls-ink-secondary)",
                       }}
                     >
                       {g.purpose}
                     </p>
                   </div>
 
-                  {/* Clear Play Button */}
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       handleChooseGame(g.slug);
                     }}
+                    className="ls-btn ls-btn-primary ls-btn-sm"
                     style={{
                       width: "100%",
-                      padding: "10px 14px",
-                      borderRadius: 12,
-                      border: "none",
-                      backgroundColor: "#0d0e11",
-                      color: "#ffffff",
-                      fontSize: 13,
-                      fontWeight: 600,
-                      display: "flex",
-                      alignItems: "center",
                       justifyContent: "space-between",
-                      cursor: "pointer",
-                      marginTop: 4,
+                      minHeight: 40,
                     }}
                   >
                     <span>Play {g.name}</span>
-                    <span>→</span>
+                    <span aria-hidden="true">→</span>
                   </button>
                 </div>
               );

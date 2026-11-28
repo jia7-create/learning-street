@@ -3,9 +3,20 @@
 import React, { useMemo } from "react";
 import Link from "next/link";
 import { StreetShell } from "@/components/StreetShell";
-import { FigmaSnakeLadderArt, FigmaHouseArt } from "@/components/FigmaArt";
+import {
+  FigmaSnakeLadderArt,
+  FigmaHouseArt,
+  FigmaSubjectMotifBadge,
+} from "@/components/FigmaArt";
 import { useLearning } from "@/components/LearningProvider";
 import { getSubjectsForClass } from "@/lib/curriculum";
+
+const HOUSE_SPOT_CLASSES: Record<string, string> = {
+  biology: "ls-house-spot-biology",
+  maths: "ls-house-spot-maths",
+  english: "ls-house-spot-english",
+  history: "ls-house-spot-history",
+};
 
 export default function Progress() {
   const { learner, progress } = useLearning();
@@ -70,35 +81,27 @@ export default function Progress() {
   }, [enrolledSubjects, allSubjects, progress.masteredConcepts]);
 
   return (
-    <StreetShell bg="#ffffff" backHref="/hub" backLabel="Back to Street">
-      <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+    <StreetShell bg="#ffffff" backHref="/hub" backLabel="Back to Study Street">
+      <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
         {/* ============================================================
-            SECTION 1 — OVERALL (Figma Periwinkle Banner + Snake & Ladder Art)
+            SECTION 1 — OVERALL NEIGHBOURHOOD PROGRESS BANNER
+            (Figma Periwinkle Banner + Snake & Ladder Street Illustration)
             ============================================================ */}
         <section
           style={{
             display: "grid",
-            gridTemplateColumns: "1.25fr 0.75fr",
-            gap: 24,
+            gridTemplateColumns: "1.28fr 0.72fr",
+            gap: 26,
             alignItems: "center",
-            padding: "24px 28px",
-            borderRadius: 24,
-            backgroundColor: "#e3eaf8",
+            padding: "26px 30px",
+            borderRadius: 28,
+            backgroundColor: "var(--ls-blue)",
           }}
         >
           <div>
-            <span
-              style={{
-                display: "block",
-                fontSize: 11,
-                fontWeight: 700,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "#4a5568",
-                marginBottom: 6,
-              }}
-            >
-              {(learner?.name || "JIA ARUN").toUpperCase()}&apos;S LEARNING PROGRESS • CLASS {classLevel} •{" "}
+            <span className="ls-badge ls-badge-mint" style={{ marginBottom: 10 }}>
+              ✦ {(learner?.name || "JIA ARUN").toUpperCase()}&apos;S LEARNING
+              PROGRESS • CLASS {classLevel} •{" "}
               {board === "ICSE"
                 ? classLevel >= 11
                   ? "ISC (CISCE)"
@@ -106,128 +109,130 @@ export default function Progress() {
                 : "CBSE (NCERT)"}
             </span>
 
-            <h1
-              style={{
-                margin: "0 0 8px",
-                fontSize: "clamp(28px, 3vw, 38px)",
-                fontWeight: 700,
-                letterSpacing: "-0.03em",
-                color: "#0d0e11",
-              }}
-            >
-              {overallMasteryPct}% Overall Mastery ({masteredCount} of {totalConcepts} Stones)
+            <h1 className="ls-h1" style={{ marginBottom: 8 }}>
+              {overallMasteryPct}% Overall Mastery ({masteredCount} of{" "}
+              {totalConcepts} Stones)
             </h1>
 
             <p
+              className="ls-body"
               style={{
-                margin: "0 0 18px",
-                fontSize: 14,
-                color: "#2d3748",
-                lineHeight: 1.5,
-                maxWidth: 560,
+                marginBottom: 18,
+                color: "var(--ls-ink-secondary)",
+                maxWidth: 620,
+                fontSize: 14.5,
               }}
             >
-              <strong>What this number means:</strong> You&apos;ve mastered{" "}
-              {masteredCount} of {totalConcepts} Class {classLevel} {board} concepts.{" "}
+              <strong style={{ color: "var(--ls-ink)" }}>
+                What this number means:
+              </strong>{" "}
+              You&apos;ve lit up {masteredCount} of {totalConcepts} Class{" "}
+              {classLevel} {board} hopscotch stones.{" "}
               {whatNext.allDone
                 ? "All current stones are complete—play a Hard round to lock in retention!"
                 : `Your immediate next step is "${whatNext.concept.title}" in ${whatNext.subject.houseName}.`}
             </p>
 
-            {/* Overall Metrics Kept Together (XP, Streak, Accuracy, Concepts Mastered) */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+            {/* 4 Key Progress Metrics */}
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+                gap: 12,
+              }}
+            >
               <div
                 style={{
-                  padding: "10px 16px",
-                  borderRadius: 14,
-                  backgroundColor: "rgba(255, 255, 255, 0.82)",
-                  minWidth: 110,
+                  padding: "12px 16px",
+                  borderRadius: 16,
+                  backgroundColor: "rgba(255, 255, 255, 0.92)",
+                  boxShadow: "var(--ls-shadow-xs)",
                 }}
               >
-                <span
-                  style={{
-                    display: "block",
-                    fontSize: 10,
-                    fontWeight: 700,
-                    textTransform: "uppercase",
-                    color: "#4a5568",
-                  }}
-                >
+                <span className="ls-eyebrow" style={{ fontSize: 10 }}>
                   TOTAL XP
                 </span>
-                <strong style={{ fontSize: 20, fontWeight: 700, color: "#0d0e11" }}>
+                <strong
+                  style={{
+                    display: "block",
+                    fontSize: 21,
+                    fontWeight: 800,
+                    color: "var(--ls-ink)",
+                    marginTop: 4,
+                  }}
+                >
                   {progress.xp} XP
                 </strong>
               </div>
 
               <div
                 style={{
-                  padding: "10px 16px",
-                  borderRadius: 14,
-                  backgroundColor: "rgba(255, 255, 255, 0.82)",
-                  minWidth: 110,
+                  padding: "12px 16px",
+                  borderRadius: 16,
+                  backgroundColor: "rgba(255, 255, 255, 0.92)",
+                  boxShadow: "var(--ls-shadow-xs)",
                 }}
               >
-                <span
+                <span className="ls-eyebrow" style={{ fontSize: 10 }}>
+                  STREET STREAK
+                </span>
+                <strong
                   style={{
                     display: "block",
-                    fontSize: 10,
-                    fontWeight: 700,
-                    textTransform: "uppercase",
-                    color: "#4a5568",
+                    fontSize: 21,
+                    fontWeight: 800,
+                    color: "var(--ls-ink)",
+                    marginTop: 4,
                   }}
                 >
-                  STREAK
-                </span>
-                <strong style={{ fontSize: 20, fontWeight: 700, color: "#0d0e11" }}>
                   {progress.streak} days
                 </strong>
               </div>
 
               <div
                 style={{
-                  padding: "10px 16px",
-                  borderRadius: 14,
-                  backgroundColor: "rgba(255, 255, 255, 0.82)",
-                  minWidth: 110,
+                  padding: "12px 16px",
+                  borderRadius: 16,
+                  backgroundColor: "rgba(255, 255, 255, 0.92)",
+                  boxShadow: "var(--ls-shadow-xs)",
                 }}
               >
-                <span
-                  style={{
-                    display: "block",
-                    fontSize: 10,
-                    fontWeight: 700,
-                    textTransform: "uppercase",
-                    color: "#4a5568",
-                  }}
-                >
+                <span className="ls-eyebrow" style={{ fontSize: 10 }}>
                   ACCURACY
                 </span>
-                <strong style={{ fontSize: 20, fontWeight: 700, color: "#0d0e11" }}>
+                <strong
+                  style={{
+                    display: "block",
+                    fontSize: 21,
+                    fontWeight: 800,
+                    color: "var(--ls-ink)",
+                    marginTop: 4,
+                  }}
+                >
                   {overallAccuracy}%
                 </strong>
               </div>
 
               <div
                 style={{
-                  padding: "10px 16px",
-                  borderRadius: 14,
-                  backgroundColor: "rgba(255, 255, 255, 0.82)",
-                  minWidth: 110,
+                  padding: "12px 16px",
+                  borderRadius: 16,
+                  backgroundColor: "rgba(255, 255, 255, 0.92)",
+                  boxShadow: "var(--ls-shadow-xs)",
                 }}
               >
-                <span
+                <span className="ls-eyebrow" style={{ fontSize: 10 }}>
+                  STONES LIT
+                </span>
+                <strong
                   style={{
                     display: "block",
-                    fontSize: 10,
-                    fontWeight: 700,
-                    textTransform: "uppercase",
-                    color: "#4a5568",
+                    fontSize: 21,
+                    fontWeight: 800,
+                    color: "var(--ls-ink)",
+                    marginTop: 4,
                   }}
                 >
-                  CONCEPTS MASTERED
-                </span>
-                <strong style={{ fontSize: 20, fontWeight: 700, color: "#0d0e11" }}>
                   {masteredCount} / {totalConcepts}
                 </strong>
               </div>
@@ -235,40 +240,47 @@ export default function Progress() {
           </div>
 
           {/* Right: Figma Snake & Ladder Street Illustration */}
-          <div style={{ height: 195 }}>
+          <div
+            style={{
+              height: 205,
+              borderRadius: 22,
+              backgroundColor: "rgba(255, 255, 255, 0.72)",
+              padding: 12,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
             <FigmaSnakeLadderArt />
           </div>
         </section>
 
         {/* ============================================================
-            BOTTOM ROW: SECTION 2 (SUBJECT PROGRESS) + SECTION 3 (WHAT NEXT?)
+            BOTTOM ROW: SECTION 2 (SUBJECT HOUSES PROGRESS) +
+            SECTION 3 (WHAT NEXT? & RECENT ACTIVITY)
             ============================================================ */}
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "1.35fr 0.65fr",
+            gridTemplateColumns: "1.32fr 0.68fr",
             gap: 24,
             alignItems: "start",
           }}
         >
-          {/* SECTION 2 — SUBJECT PROGRESS (Visually associated with each subject) */}
+          {/* SECTION 2 — SUBJECT PROGRESS (Figma Pastel House Cards) */}
           <section>
-            <h2
-              style={{
-                margin: "0 0 12px",
-                fontSize: 18,
-                fontWeight: 700,
-                color: "#0d0e11",
-              }}
-            >
-              Subject Progress
-            </h2>
+            <div style={{ marginBottom: 14 }}>
+              <span className="ls-eyebrow">HOUSE-BY-HOUSE MASTERY</span>
+              <h2 className="ls-h2" style={{ fontSize: 22, marginTop: 3 }}>
+                Subject Progress
+              </h2>
+            </div>
 
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-                gap: 14,
+                gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                gap: 16,
               }}
             >
               {enrolledSubjects.map((s) => {
@@ -284,69 +296,80 @@ export default function Progress() {
                   concepts.find(
                     (c) => !progress.masteredConcepts.includes(c.id)
                   ) || concepts[0];
+                const spotClass =
+                  HOUSE_SPOT_CLASSES[s.id] || "ls-house-spot-maths";
 
                 return (
                   <div
                     key={s.id}
+                    className={`ls-house-spot ${spotClass}`}
                     style={{
-                      padding: 16,
-                      borderRadius: 18,
-                      backgroundColor: "#ffffff",
-                      border: "1px solid #e6e8ee",
-                      color: "#0d0e11",
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "space-between",
-                      gap: 10,
+                      border: "1px solid rgba(15, 16, 20, 0.06)",
+                      cursor: "default",
                     }}
                   >
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: 6,
+                        marginBottom: 6,
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: 10.5,
+                          fontWeight: 800,
+                          textTransform: "uppercase",
+                          letterSpacing: "0.06em",
+                          color: "var(--ls-ink-secondary)",
+                        }}
+                      >
+                        {s.name} • {pct}%
+                      </span>
+                      <FigmaSubjectMotifBadge subjectId={s.id} />
+                    </div>
+
                     <Link
                       href={`/subjects/${s.slug}`}
                       style={{
-                        height: 95,
+                        height: 120,
                         display: "block",
                         textDecoration: "none",
+                        margin: "4px 0 8px",
                       }}
                     >
                       <FigmaHouseArt subjectId={s.id} />
                     </Link>
 
                     <div>
-                      <div
-                        style={{
-                          fontSize: 10.5,
-                          fontWeight: 800,
-                          textTransform: "uppercase",
-                          color: "#14532d",
-                        }}
-                      >
-                        {s.name} • {s.syllabusTag}
-                      </div>
                       <strong
                         style={{
                           display: "block",
-                          fontSize: 16,
+                          fontSize: 18,
                           fontWeight: 700,
-                          margin: "2px 0 6px",
+                          color: "var(--ls-ink)",
+                          marginBottom: 6,
                         }}
                       >
-                        {s.houseName.replace(/^The\s+/i, "")} — {pct}% mastered
+                        {s.houseName}
                       </strong>
 
                       <div
                         style={{
                           height: 6,
                           borderRadius: 999,
-                          backgroundColor: "#eef0f4",
+                          backgroundColor: "rgba(255, 255, 255, 0.8)",
                           overflow: "hidden",
-                          marginBottom: 6,
+                          marginBottom: 8,
                         }}
                       >
                         <div
                           style={{
-                            width: `${Math.max(pct, 4)}%`,
+                            width: `${Math.max(pct, 5)}%`,
                             height: "100%",
-                            backgroundColor: "#0d0e11",
+                            backgroundColor: "var(--ls-ink)",
                             borderRadius: 999,
                           }}
                         />
@@ -355,34 +378,28 @@ export default function Progress() {
                       <span
                         style={{
                           display: "block",
-                          fontSize: 11.5,
-                          color: "#555861",
-                          marginBottom: 8,
+                          fontSize: 12,
+                          color: "var(--ls-ink-secondary)",
+                          marginBottom: 12,
+                          lineHeight: 1.4,
                         }}
                       >
-                        {done} of {concepts.length} stones mastered •{" "}
-                        <strong>Up next: {nextConcept?.title}</strong>
+                        {done} of {concepts.length} stones lit •{" "}
+                        <strong style={{ color: "var(--ls-ink)" }}>
+                          Up next: {nextConcept?.title}
+                        </strong>
                       </span>
 
                       <Link
                         href={`/saa-boo-three?subject=${s.slug}&concept=${nextConcept?.id}&from=/progress`}
+                        className="ls-btn ls-btn-primary ls-btn-sm"
                         style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
                           width: "100%",
-                          padding: "8px 12px",
-                          borderRadius: 10,
-                          backgroundColor: "#0d0e11",
-                          color: "#ffffff",
-                          fontSize: 11.5,
-                          fontWeight: 700,
-                          textDecoration: "none",
-                          boxSizing: "border-box",
+                          justifyContent: "space-between",
                         }}
                       >
                         <span>⚡ Revise {nextConcept?.title}</span>
-                        <span>→</span>
+                        <span aria-hidden="true">→</span>
                       </Link>
                     </div>
                   </div>
@@ -391,138 +408,104 @@ export default function Progress() {
             </div>
           </section>
 
-          {/* SECTION 3 — WHAT NEXT? (Turns progress into an immediate action) */}
+          {/* SECTION 3 — WHAT NEXT? & RECENT ACTIVITY */}
           <section>
-            <h2
-              style={{
-                margin: "0 0 12px",
-                fontSize: 18,
-                fontWeight: 700,
-                color: "#0d0e11",
-              }}
-            >
-              What Next?
-            </h2>
+            <div style={{ marginBottom: 14 }}>
+              <span className="ls-eyebrow">RECOMMENDED NEXT STEP</span>
+              <h2 className="ls-h2" style={{ fontSize: 22, marginTop: 3 }}>
+                What Next?
+              </h2>
+            </div>
 
             <div
+              className="ls-card"
               style={{
+                backgroundColor: "var(--ls-surface-muted)",
                 padding: "22px 24px",
-                borderRadius: 20,
-                backgroundColor: "#f7f9fc",
-                border: "1px solid #e4e8f0",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
-                gap: 14,
+                gap: 16,
               }}
             >
               <div>
-                <span
-                  style={{
-                    display: "inline-block",
-                    padding: "4px 10px",
-                    borderRadius: 6,
-                    backgroundColor: "#e5f9ed",
-                    color: "#14532d",
-                    fontSize: 11,
-                    fontWeight: 700,
-                    marginBottom: 10,
-                  }}
-                >
-                  CONTINUE LEARNING
+                <span className="ls-badge ls-badge-mint" style={{ marginBottom: 10 }}>
+                  ✦ CONTINUE LEARNING
                 </span>
 
-                <h3
-                  style={{
-                    margin: "0 0 6px",
-                    fontSize: 20,
-                    fontWeight: 700,
-                    color: "#0d0e11",
-                  }}
-                >
+                <h3 className="ls-h3" style={{ fontSize: 20, marginBottom: 6 }}>
                   {whatNext.subject.name} — {whatNext.concept.title}
                 </h3>
 
-                <p
-                  style={{
-                    margin: "0 0 10px",
-                    fontSize: 13,
-                    color: "#555861",
-                    lineHeight: 1.45,
-                  }}
-                >
+                <p className="ls-body" style={{ fontSize: 13.5 }}>
                   {whatNext.allDone
                     ? "You have mastered every stone in this house! Play a quick round to keep your streak strong."
-                    : `You haven't mastered this yet. (${whatNext.subject.houseName} • ${whatNext.chapter.title})`}
+                    : `Next unmastered hopscotch stone in ${whatNext.subject.houseName} (${whatNext.chapter.title}).`}
                 </p>
               </div>
 
-              <Link
-                href={`/saa-boo-three?subject=${whatNext.subject.slug}&concept=${whatNext.concept.id}&from=/progress`}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "12px 18px",
-                  borderRadius: 14,
-                  backgroundColor: "#0d0e11",
-                  color: "#ffffff",
-                  fontSize: 14,
-                  fontWeight: 600,
-                  textDecoration: "none",
-                }}
-              >
-                <span>Continue Revision</span>
-                <span>→</span>
-              </Link>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                <Link
+                  href={`/saa-boo-three?subject=${whatNext.subject.slug}&concept=${whatNext.concept.id}&from=/progress`}
+                  className="ls-btn ls-btn-primary"
+                  style={{ width: "100%", justifyContent: "space-between" }}
+                >
+                  <span>Continue Revision ({whatNext.concept.title})</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+
+                <Link
+                  href={`/subjects/${whatNext.subject.slug}?concept=${whatNext.concept.id}`}
+                  className="ls-btn ls-btn-ghost ls-btn-sm"
+                  style={{ width: "100%" }}
+                >
+                  Open in {whatNext.subject.houseName}
+                </Link>
+              </div>
 
               {progress.recentActivity.length > 0 && (
                 <div
                   style={{
-                    marginTop: 4,
-                    paddingTop: 12,
-                    borderTop: "1px solid #e4e8f0",
+                    paddingTop: 14,
+                    borderTop: "1px solid var(--ls-line)",
                   }}
                 >
                   <span
-                    style={{
-                      display: "block",
-                      fontSize: 10,
-                      fontWeight: 700,
-                      letterSpacing: "0.06em",
-                      textTransform: "uppercase",
-                      color: "#6b7079",
-                      marginBottom: 6,
-                    }}
+                    className="ls-eyebrow"
+                    style={{ fontSize: 10, marginBottom: 10 }}
                   >
-                    RECENT GAME & SESSION HISTORY
+                    RECENT STREET GAME &amp; SESSION HISTORY
                   </span>
                   <div
                     style={{
                       display: "flex",
                       flexDirection: "column",
-                      gap: 6,
+                      gap: 8,
                     }}
                   >
-                    {progress.recentActivity.slice(0, 3).map((act) => (
+                    {progress.recentActivity.slice(0, 4).map((act) => (
                       <div
                         key={act.id}
                         style={{
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "space-between",
-                          fontSize: 12,
-                          color: "#0d0e11",
+                          padding: "8px 12px",
+                          borderRadius: 12,
+                          backgroundColor: "#ffffff",
+                          border: "1px solid var(--ls-line)",
+                          fontSize: 12.5,
+                          color: "var(--ls-ink)",
                         }}
                       >
                         <span style={{ fontWeight: 600 }}>{act.title}</span>
                         <span
-                          style={{
-                            fontWeight: 700,
-                            color: act.score.includes("✓")
-                              ? "#14532d"
-                              : "#555861",
-                          }}
+                          className={`ls-badge ${
+                            act.score.includes("✓")
+                              ? "ls-badge-mint"
+                              : "ls-badge-yellow"
+                          }`}
+                          style={{ borderRadius: 999 }}
                         >
                           {act.score}
                         </span>

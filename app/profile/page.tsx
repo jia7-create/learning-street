@@ -53,6 +53,7 @@ export default function ProfilePage() {
       ...learner,
       name: fullName.trim() || learner.name,
       grade,
+      classLevel: Number(grade),
       board,
       username: username.trim(),
       email: email.trim(),
@@ -65,22 +66,16 @@ export default function ProfilePage() {
   }
 
   return (
-    <StreetShell bg="#f9fafc" backHref="/hub" backLabel="Back to Street">
-      <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+    <StreetShell bg="#ffffff" backHref="/hub" backLabel="Back to Study Street">
+      <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
         <div>
-          <h1
-            style={{
-              margin: "0 0 4px",
-              fontSize: "clamp(26px, 2.8vw, 34px)",
-              fontWeight: 800,
-              letterSpacing: "-0.03em",
-              color: "#0d0e11",
-            }}
-          >
-            Street Resident Profile
-          </h1>
-          <p style={{ margin: 0, fontSize: 14, color: "#6b7079" }}>
-            Manage your personal information, preferences, and house settings here on Learning Street.
+          <span className="ls-badge ls-badge-mint" style={{ marginBottom: 8 }}>
+            ✦ NEIGHBOURHOOD RESIDENT PASS
+          </span>
+          <h1 className="ls-h1">Street Resident Profile</h1>
+          <p className="ls-body" style={{ marginTop: 4 }}>
+            Manage your personal information, active class &amp; board syllabus,
+            and house settings on Learning Street.
           </p>
         </div>
 
@@ -92,37 +87,40 @@ export default function ProfilePage() {
             alignItems: "start",
           }}
         >
-          {/* Left Card: Resident Identity & Navigation (Matching media_1791819660052_ca2109d5.png) */}
-          <div
-            style={{
-              backgroundColor: "#ffffff",
-              borderRadius: 22,
-              border: "1px solid #eceef2",
-              padding: 22,
-              boxShadow: "0 6px 24px rgba(15, 23, 42, 0.03)",
-            }}
-          >
+          {/* Left Card: Resident Identity & Tab Navigation */}
+          <div className="ls-card">
             <div style={{ textAlign: "center", marginBottom: 18 }}>
               <div
                 style={{
-                  width: 76,
-                  height: 76,
+                  width: 80,
+                  height: 80,
                   borderRadius: "50%",
-                  margin: "0 auto 10px",
-                  background: "linear-gradient(135deg, #fde2e6 0%, #e4ebf8 100%)",
+                  margin: "0 auto 12px",
+                  background:
+                    "linear-gradient(135deg, var(--ls-pink-soft) 0%, var(--ls-blue) 100%)",
+                  border: "2px solid var(--ls-ink)",
                   display: "grid",
                   placeItems: "center",
-                  fontSize: 28,
-                  fontWeight: 700,
-                  color: "#0d0e11",
+                  fontSize: 30,
+                  fontWeight: 800,
+                  color: "var(--ls-ink)",
                 }}
               >
                 {(fullName || "J").charAt(0).toUpperCase()}
               </div>
-              <strong style={{ display: "block", fontSize: 18, fontWeight: 700 }}>
+              <strong
+                style={{
+                  display: "block",
+                  fontSize: 19,
+                  fontWeight: 700,
+                  color: "var(--ls-ink)",
+                }}
+              >
                 {fullName || "Jia Arun"}
               </strong>
-              <span style={{ fontSize: 12, color: "#6b7079" }}>{username}</span>
+              <span style={{ fontSize: 12.5, color: "var(--ls-muted)" }}>
+                {username}
+              </span>
             </div>
 
             <div
@@ -135,28 +133,32 @@ export default function ProfilePage() {
             >
               <div
                 style={{
-                  padding: "10px 12px",
-                  borderRadius: 14,
-                  backgroundColor: "#f3f6ea",
+                  padding: "12px",
+                  borderRadius: 16,
+                  backgroundColor: "var(--ls-mint)",
                   textAlign: "center",
                 }}
               >
-                <div style={{ fontSize: 14 }}>🏆</div>
-                <strong style={{ fontSize: 12, color: "#4d5e20" }}>
+                <div style={{ fontSize: 16 }}>🏆</div>
+                <strong
+                  style={{ fontSize: 12.5, color: "var(--ls-mint-ink)" }}
+                >
                   LVL {level}
                 </strong>
               </div>
               <div
                 style={{
-                  padding: "10px 12px",
-                  borderRadius: 14,
-                  backgroundColor: "#eaf3fa",
+                  padding: "12px",
+                  borderRadius: 16,
+                  backgroundColor: "var(--ls-blue)",
                   textAlign: "center",
                 }}
               >
-                <div style={{ fontSize: 14 }}>✪</div>
-                <strong style={{ fontSize: 12, color: "#1d5b8c" }}>
-                  {badgesCount} BADGES
+                <div style={{ fontSize: 16 }}>✪</div>
+                <strong
+                  style={{ fontSize: 12.5, color: "var(--ls-blue-ink)" }}
+                >
+                  {badgesCount} STONES
                 </strong>
               </div>
             </div>
@@ -165,9 +167,9 @@ export default function ProfilePage() {
               {(
                 [
                   { id: "personal", label: "Personal Info" },
-                  { id: "security", label: "Security" },
+                  { id: "security", label: "Security & Storage" },
                   { id: "notifications", label: "Notifications" },
-                  { id: "subscription", label: "Subscription" },
+                  { id: "subscription", label: "Resident Pass" },
                 ] as const
               ).map((tab) => {
                 const active = activeTab === tab.id;
@@ -180,15 +182,18 @@ export default function ProfilePage() {
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
-                      padding: "10px 14px",
+                      padding: "11px 14px",
                       borderRadius: 12,
                       border: "none",
-                      backgroundColor: active ? "#f497a9" : "transparent",
-                      color: active ? "#ffffff" : "#4f535d",
-                      fontSize: 13,
-                      fontWeight: 600,
+                      backgroundColor: active
+                        ? "var(--ls-pink)"
+                        : "transparent",
+                      color: active ? "var(--ls-ink)" : "var(--ls-ink-secondary)",
+                      fontSize: 13.5,
+                      fontWeight: 700,
                       cursor: "pointer",
                       textAlign: "left",
+                      transition: "background-color 0.16s ease",
                     }}
                   >
                     <span>{tab.label}</span>
@@ -199,17 +204,9 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {/* Right Card: Personal Information Form */}
+          {/* Right Column: Personal Information Form + Preferences */}
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <div
-              style={{
-                backgroundColor: "#ffffff",
-                borderRadius: 22,
-                border: "1px solid #eceef2",
-                padding: 26,
-                boxShadow: "0 6px 24px rgba(15, 23, 42, 0.03)",
-              }}
-            >
+            <div className="ls-card">
               {activeTab === "personal" ? (
                 <form onSubmit={handleSaveProfile}>
                   <div
@@ -221,23 +218,16 @@ export default function ProfilePage() {
                     }}
                   >
                     <div>
-                      <h2 style={{ margin: "0 0 4px", fontSize: 18, fontWeight: 700 }}>
-                        Personal Information
-                      </h2>
-                      <p style={{ margin: 0, fontSize: 12, color: "#6b7079" }}>
-                        Update your public profile and neighborhood identity.
+                      <h2 className="ls-h3">Personal Information</h2>
+                      <p className="ls-caption" style={{ margin: "2px 0 0" }}>
+                        Update your public profile and active curriculum
+                        settings.
                       </p>
                     </div>
                     {savedNotice && (
                       <span
-                        style={{
-                          padding: "5px 12px",
-                          borderRadius: 999,
-                          backgroundColor: "#e5f9ed",
-                          color: "#14532d",
-                          fontSize: 12,
-                          fontWeight: 700,
-                        }}
+                        className="ls-badge ls-badge-mint"
+                        style={{ borderRadius: 999, padding: "6px 14px" }}
                       >
                         ✓ Profile Saved
                       </span>
@@ -249,16 +239,16 @@ export default function ProfilePage() {
                       display: "grid",
                       gridTemplateColumns: "1fr 1fr",
                       gap: 16,
-                      marginBottom: 14,
+                      marginBottom: 16,
                     }}
                   >
                     <label>
                       <span
                         style={{
                           display: "block",
-                          fontSize: 12,
-                          fontWeight: 600,
-                          color: "#333",
+                          fontSize: 12.5,
+                          fontWeight: 700,
+                          color: "var(--ls-ink)",
                           marginBottom: 6,
                         }}
                       >
@@ -267,14 +257,7 @@ export default function ProfilePage() {
                       <input
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        style={{
-                          width: "100%",
-                          padding: "10px 14px",
-                          borderRadius: 10,
-                          border: "1px solid #e2e5ec",
-                          fontSize: 13,
-                          boxSizing: "border-box",
-                        }}
+                        className="ls-input"
                       />
                     </label>
 
@@ -282,9 +265,9 @@ export default function ProfilePage() {
                       <span
                         style={{
                           display: "block",
-                          fontSize: 12,
-                          fontWeight: 600,
-                          color: "#333",
+                          fontSize: 12.5,
+                          fontWeight: 700,
+                          color: "var(--ls-ink)",
                           marginBottom: 6,
                         }}
                       >
@@ -293,14 +276,7 @@ export default function ProfilePage() {
                       <input
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
-                        style={{
-                          width: "100%",
-                          padding: "10px 14px",
-                          borderRadius: 10,
-                          border: "1px solid #e2e5ec",
-                          fontSize: 13,
-                          boxSizing: "border-box",
-                        }}
+                        className="ls-input"
                       />
                     </label>
 
@@ -308,9 +284,9 @@ export default function ProfilePage() {
                       <span
                         style={{
                           display: "block",
-                          fontSize: 12,
-                          fontWeight: 600,
-                          color: "#333",
+                          fontSize: 12.5,
+                          fontWeight: 700,
+                          color: "var(--ls-ink)",
                           marginBottom: 6,
                         }}
                       >
@@ -320,14 +296,7 @@ export default function ProfilePage() {
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        style={{
-                          width: "100%",
-                          padding: "10px 14px",
-                          borderRadius: 10,
-                          border: "1px solid #e2e5ec",
-                          fontSize: 13,
-                          boxSizing: "border-box",
-                        }}
+                        className="ls-input"
                       />
                     </label>
 
@@ -335,9 +304,9 @@ export default function ProfilePage() {
                       <span
                         style={{
                           display: "block",
-                          fontSize: 12,
-                          fontWeight: 600,
-                          color: "#333",
+                          fontSize: 12.5,
+                          fontWeight: 700,
+                          color: "var(--ls-ink)",
                           marginBottom: 6,
                         }}
                       >
@@ -346,14 +315,7 @@ export default function ProfilePage() {
                       <select
                         value={grade}
                         onChange={(e) => setGrade(e.target.value)}
-                        style={{
-                          width: "100%",
-                          padding: "10px 14px",
-                          borderRadius: 10,
-                          border: "1px solid #e2e5ec",
-                          fontSize: 13,
-                          backgroundColor: "#fff",
-                        }}
+                        className="ls-select"
                       >
                         <option value="5">Class 5 (Junior Foundations)</option>
                         <option value="6">Class 6 (Middle School)</option>
@@ -362,13 +324,13 @@ export default function ProfilePage() {
                       </select>
                     </label>
 
-                    <label>
+                    <label style={{ gridColumn: "1 / -1" }}>
                       <span
                         style={{
                           display: "block",
-                          fontSize: 12,
-                          fontWeight: 600,
-                          color: "#333",
+                          fontSize: 12.5,
+                          fontWeight: 700,
+                          color: "var(--ls-ink)",
                           marginBottom: 6,
                         }}
                       >
@@ -377,14 +339,7 @@ export default function ProfilePage() {
                       <select
                         value={board}
                         onChange={(e) => setBoard(e.target.value)}
-                        style={{
-                          width: "100%",
-                          padding: "10px 14px",
-                          borderRadius: 10,
-                          border: "1px solid #e2e5ec",
-                          fontSize: 13,
-                          backgroundColor: "#fff",
-                        }}
+                        className="ls-select"
                       >
                         <option value="CBSE">CBSE (NCERT Aligned)</option>
                         <option value="ICSE">ICSE / ISC (CISCE Aligned)</option>
@@ -396,9 +351,9 @@ export default function ProfilePage() {
                     <span
                       style={{
                         display: "block",
-                        fontSize: 12,
-                        fontWeight: 600,
-                        color: "#333",
+                        fontSize: 12.5,
+                        fontWeight: 700,
+                        color: "var(--ls-ink)",
                         marginBottom: 6,
                       }}
                     >
@@ -408,13 +363,10 @@ export default function ProfilePage() {
                       rows={3}
                       value={bio}
                       onChange={(e) => setBio(e.target.value)}
+                      className="ls-input"
                       style={{
-                        width: "100%",
+                        height: "auto",
                         padding: "10px 14px",
-                        borderRadius: 10,
-                        border: "1px solid #e2e5ec",
-                        fontSize: 13,
-                        boxSizing: "border-box",
                         resize: "none",
                       }}
                     />
@@ -427,34 +379,23 @@ export default function ProfilePage() {
                       gap: 12,
                     }}
                   >
-                    <button
-                      type="submit"
-                      style={{
-                        padding: "10px 22px",
-                        borderRadius: 999,
-                        border: "none",
-                        backgroundColor: "#f497a9",
-                        color: "#ffffff",
-                        fontSize: 13,
-                        fontWeight: 700,
-                        cursor: "pointer",
-                      }}
-                    >
-                      Save Profile
+                    <button type="submit" className="ls-btn ls-btn-primary">
+                      Save Resident Profile →
                     </button>
                   </div>
                 </form>
               ) : (
                 <div>
-                  <h2 style={{ margin: "0 0 8px", fontSize: 18, fontWeight: 700 }}>
+                  <h2 className="ls-h3" style={{ marginBottom: 8 }}>
                     {activeTab === "security"
                       ? "Security & Local Persistence"
                       : activeTab === "notifications"
                         ? "Notification Preferences"
-                        : "Resident Pass"}
+                        : "Learning Street Resident Pass"}
                   </h2>
-                  <p style={{ fontSize: 13, color: "#555861" }}>
-                    Your Learning Street progress and houses are automatically saved in your browser.
+                  <p className="ls-body" style={{ fontSize: 13.5 }}>
+                    Your Learning Street progress, XP, mastered stones, and
+                    subject houses are automatically persisted in your browser.
                   </p>
                 </div>
               )}
@@ -462,47 +403,45 @@ export default function ProfilePage() {
 
             {/* Public Mastery Profile Toggle Bar */}
             <div
+              className="ls-card"
               style={{
-                backgroundColor: "#ffffff",
-                borderRadius: 18,
-                border: "1px solid #eceef2",
-                padding: "14px 22px",
+                padding: "16px 22px",
+                backgroundColor: "var(--ls-surface-muted)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
               }}
             >
               <div>
-                <strong style={{ display: "block", fontSize: 13 }}>
+                <strong style={{ display: "block", fontSize: 14 }}>
                   Public Mastery Profile
                 </strong>
-                <span style={{ fontSize: 12, color: "#6b7079" }}>
-                  Allow other students to see your badges and high scores on the street.
+                <span style={{ fontSize: 12.5, color: "var(--ls-muted)" }}>
+                  Allow neighbours to see your lit hopscotch stones and high
+                  scores on the street.
                 </span>
               </div>
               <input
                 type="checkbox"
                 checked={publicMastery}
                 onChange={(e) => setPublicMastery(e.target.checked)}
-                style={{ width: 18, height: 18, accentColor: "#f497a9" }}
+                style={{
+                  width: 20,
+                  height: 20,
+                  accentColor: "var(--ls-ink)",
+                  cursor: "pointer",
+                }}
               />
             </div>
 
-            <div>
+            <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
               <button
                 type="button"
-                onClick={() => router.push("/landing")}
-                style={{
-                  border: "none",
-                  background: "transparent",
-                  color: "#d9534f",
-                  fontSize: 13,
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  padding: 0,
-                }}
+                onClick={() => router.push("/")}
+                className="ls-btn ls-btn-ghost ls-btn-sm"
+                style={{ color: "#b91c1c" }}
               >
-                ↪ Sign Out of the Street
+                ↪ Sign Out to Welcome Screen
               </button>
             </div>
           </div>

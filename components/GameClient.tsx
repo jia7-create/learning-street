@@ -534,61 +534,54 @@ export default function GameClient({
       }}
     >
       {/* ============================================================
-          TOP NAVIGATION / SESSION PROGRESS BAR
+          TOP NAVIGATION / SESSION PROGRESS BAR (FIGMA DESIGN SYSTEM)
           ============================================================ */}
       <header
         style={{
-          height: 58,
-          borderBottom: "1px solid #e6e8ef",
-          padding: "0 28px",
+          height: 62,
+          borderBottom: "1px solid var(--ls-line)",
+          padding: "0 var(--ls-page-pad-x)",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          gap: 14,
+          backgroundColor: "#ffffff",
           flexShrink: 0,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <Link
             href={`/games/intro?game=${config.slug}&subject=${subject.slug}&concept=${currentConcept.id}`}
-            style={{
-              padding: "6px 12px",
-              borderRadius: 999,
-              border: "1px solid #d7d9df",
-              fontSize: 12,
-              fontWeight: 700,
-              color: "#0d0e11",
-              textDecoration: "none",
-            }}
+            className="ls-btn ls-btn-ghost ls-btn-sm"
+            style={{ borderRadius: 999, padding: "0 14px", minHeight: 34 }}
           >
             ← Session Mode
           </Link>
-          <span
-            style={{
-              padding: "5px 10px",
-              borderRadius: 6,
-              backgroundColor: "#e5f9ed",
-              color: "#14532d",
-              fontSize: 11,
-              fontWeight: 800,
-            }}
-          >
-            Class {learner?.classLevel || learner?.grade || 6} •{" "}
+          <span className="ls-badge ls-badge-mint">
+            ✦ Class {learner?.classLevel || learner?.grade || 6} •{" "}
             {learner?.board || "CBSE"}
           </span>
           <span
+            className="ls-badge"
             style={{
-              padding: "5px 10px",
-              borderRadius: 6,
               backgroundColor: config.accentBg,
-              color: "#0d0e11",
-              fontSize: 11,
-              fontWeight: 700,
+              color: "var(--ls-ink)",
             }}
           >
-            {config.name.toUpperCase()} • {diffCfg.label} ({diffCfg.durationLabel})
+            {config.name.toUpperCase()} • {diffCfg.label} (
+            {diffCfg.durationLabel})
           </span>
-          <span style={{ fontSize: 13, fontWeight: 600, color: "#555861" }}>
-            {subject.house} — <strong>{currentConcept.title}</strong>
+          <span
+            style={{
+              fontSize: 13,
+              fontWeight: 600,
+              color: "var(--ls-ink-secondary)",
+            }}
+          >
+            {subject.house} —{" "}
+            <strong style={{ color: "var(--ls-ink)" }}>
+              {currentConcept.title}
+            </strong>
           </span>
         </div>
 
@@ -599,16 +592,16 @@ export default function GameClient({
             const isCurrent = i === roundIdx;
             const bg = rec
               ? rec.correct
-                ? "#2b8a3e"
+                ? "#15803d"
                 : "#e03131"
               : isCurrent
-                ? "#0d0e11"
+                ? "var(--ls-ink)"
                 : "#dfe3ec";
             return (
               <span
                 key={i}
                 style={{
-                  width: isCurrent ? 26 : 10,
+                  width: isCurrent ? 28 : 10,
                   height: 10,
                   borderRadius: 999,
                   backgroundColor: bg,
@@ -620,9 +613,9 @@ export default function GameClient({
           <span
             style={{
               marginLeft: 8,
-              fontSize: 12,
-              fontWeight: 700,
-              color: "#0d0e11",
+              fontSize: 12.5,
+              fontWeight: 800,
+              color: "var(--ls-ink)",
             }}
           >
             Task {roundIdx + 1} / {totalRounds}
@@ -630,24 +623,18 @@ export default function GameClient({
         </div>
 
         {/* Live XP, Stones, Clock & Exit */}
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <span
-            style={{
-              padding: "5px 11px",
-              borderRadius: 999,
-              backgroundColor: "#e5f9ed",
-              color: "#14532d",
-              fontSize: 12,
-              fontWeight: 700,
-            }}
+            className="ls-badge ls-badge-mint"
+            style={{ borderRadius: 999, padding: "6px 12px", fontSize: 12 }}
           >
             ★ {xpEarned} XP • {correctSoFar} Stones
           </span>
           <span
             style={{
-              fontSize: 12,
-              fontWeight: 700,
-              color: "#555861",
+              fontSize: 12.5,
+              fontWeight: 800,
+              color: "var(--ls-ink-secondary)",
               fontVariantNumeric: "tabular-nums",
             }}
           >
@@ -655,12 +642,8 @@ export default function GameClient({
           </span>
           <Link
             href={`/subjects/${subject.slug}`}
-            style={{
-              fontSize: 12,
-              fontWeight: 700,
-              color: "#6b7079",
-              textDecoration: "none",
-            }}
+            className="ls-btn ls-btn-ghost ls-btn-sm"
+            style={{ minHeight: 32, padding: "0 12px", borderRadius: 999 }}
           >
             Exit ×
           </Link>
@@ -1925,19 +1908,23 @@ export default function GameClient({
         )}
 
         {/* ============================================================
-            IMMEDIATE FEEDBACK & NEXT QUESTION BAR
+            IMMEDIATE FEEDBACK & NEXT QUESTION BAR (FIGMA DESIGN SYSTEM)
             ============================================================ */}
         <div
           style={{
-            minHeight: 58,
-            borderRadius: 16,
-            padding: "9px 18px",
+            minHeight: 60,
+            borderRadius: 18,
+            padding: "10px 20px",
             backgroundColor: selected
               ? roundRecords[roundRecords.length - 1]?.correct
-                ? "#e5f9ed"
-                : "#fff3cd"
-              : "#f7f9fc",
-            border: "1px solid #e4e8f0",
+                ? "var(--ls-mint)"
+                : "var(--ls-yellow-soft)"
+              : "var(--ls-surface-muted)",
+            border: selected
+              ? roundRecords[roundRecords.length - 1]?.correct
+                ? "1.5px solid #9be2b8"
+                : "1.5px solid #f5d882"
+              : "1px solid var(--ls-line)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -1950,19 +1937,19 @@ export default function GameClient({
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <span
                   style={{
-                    width: 30,
-                    height: 30,
+                    width: 32,
+                    height: 32,
                     borderRadius: "50%",
                     backgroundColor: roundRecords[roundRecords.length - 1]
                       ?.correct
-                      ? "#2b8a3e"
+                      ? "#15803d"
                       : "#d9480f",
                     color: "#ffffff",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: 14,
-                    fontWeight: 700,
+                    fontSize: 15,
+                    fontWeight: 800,
                     flexShrink: 0,
                   }}
                 >
@@ -1972,15 +1959,20 @@ export default function GameClient({
                   <strong
                     style={{
                       display: "block",
-                      fontSize: 13,
-                      color: "#0d0e11",
+                      fontSize: 13.5,
+                      color: "var(--ls-ink)",
                     }}
                   >
                     {roundRecords[roundRecords.length - 1]?.correct
                       ? `Correct! (+${diffCfg.xpPerCorrect} XP earned)`
                       : "Recorded for revision:"}
                   </strong>
-                  <span style={{ fontSize: 12, color: "#2d3139" }}>
+                  <span
+                    style={{
+                      fontSize: 12.5,
+                      color: "var(--ls-ink-secondary)",
+                    }}
+                  >
                     {feedback}
                   </span>
                 </div>
@@ -1989,18 +1981,8 @@ export default function GameClient({
               <button
                 type="button"
                 onClick={handleNextRound}
-                style={{
-                  padding: "10px 20px",
-                  borderRadius: 12,
-                  border: "none",
-                  backgroundColor: "#0d0e11",
-                  color: "#ffffff",
-                  fontSize: 13,
-                  fontWeight: 700,
-                  cursor: "pointer",
-                  whiteSpace: "nowrap",
-                  flexShrink: 0,
-                }}
+                className="ls-btn ls-btn-primary ls-btn-sm"
+                style={{ minHeight: 40, padding: "0 20px", fontSize: 13 }}
               >
                 {roundIdx + 1 >= totalRounds
                   ? "Complete Game & View Summary →"
@@ -2009,23 +1991,26 @@ export default function GameClient({
             </>
           ) : (
             <>
-              <span style={{ fontSize: 12, color: "#555861" }}>
-                <strong>Street Game Rule:</strong> Every move directly affects
-                the game on screen and updates your revision summary.
+              <span
+                style={{
+                  fontSize: 12.5,
+                  color: "var(--ls-ink-secondary)",
+                }}
+              >
+                <strong style={{ color: "var(--ls-ink)" }}>
+                  Street Game Rule:
+                </strong>{" "}
+                Every move directly affects the game on screen and updates your
+                revision summary.
               </span>
               <Link
                 href={`/ai-screen?q=${encodeURIComponent(
                   `Explain ${currentConcept.title}`
                 )}`}
-                style={{
-                  fontSize: 12,
-                  fontWeight: 700,
-                  color: "#3d548f",
-                  textDecoration: "none",
-                  whiteSpace: "nowrap",
-                }}
+                className="ls-btn ls-btn-pink ls-btn-sm"
+                style={{ minHeight: 32, padding: "0 14px", fontSize: 12 }}
               >
-                Need a hint? Ask AI Aunty →
+                👩‍🏫 Need a hint? Ask AI Aunty →
               </Link>
             </>
           )}

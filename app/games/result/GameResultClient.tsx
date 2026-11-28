@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 import { StreetShell } from "@/components/StreetShell";
-import { FigmaGameArt } from "@/components/FigmaArt";
+import { FigmaGameArt, FigmaAiAuntyArt } from "@/components/FigmaArt";
 import { useLearning } from "@/components/LearningProvider";
 import { getSubject } from "@/lib/curriculum";
 import {
@@ -44,8 +44,11 @@ export default function GameResultClient({
   }, []);
 
   const subject =
-    getSubject(sessionData?.subjectSlug || subjectSlug, learner?.grade, learner?.board) ||
-    getSubject("science", learner?.grade, learner?.board)!;
+    getSubject(
+      sessionData?.subjectSlug || subjectSlug,
+      learner?.grade,
+      learner?.board
+    ) || getSubject("science", learner?.grade, learner?.board)!;
   const gameConfig =
     games.find((item) => item.slug === (sessionData?.selectedGame || game)) ||
     games[0];
@@ -81,7 +84,8 @@ export default function GameResultClient({
   const formattedTime = useMemo(() => {
     const mins = Math.floor(elapsedSec / 60);
     const secs = elapsedSec % 60;
-    if (mins === 0) return `${secs}s (${diffCfg.durationLabel} ${diffCfg.label})`;
+    if (mins === 0)
+      return `${secs}s (${diffCfg.durationLabel} ${diffCfg.label})`;
     return `${mins}m ${secs}s (${diffCfg.durationLabel} ${diffCfg.label})`;
   }, [elapsedSec, diffCfg.durationLabel, diffCfg.label]);
 
@@ -120,10 +124,10 @@ export default function GameResultClient({
       return Array.from(map.values());
     }
 
-    // Fallback if someone navigated to /games/result directly via URL with score < total
     if (incorrectCount > 0) {
       const fallbackConcept =
-        subject.concepts.find((c) => c.id === conceptId) || subject.concepts[0];
+        subject.concepts.find((c) => c.id === conceptId) ||
+        subject.concepts[0];
       return [
         {
           conceptId: fallbackConcept.id,
@@ -135,7 +139,13 @@ export default function GameResultClient({
       ];
     }
     return [];
-  }, [hasRecordedRounds, roundResults, incorrectCount, subject.concepts, conceptId]);
+  }, [
+    hasRecordedRounds,
+    roundResults,
+    incorrectCount,
+    subject.concepts,
+    conceptId,
+  ]);
 
   function handlePlayAgain() {
     const current = readStudySession();
@@ -147,12 +157,7 @@ export default function GameResultClient({
       });
     }
     router.push(
-      ctaMap.startGame(
-        gameConfig.slug,
-        subject.slug,
-        conceptId,
-        diffCfg.mode
-      )
+      ctaMap.startGame(gameConfig.slug, subject.slug, conceptId, diffCfg.mode)
     );
   }
 
@@ -164,180 +169,181 @@ export default function GameResultClient({
     router.push(`/ai-screen${queryParam}`);
   }
 
+  const classLevel = learner?.classLevel || Number(learner?.grade) || 6;
+  const board = learner?.board || "CBSE";
+
   return (
     <StreetShell
       bg="#ffffff"
       backHref={`/subjects/${subject.slug}`}
       backLabel={`Back to ${subject.house}`}
     >
-      <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
         {/* ============================================================
-            TOP REVISION SUMMARY BANNER
+            TOP REVISION SUMMARY BANNER (FIGMA PERIWINKLE CELEBRATION)
             ============================================================ */}
         <section
           style={{
             display: "grid",
-            gridTemplateColumns: "1.35fr 0.65fr",
-            gap: 24,
+            gridTemplateColumns: "1.32fr 0.68fr",
+            gap: 26,
             alignItems: "center",
-            padding: "22px 28px",
-            borderRadius: 24,
-            backgroundColor: "#e4ebf8",
+            padding: "26px 30px",
+            borderRadius: 28,
+            backgroundColor: "var(--ls-blue)",
           }}
         >
           <div>
-            <div style={{ display: "flex", gap: 8, marginBottom: 8 }}>
-              <span
-                style={{
-                  padding: "4px 10px",
-                  borderRadius: 6,
-                  backgroundColor: "#e5f9ed",
-                  color: "#14532d",
-                  fontSize: 10,
-                  fontWeight: 800,
-                  letterSpacing: "0.06em",
-                }}
-              >
-                GAME COMPLETE • REVISION SUMMARY
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 8,
+                marginBottom: 10,
+              }}
+            >
+              <span className="ls-badge ls-badge-mint">
+                ✦ GAME COMPLETE • REVISION SUMMARY
               </span>
               <span
+                className="ls-badge"
                 style={{
-                  padding: "4px 10px",
-                  borderRadius: 6,
-                  backgroundColor: "rgba(255,255,255,0.8)",
-                  color: "#0d0e11",
-                  fontSize: 10,
-                  fontWeight: 700,
+                  backgroundColor: "rgba(255, 255, 255, 0.88)",
+                  color: "var(--ls-ink)",
                 }}
               >
-                Class {learner?.classLevel || learner?.grade || 6} •{" "}
-                {learner?.board || "CBSE"} • {gameConfig.name} • {subject.house}
+                Class {classLevel} •{" "}
+                {board === "ICSE"
+                  ? classLevel >= 11
+                    ? "ISC (CISCE)"
+                    : "ICSE (CISCE)"
+                  : "CBSE (NCERT)"}{" "}
+                • {gameConfig.name} • {subject.house}
               </span>
             </div>
 
-            <h1
-              style={{
-                margin: "0 0 6px",
-                fontSize: "clamp(26px, 3vw, 36px)",
-                fontWeight: 700,
-                letterSpacing: "-0.03em",
-                color: "#0d0e11",
-              }}
-            >
+            <h1 className="ls-h1" style={{ marginBottom: 8 }}>
               {accuracyPct}% Session Accuracy ({correctCount} / {attemptedCount}{" "}
               Correct)
             </h1>
 
             <p
+              className="ls-body"
               style={{
-                margin: "0 0 16px",
-                fontSize: 14,
-                color: "#2d3748",
-                lineHeight: 1.45,
+                marginBottom: 18,
+                color: "var(--ls-ink-secondary)",
+                maxWidth: 640,
+                fontSize: 14.5,
               }}
             >
               {weakConcepts.length === 0
-                ? `Spotless street run in ${gameConfig.name}! Every concept you practised was answered accurately and saved to your Learning Street progress.`
-                : `You completed ${attemptedCount} street tasks in ${gameConfig.name}. We spotted ${weakConcepts.length} ${weakConcepts.length === 1 ? "concept" : "concepts"} that need a quick revision with AI Aunty.`}
+                ? `Spotless street run in ${gameConfig.name}! Every concept you practised was answered accurately and saved to your Learning Street neighbourhood progress.`
+                : `You completed ${attemptedCount} street tasks in ${gameConfig.name}. We spotted ${weakConcepts.length} ${
+                    weakConcepts.length === 1 ? "concept" : "concepts"
+                  } that would benefit from a quick step-by-step chat with AI Aunty.`}
             </p>
 
-            {/* 8 Key Revision Summary Metrics */}
+            {/* 4 Key Revision Summary Metric Tiles */}
             <div
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-                gap: 10,
+                gap: 12,
               }}
             >
               <div
                 style={{
-                  padding: "10px 14px",
-                  borderRadius: 14,
-                  backgroundColor: "rgba(255,255,255,0.88)",
+                  padding: "12px 16px",
+                  borderRadius: 16,
+                  backgroundColor: "rgba(255, 255, 255, 0.92)",
+                  boxShadow: "var(--ls-shadow-xs)",
                 }}
               >
-                <span
+                <span className="ls-eyebrow" style={{ fontSize: 10 }}>
+                  SCORE &amp; ACCURACY
+                </span>
+                <strong
                   style={{
                     display: "block",
-                    fontSize: 10,
-                    fontWeight: 700,
-                    color: "#555861",
-                    textTransform: "uppercase",
+                    fontSize: 20,
+                    fontWeight: 800,
+                    color: "var(--ls-ink)",
+                    marginTop: 4,
                   }}
                 >
-                  SCORE & ACCURACY
-                </span>
-                <strong style={{ fontSize: 18, color: "#0d0e11" }}>
                   {correctCount}/{attemptedCount} ({accuracyPct}%)
                 </strong>
               </div>
 
               <div
                 style={{
-                  padding: "10px 14px",
-                  borderRadius: 14,
-                  backgroundColor: "rgba(255,255,255,0.88)",
+                  padding: "12px 16px",
+                  borderRadius: 16,
+                  backgroundColor: "rgba(255, 255, 255, 0.92)",
+                  boxShadow: "var(--ls-shadow-xs)",
                 }}
               >
-                <span
+                <span className="ls-eyebrow" style={{ fontSize: 10 }}>
+                  CORRECT / MISSED
+                </span>
+                <strong
                   style={{
                     display: "block",
-                    fontSize: 10,
-                    fontWeight: 700,
-                    color: "#555861",
-                    textTransform: "uppercase",
+                    fontSize: 20,
+                    fontWeight: 800,
+                    color: "var(--ls-ink)",
+                    marginTop: 4,
                   }}
                 >
-                  CORRECT / WRONG
-                </span>
-                <strong style={{ fontSize: 18, color: "#0d0e11" }}>
-                  <span style={{ color: "#2b8a3e" }}>{correctCount} ✓</span> •{" "}
+                  <span style={{ color: "#15803d" }}>{correctCount} ✓</span> •{" "}
                   <span style={{ color: "#e03131" }}>{incorrectCount} ✕</span>
                 </strong>
               </div>
 
               <div
                 style={{
-                  padding: "10px 14px",
-                  borderRadius: 14,
-                  backgroundColor: "rgba(255,255,255,0.88)",
+                  padding: "12px 16px",
+                  borderRadius: 16,
+                  backgroundColor: "rgba(255, 255, 255, 0.92)",
+                  boxShadow: "var(--ls-shadow-xs)",
                 }}
               >
-                <span
+                <span className="ls-eyebrow" style={{ fontSize: 10 }}>
+                  REWARDS EARNED
+                </span>
+                <strong
                   style={{
                     display: "block",
-                    fontSize: 10,
-                    fontWeight: 700,
-                    color: "#555861",
-                    textTransform: "uppercase",
+                    fontSize: 20,
+                    fontWeight: 800,
+                    color: "var(--ls-ink)",
+                    marginTop: 4,
                   }}
                 >
-                  XP & STONES EARNED
-                </span>
-                <strong style={{ fontSize: 18, color: "#0d0e11" }}>
                   +{xpEarned} XP • {stonesEarned} Stones
                 </strong>
               </div>
 
               <div
                 style={{
-                  padding: "10px 14px",
-                  borderRadius: 14,
-                  backgroundColor: "rgba(255,255,255,0.88)",
+                  padding: "12px 16px",
+                  borderRadius: 16,
+                  backgroundColor: "rgba(255, 255, 255, 0.92)",
+                  boxShadow: "var(--ls-shadow-xs)",
                 }}
               >
-                <span
+                <span className="ls-eyebrow" style={{ fontSize: 10 }}>
+                  TIME &amp; MODE
+                </span>
+                <strong
                   style={{
                     display: "block",
-                    fontSize: 10,
-                    fontWeight: 700,
-                    color: "#555861",
-                    textTransform: "uppercase",
+                    fontSize: 15,
+                    fontWeight: 800,
+                    color: "var(--ls-ink)",
+                    marginTop: 6,
                   }}
                 >
-                  SESSION COMPLETED
-                </span>
-                <strong style={{ fontSize: 15, color: "#0d0e11" }}>
                   {formattedTime}
                 </strong>
               </div>
@@ -346,10 +352,13 @@ export default function GameResultClient({
 
           <div
             style={{
-              height: 170,
-              borderRadius: 18,
-              backgroundColor: "rgba(255,255,255,0.65)",
-              padding: 12,
+              height: 190,
+              borderRadius: 22,
+              backgroundColor: "rgba(255, 255, 255, 0.82)",
+              padding: 16,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
             }}
           >
             <FigmaGameArt gameSlug={gameConfig.slug} />
@@ -357,23 +366,22 @@ export default function GameResultClient({
         </section>
 
         {/* ============================================================
-            BOTTOM ROW: "THINGS TO REVISE" (NEEDS MORE PRACTICE) + ACTIONS
+            BOTTOM ROW: "THINGS TO REVISE" + AI AUNTY CHARACTER HANDOFF
             ============================================================ */}
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "1.25fr 0.75fr",
-            gap: 22,
+            gridTemplateColumns: "1.22fr 0.78fr",
+            gap: 24,
             alignItems: "start",
           }}
         >
-          {/* Left: Things to revise / NEEDS MORE PRACTICE */}
+          {/* Left: Things to Revise / Needs More Practice */}
           <section
+            className="ls-card"
             style={{
-              padding: "20px 24px",
-              borderRadius: 20,
-              backgroundColor: "#f7f9fc",
-              border: "1px solid #e4e8f0",
+              backgroundColor: "var(--ls-surface-muted)",
+              padding: "22px 26px",
             }}
           >
             <div
@@ -381,58 +389,43 @@ export default function GameResultClient({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-                marginBottom: 12,
+                marginBottom: 14,
               }}
             >
               <div>
                 <span
-                  style={{
-                    display: "inline-block",
-                    padding: "4px 10px",
-                    borderRadius: 6,
-                    backgroundColor:
-                      weakConcepts.length > 0 ? "#fce7eb" : "#e5f9ed",
-                    color: weakConcepts.length > 0 ? "#9c2b4c" : "#14532d",
-                    fontSize: 10,
-                    fontWeight: 800,
-                    letterSpacing: "0.08em",
-                    marginBottom: 4,
-                  }}
+                  className={`ls-badge ${
+                    weakConcepts.length > 0 ? "ls-badge-pink" : "ls-badge-mint"
+                  }`}
+                  style={{ marginBottom: 6 }}
                 >
                   {weakConcepts.length > 0
                     ? "NEEDS MORE PRACTICE"
                     : "ALL CONCEPTS ACCURATE"}
                 </span>
-                <h2
-                  style={{
-                    margin: 0,
-                    fontSize: 20,
-                    fontWeight: 700,
-                    color: "#0d0e11",
-                  }}
-                >
+                <h2 className="ls-h2" style={{ fontSize: 22 }}>
                   Things to revise
                 </h2>
               </div>
 
-              <span style={{ fontSize: 12, fontWeight: 700, color: "#555861" }}>
+              <span className="ls-caption" style={{ fontWeight: 700 }}>
                 {weakConcepts.length}{" "}
                 {weakConcepts.length === 1
-                  ? "concept needs revision"
-                  : "concepts need revision"}
+                  ? "concept flagged"
+                  : "concepts flagged"}
               </span>
             </div>
 
             {weakConcepts.length > 0 ? (
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {weakConcepts.map((item) => (
                   <div
                     key={item.conceptId}
                     style={{
-                      padding: "14px 16px",
-                      borderRadius: 16,
+                      padding: "16px 18px",
+                      borderRadius: 18,
                       backgroundColor: "#ffffff",
-                      border: "1px solid #e6e8ef",
+                      border: "1px solid var(--ls-line)",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "space-between",
@@ -444,8 +437,8 @@ export default function GameResultClient({
                         style={{
                           display: "block",
                           fontSize: 16,
-                          color: "#0d0e11",
-                          marginBottom: 3,
+                          color: "var(--ls-ink)",
+                          marginBottom: 4,
                         }}
                       >
                         {item.conceptTitle}
@@ -453,163 +446,174 @@ export default function GameResultClient({
                       <span
                         style={{
                           display: "block",
-                          fontSize: 12,
-                          color: "#555861",
+                          fontSize: 12.5,
+                          color: "var(--ls-ink-secondary)",
+                          lineHeight: 1.45,
                         }}
                       >
-                        Note: {item.misconception}
+                        <strong>Watch out:</strong> {item.misconception}
                       </span>
                     </div>
 
-                    <span
+                    <div
                       style={{
-                        padding: "6px 12px",
-                        borderRadius: 999,
-                        backgroundColor: "#fce7eb",
-                        color: "#9c2b4c",
-                        fontSize: 12,
-                        fontWeight: 700,
-                        whiteSpace: "nowrap",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 8,
+                        flexShrink: 0,
                       }}
                     >
-                      {item.mistakes}{" "}
-                      {item.mistakes === 1 ? "mistake" : "mistakes"}
-                    </span>
+                      <span
+                        className="ls-badge ls-badge-pink"
+                        style={{ borderRadius: 999, padding: "6px 12px" }}
+                      >
+                        {item.mistakes}{" "}
+                        {item.mistakes === 1 ? "mistake" : "mistakes"}
+                      </span>
+
+                      <Link
+                        href={`/ai-screen?from=game-result&concepts=${encodeURIComponent(
+                          item.conceptTitle
+                        )}`}
+                        className="ls-btn ls-btn-ghost ls-btn-sm"
+                      >
+                        Ask AI Aunty →
+                      </Link>
+                    </div>
                   </div>
                 ))}
               </div>
             ) : (
               <div
                 style={{
-                  padding: "16px 18px",
-                  borderRadius: 16,
-                  backgroundColor: "#ffffff",
-                  border: "1px solid #e6e8ef",
+                  padding: "18px 20px",
+                  borderRadius: 18,
+                  backgroundColor: "var(--ls-mint)",
+                  color: "var(--ls-mint-ink)",
                 }}
               >
                 <strong
                   style={{
                     display: "block",
-                    fontSize: 15,
-                    color: "#14532d",
+                    fontSize: 16,
                     marginBottom: 4,
                   }}
                 >
                   ✓ Zero mistakes in this session!
                 </strong>
-                <p style={{ margin: 0, fontSize: 13, color: "#555861" }}>
-                  You answered every task accurately. You can still open AI
-                  Aunty to explore deeper real-world examples of{" "}
-                  <strong>{subject.name}</strong>.
+                <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.5 }}>
+                  You answered every task accurately. You can still visit AI
+                  Aunty for deeper real-world analogies in{" "}
+                  <strong>{subject.name}</strong> or hop to the next concept
+                  stone.
                 </p>
               </div>
             )}
           </section>
 
-          {/* Right: Action Buttons ([Revise with AI Aunty →], [Play Again], [Back to Street]) */}
+          {/* Right: Character-Led AI Aunty Handoff & Next Actions */}
           <section
             style={{
-              padding: "20px 24px",
-              borderRadius: 20,
-              backgroundColor: "#f7f9fc",
-              border: "1px solid #e4e8f0",
+              padding: "22px 26px",
+              borderRadius: 24,
+              backgroundColor:
+                weakConcepts.length > 0
+                  ? "var(--ls-pink-soft)"
+                  : "var(--ls-surface-muted)",
+              border:
+                weakConcepts.length > 0
+                  ? "1px solid #f7cdd8"
+                  : "1px solid var(--ls-line)",
               display: "flex",
               flexDirection: "column",
-              gap: 12,
+              gap: 14,
             }}
           >
-            <span
+            <div
               style={{
-                fontSize: 10,
-                fontWeight: 800,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "#6b7079",
+                display: "grid",
+                gridTemplateColumns: "1fr 84px",
+                gap: 12,
+                alignItems: "center",
               }}
             >
-              NEXT STEPS ON LEARNING STREET
-            </span>
+              <div>
+                <span
+                  className="ls-eyebrow"
+                  style={{
+                    color:
+                      weakConcepts.length > 0
+                        ? "var(--ls-pink-ink)"
+                        : "var(--ls-muted)",
+                  }}
+                >
+                  👩‍🏫 NEXT STEPS ON STUDY STREET
+                </span>
 
-            <h3
+                <h3
+                  className="ls-h3"
+                  style={{ marginTop: 4, fontSize: 19 }}
+                >
+                  {weakConcepts.length > 0
+                    ? `Fix your ${weakConcepts.length} weak ${
+                        weakConcepts.length === 1 ? "concept" : "concepts"
+                      } with AI Aunty`
+                    : "Keep your street streak going!"}
+                </h3>
+              </div>
+
+              <div style={{ width: 84, height: 68 }}>
+                <FigmaAiAuntyArt />
+              </div>
+            </div>
+
+            <p
               style={{
-                margin: "0 0 4px",
-                fontSize: 18,
-                fontWeight: 700,
-                color: "#0d0e11",
+                margin: 0,
+                fontSize: 13,
+                lineHeight: 1.5,
+                color:
+                  weakConcepts.length > 0
+                    ? "var(--ls-pink-ink)"
+                    : "var(--ls-ink-secondary)",
               }}
             >
-              {weakConcepts.length > 0
-                ? `Fix your ${weakConcepts.length} weak ${
-                    weakConcepts.length === 1 ? "concept" : "concepts"
-                  } with AI Aunty`
-                : "Keep your street streak going!"}
-            </h3>
-
-            <p style={{ margin: "0 0 6px", fontSize: 13, color: "#555861" }}>
-              AI Aunty already has your session results and wrong answers ready
-              so you don&apos;t have to type what went wrong.
+              AI Aunty already has your session results and missed questions
+              ready so you don&apos;t have to explain what went wrong.
             </p>
 
             {/* Primary CTA: [Revise with AI Aunty →] */}
             <button
               type="button"
               onClick={handleReviseWithAiAunty}
+              className="ls-btn ls-btn-primary"
               style={{
                 width: "100%",
-                padding: "14px 20px",
-                borderRadius: 14,
-                border: "none",
-                backgroundColor: "#0d0e11",
-                color: "#ffffff",
-                fontSize: 14,
-                fontWeight: 700,
-                display: "flex",
-                alignItems: "center",
                 justifyContent: "space-between",
-                cursor: "pointer",
+                minHeight: 48,
               }}
             >
-              <span>Revise with AI Aunty</span>
-              <span>→</span>
+              <span>👩‍🏫 Revise with AI Aunty</span>
+              <span aria-hidden="true">→</span>
             </button>
 
             {/* Secondary CTA: [Play Again] */}
             <button
               type="button"
               onClick={handlePlayAgain}
-              style={{
-                width: "100%",
-                padding: "13px 20px",
-                borderRadius: 14,
-                border: "1px solid #d5d8e0",
-                backgroundColor: "#e4ebf8",
-                color: "#0d0e11",
-                fontSize: 14,
-                fontWeight: 700,
-                cursor: "pointer",
-              }}
+              className="ls-btn ls-btn-secondary"
+              style={{ width: "100%", minHeight: 46 }}
             >
-              Play Again
+              Play {gameConfig.name} Again
             </button>
 
-            {/* Tertiary CTA: [Back to Street] */}
+            {/* Tertiary CTA: [Back to Study Street] */}
             <Link
               href="/hub"
-              style={{
-                width: "100%",
-                padding: "13px 20px",
-                borderRadius: 14,
-                border: "1px solid #d5d8e0",
-                backgroundColor: "#ffffff",
-                color: "#0d0e11",
-                fontSize: 14,
-                fontWeight: 700,
-                textAlign: "center",
-                textDecoration: "none",
-                boxSizing: "border-box",
-              }}
+              className="ls-btn ls-btn-ghost"
+              style={{ width: "100%", minHeight: 46 }}
             >
-              Back to Street
+              Back to Study Street
             </Link>
           </section>
         </div>
