@@ -1,0 +1,426 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+
+interface AudioVolumes {
+  ambience: number;
+  effects: number;
+}
+
+const STORAGE_KEY = "learning-street-audio-vol-v1";
+
+/**
+ * STAGE 5: Layered Procedural Web Audio Soundscape & Accessible Controls
+ * - Never autoplays before explicit user interaction.
+ * - Provides separate Street Ambience and Interaction Effects volume sliders.
+ * - Automatically pauses when browser tab is inactive or when leaving the street (/hub unmount).
+ */
+export function StreetAudioController() {
+  const [soundOn, setSoundOn] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [vol, setVol] = useState<AudioVolumes>({ ambience: 0.55, effects: 0.7 });
+
+  const ctxRef = useRef<AudioContext | null>(null);
+  const ambGainRef = useRef<GainNode | null>(null);
+  const fxGainRef = useRef<GainNode | null>(null);
+  const noiseBufRef = useRef<AudioBuffer | null>(null);
+  const soundOnRef = useRef(false);
+  const timersRef = useRef<number[]>([]);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        setVol({
+          ambience:
+            typeof parsed.ambience === "number" ? parsed.ambience : 0.55,
+          effects: typeof parsed.effects === "number" ? parsed.effects : 0.7,
+        });
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  useEffect(() => {
+    soundOnRef.current = soundOn;
+    if (ambGainRef.current && fxGainRef.current) {
+      ambGainRef.current.gain.value = soundOn ? vol.ambience * 0.75 : 0;
+      fxGainRef.current.gain.value = soundOn ? vol.effects : 0;
+    }
+  }, [soundOn, vol]);
+
+  const saveVol = (next: AudioVolumes) => {
+    setVol(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const initAudioContext = () => {
+    if (ctxRef.current) return ctxRef.current;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext })
+        .webkitAudioContext;
+    const ctx = new AudioCtx();
+    const ambGain = ctx.createGain();
+    const fxGain = ctx.createGain();
+    ambGain.gain.value = vol.ambience * 0.75;
+    fxGain.gain.value = vol.effects;
+    ambGain.connect(ctx.destination);
+    fxGain.connect(ctx.destination);
+
+    // 2-second white/pink noise buffer for breeze, leaves, stone landings, and indistinct distant chatter
+    const noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const data = noiseBuf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+
+    // Continuous subtle background street murmur & warm afternoon breeze LFO filters
+    const murmurBands: [number, number][] = [
+      [310, 0.055], // Indistinct distant neighbour chatter warmth
+      [720, 0.032], // Soft afternoon street hum
+    ];
+    murmurBands.forEach(([freq, gainVal], idx) => {
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuf;
+      src.loop = true;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = freq;
+      filter.Q.value = 1.3;
+      const modGain = ctx.createGain();
+      modGain.gain.value = gainVal;
+
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      lfo.frequency.value = 0.21 + idx * 0.16;
+      lfoGain.gain.value = gainVal * 0.75;
+      lfo.connect(lfoGain).connect(modGain.gain);
+      lfo.start();
+
+      src.connect(filter).connect(modGain).connect(ambGain);
+      src.start();
+    });
+
+    ctxRef.current = ctx;
+    ambGainRef.current = ambGain;
+    fxGainRef.current = fxGain;
+    noiseBufRef.current = noiseBuf;
+    return ctx;
+  };
+
+  const playTone = (
+    freq: number,
+    delaySec: number,
+    durSec: number,
+    type: OscillatorType,
+    peakGain: number,
+    dest: "amb" | "fx",
+    endFreq?: number
+  ) => {
+    const ctx = ctxRef.current;
+    const target = dest === "amb" ? ambGainRef.current : fxGainRef.current;
+    if (!ctx || !target || !soundOnRef.current || ctx.state !== "running")
+      return;
+
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    const t0 = ctx.currentTime + delaySec;
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    if (endFreq) {
+      osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + durSec);
+    }
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(peakGain, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + durSec);
+    osc.connect(g).connect(target);
+    osc.start(t0);
+    osc.stop(t0 + durSec + 0.04);
+  };
+
+  const playFilteredNoise = (
+    delaySec: number,
+    durSec: number,
+    freq: number,
+    filterType: BiquadFilterType,
+    peakGain: number,
+    dest: "amb" | "fx"
+  ) => {
+    const ctx = ctxRef.current;
+    const buf = noiseBufRef.current;
+    const target = dest === "amb" ? ambGainRef.current : fxGainRef.current;
+    if (
+      !ctx ||
+      !buf ||
+      !target ||
+      !soundOnRef.current ||
+      ctx.state !== "running"
+    )
+      return;
+
+    const src = ctx.createBufferSource();
+    const filter = ctx.createBiquadFilter();
+    const g = ctx.createGain();
+    const t0 = ctx.currentTime + delaySec;
+
+    src.buffer = buf;
+    filter.type = filterType;
+    filter.frequency.value = freq;
+    g.gain.setValueAtTime(peakGain, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + durSec);
+
+    src.connect(filter).connect(g).connect(target);
+    src.start(t0, Math.random());
+    src.stop(t0 + durSec);
+  };
+
+  // Sound Effects Catalog
+  const playSoundCue = (
+    cue: "bird" | "cowbell" | "bikebell" | "leaves" | "stone" | "hop" | "chime" | "door"
+  ) => {
+    if (!soundOnRef.current || document.hidden) return;
+    switch (cue) {
+      case "bird": {
+        const notes = 2 + Math.floor(Math.random() * 3);
+        const baseF = 2400 + Math.random() * 1600;
+        for (let i = 0; i < notes; i++) {
+          playTone(
+            baseF,
+            i * 0.14,
+            0.1,
+            "sine",
+            0.045,
+            "amb",
+            baseF * (1.28 + Math.random() * 0.25)
+          );
+        }
+        break;
+      }
+      case "cowbell": {
+        [587, 845].forEach((f) =>
+          playTone(f, 0, 1.25, "triangle", 0.055, "amb")
+        );
+        break;
+      }
+      case "bikebell": {
+        [0, 0.16, 0.32].forEach((t) =>
+          playTone(2050, t, 0.26, "sine", 0.055, "fx")
+        );
+        break;
+      }
+      case "leaves": {
+        playFilteredNoise(0, 1.5, 4800, "highpass", 0.022, "amb");
+        break;
+      }
+      case "stone": {
+        playFilteredNoise(0, 0.075, 680, "lowpass", 0.24, "fx");
+        break;
+      }
+      case "hop": {
+        playFilteredNoise(0, 0.055, 420, "lowpass", 0.11, "fx");
+        break;
+      }
+      case "chime": {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) =>
+          playTone(f, idx * 0.095, 0.45, "triangle", 0.065, "fx")
+        );
+        break;
+      }
+      case "door": {
+        playFilteredNoise(0, 0.35, 360, "bandpass", 0.12, "fx");
+        playTone(440, 0.05, 0.28, "triangle", 0.07, "fx", 660);
+        break;
+      }
+    }
+  };
+
+  // Set up randomized ambient loops, visibility handler, and hopscotch / house event listeners
+  useEffect(() => {
+    const scheduleRandom = (
+      cue: "bird" | "cowbell" | "leaves" | "bikebell",
+      minSec: number,
+      maxSec: number
+    ) => {
+      const tick = () => {
+        const delayMs = (minSec + Math.random() * (maxSec - minSec)) * 1000;
+        const id = window.setTimeout(() => {
+          playSoundCue(cue);
+          tick();
+        }, delayMs);
+        timersRef.current.push(id);
+      };
+      tick();
+    };
+
+    scheduleRandom("bird", 4, 11);
+    scheduleRandom("leaves", 8, 19);
+    scheduleRandom("cowbell", 16, 36);
+    scheduleRandom("bikebell", 20, 32);
+
+    const onAmbientCue = (e: Event) => {
+      const detail = (e as CustomEvent<{ cue?: string }>).detail;
+      if (
+        detail?.cue === "stone" ||
+        detail?.cue === "chime" ||
+        detail?.cue === "hop" ||
+        detail?.cue === "door"
+      ) {
+        playSoundCue(detail.cue);
+      }
+    };
+
+    const onVisibility = () => {
+      const ctx = ctxRef.current;
+      if (!ctx || !soundOnRef.current) return;
+      if (document.hidden) {
+        ctx.suspend();
+      } else {
+        ctx.resume();
+      }
+    };
+
+    window.addEventListener("ls-ambient-cue", onAmbientCue);
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      timersRef.current.forEach((id) => window.clearTimeout(id));
+      timersRef.current = [];
+      window.removeEventListener("ls-ambient-cue", onAmbientCue);
+      document.removeEventListener("visibilitychange", onVisibility);
+      if (ctxRef.current) {
+        ctxRef.current.close().catch(() => {});
+        ctxRef.current = null;
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleToggleSound = () => {
+    const ctx = initAudioContext();
+    const nextState = !soundOn;
+    setSoundOn(nextState);
+    if (nextState) {
+      ctx.resume();
+      setTimeout(() => playSoundCue("bird"), 180);
+    } else {
+      ctx.suspend();
+    }
+  };
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 12,
+        right: 12,
+        zIndex: 12,
+        display: "flex",
+        alignItems: "center",
+        gap: 8,
+        padding: "6px 10px",
+        borderRadius: 999,
+        backgroundColor: "rgba(255, 255, 255, 0.94)",
+        border: "1.5px solid var(--ls-ink)",
+        boxShadow: "0 8px 24px rgba(15, 23, 42, 0.12)",
+        backdropFilter: "blur(8px)",
+      }}
+      role="region"
+      aria-label="Neighbourhood Ambient Audio Controls"
+    >
+      <button
+        type="button"
+        onClick={handleToggleSound}
+        aria-pressed={soundOn}
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 6,
+          padding: "5px 12px",
+          borderRadius: 999,
+          border: "none",
+          backgroundColor: soundOn ? "var(--ls-mint)" : "var(--ls-ink)",
+          color: soundOn ? "var(--ls-mint-ink)" : "#ffffff",
+          fontSize: 12,
+          fontWeight: 800,
+          cursor: "pointer",
+          transition: "all 0.16s ease",
+        }}
+      >
+        <span aria-hidden="true">{soundOn ? "🔊" : "🔇"}</span>
+        <span>{soundOn ? "Street Sound On" : "Street Sound Off"}</span>
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setExpanded((prev) => !prev)}
+        aria-expanded={expanded}
+        title="Adjust street ambience and effects volume"
+        style={{
+          padding: "4px 8px",
+          borderRadius: 999,
+          border: "1px solid var(--ls-line)",
+          backgroundColor: "#ffffff",
+          color: "var(--ls-ink)",
+          fontSize: 11,
+          fontWeight: 700,
+          cursor: "pointer",
+        }}
+      >
+        {expanded ? "Hide Mixer" : "Mixer 🎚️"}
+      </button>
+
+      {expanded && (
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            padding: "0 8px",
+            fontSize: 11,
+            fontWeight: 700,
+            color: "var(--ls-ink)",
+          }}
+        >
+          <label style={{ display: "flex", alignItems: "center", gap: 5 }}>
+            <span>Street</span>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value={vol.ambience}
+              onChange={(e) =>
+                saveVol({ ...vol, ambience: Number(e.target.value) })
+              }
+              aria-label="Street ambience volume"
+              style={{ width: 64, accentColor: "var(--ls-ink)" }}
+            />
+          </label>
+
+          <label style={{ display: "flex", alignItems: "center", gap: 5 }}>
+            <span>Effects</span>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value={vol.effects}
+              onChange={(e) =>
+                saveVol({ ...vol, effects: Number(e.target.value) })
+              }
+              aria-label="Interaction effects volume"
+              style={{ width: 64, accentColor: "var(--ls-ink)" }}
+            />
+          </label>
+        </div>
+      )}
+    </div>
+  );
+}

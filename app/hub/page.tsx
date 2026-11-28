@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { StreetShell } from "@/components/StreetShell";
+import { StreetAudioController } from "@/components/StreetAudioController";
 import {
   FigmaStreetScene,
   FigmaHouseArt,
@@ -240,102 +241,13 @@ export default function Hub() {
                 Explore All Houses
               </Link>
             </div>
-
-            {/* Compact Progress Preview Connected to /progress & 1-Click Revision */}
-            <div className="ls-hub-progress-preview">
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 10,
-                }}
-              >
-                <span className="ls-eyebrow" style={{ color: "#2d4379" }}>
-                  🗼 NEIGHBOURHOOD PROGRESS • {overallStreetPct}% MASTERED
-                </span>
-                <Link
-                  href="/progress"
-                  style={{
-                    fontSize: 12,
-                    fontWeight: 700,
-                    color: "var(--ls-blue-strong)",
-                    textDecoration: "none",
-                  }}
-                >
-                  Open Progress →
-                </Link>
-              </div>
-
-              {/* Progress Bar */}
-              <div
-                style={{
-                  height: 6,
-                  borderRadius: 999,
-                  backgroundColor: "#ffffff",
-                  overflow: "hidden",
-                }}
-              >
-                <div
-                  style={{
-                    width: `${Math.max(overallStreetPct, 6)}%`,
-                    height: "100%",
-                    backgroundColor: "var(--ls-pink)",
-                    borderRadius: 999,
-                  }}
-                />
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 10,
-                  fontSize: 12.5,
-                  color: "var(--ls-ink-secondary)",
-                }}
-              >
-                <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-                  <span>
-                    <strong style={{ color: "var(--ls-ink)" }}>
-                      {progress.xp} XP
-                    </strong>
-                  </span>
-                  <span>•</span>
-                  <span>
-                    <strong style={{ color: "var(--ls-ink)" }}>
-                      {progress.masteredConcepts.length}
-                    </strong>{" "}
-                    stones
-                  </span>
-                  <span>•</span>
-                  <span>
-                    <strong style={{ color: "var(--ls-ink)" }}>
-                      {progress.streak}d
-                    </strong>{" "}
-                    streak
-                  </span>
-                </div>
-
-                <Link
-                  href={revisePrimaryHref}
-                  style={{
-                    fontSize: 12,
-                    fontWeight: 700,
-                    color: "var(--ls-ink)",
-                    textDecoration: "underline",
-                  }}
-                >
-                  Up next: {nextRecommendation.nextConcept.title} →
-                </Link>
-              </div>
-            </div>
           </div>
 
           {/* Central & Right: Large Colourful Isometric Neighbourhood with Interactive Labelled Houses */}
           <div className="ls-hub-street-stage">
+            {/* Stage 5: Accessible Ambient Audio & Soundscape Controller */}
+            <StreetAudioController />
+
             <div className="ls-hub-street-artwork">
               <FigmaStreetScene />
             </div>
@@ -359,6 +271,15 @@ export default function Hub() {
                   key={subj.id}
                   href={`/subjects/${subj.slug}`}
                   className="ls-house-hotspot"
+                  onClick={() => {
+                    if (typeof window !== "undefined") {
+                      window.dispatchEvent(
+                        new CustomEvent("ls-ambient-cue", {
+                          detail: { cue: "door" },
+                        })
+                      );
+                    }
+                  }}
                   style={{
                     top: pos.top,
                     left: pos.left,
