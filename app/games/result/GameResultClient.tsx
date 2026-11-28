@@ -41,6 +41,11 @@ export default function GameResultClient({
       saveStudySession(completed);
       setSessionData(completed);
     }
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("ls-ambient-cue", { detail: { cue: "chime" } })
+      );
+    }
   }, []);
 
   const subject =

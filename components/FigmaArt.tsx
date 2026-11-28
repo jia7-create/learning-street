@@ -333,8 +333,9 @@ export function FigmaSubjectMotifBadge({
 /**
  * Articulated SVG Indian Neighbourhood Resident Character
  * Used in Stage 3 (Aunties chatting, Uncle watering plants, Running child, Waving neighbour)
+ * and Stage 7 (Interactive Learner Avatar hopping across the Subject House Hopscotch Court)
  */
-function StreetResidentSvg({
+export function StreetResidentSvg({
   id,
   className = "",
   x = 0,
@@ -1340,7 +1341,7 @@ export function FigmaAiAuntyArt({
   return (
     <svg
       viewBox="700 940 420 290"
-      className={className}
+      className={`ls-float-slow ${className}`}
       style={{ width: "100%", height: "100%", display: "block", ...style }}
       aria-label="AI Aunty neighborhood table"
     >
@@ -1349,6 +1350,18 @@ export function FigmaAiAuntyArt({
         width="1200"
         height="1697"
       />
+      {/* Rising Chai Steam at AI Aunty's Café Tables */}
+      {[0.1, 1.5].map((delay, idx) => (
+        <circle
+          key={`aunty-crop-steam-${idx}`}
+          cx={815 + idx * 125}
+          cy={1135}
+          r="5"
+          fill="#ffffff"
+          className="ls-env-steam"
+          style={{ animationDelay: `-${delay}s` }}
+        />
+      ))}
     </svg>
   );
 }

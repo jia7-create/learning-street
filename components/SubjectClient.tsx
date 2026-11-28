@@ -3,7 +3,11 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { StreetShell } from "@/components/StreetShell";
-import { FigmaHouseArt, FigmaSubjectMotifBadge } from "@/components/FigmaArt";
+import {
+  FigmaHouseArt,
+  FigmaSubjectMotifBadge,
+  StreetResidentSvg,
+} from "@/components/FigmaArt";
 import { useLearning } from "@/components/LearningProvider";
 import { getSubjectById } from "@/lib/curriculum";
 import { games } from "@/lib/games";
@@ -11,27 +15,31 @@ import { ctaMap } from "@/lib/cta-map";
 
 const HOUSE_HERO_TINTS: Record<
   string,
-  { bg: string; border: string; badgeClass: string }
+  { bg: string; border: string; badgeClass: string; outfit: string }
 > = {
   biology: {
     bg: "#eef9f1",
     border: "#ccecd7",
     badgeClass: "ls-badge-mint",
+    outfit: "#16a34a",
   },
   maths: {
     bg: "#eef2fc",
     border: "#d5e0f7",
     badgeClass: "ls-badge-blue",
+    outfit: "#2563eb",
   },
   english: {
     bg: "#fdf0f4",
     border: "#f7d4df",
     badgeClass: "ls-badge-pink",
+    outfit: "#e11d48",
   },
   history: {
     bg: "#fef8e4",
     border: "#f5e3ab",
     badgeClass: "ls-badge-yellow",
+    outfit: "#d97706",
   },
 };
 
@@ -52,6 +60,11 @@ export default function SubjectClient({ slug }: { slug: string }) {
     subject.chapters[selectedChapterIdx] || subject.chapters[0];
 
   const [selectedStoneIdx, setSelectedStoneIdx] = useState(0);
+  const [isHopping, setIsHopping] = useState(false);
+  const [progressTab, setProgressTab] = useState<"revised" | "materials">(
+    "revised"
+  );
+
   const activeConcept =
     activeChapter.concepts[selectedStoneIdx] || activeChapter.concepts[0];
 
@@ -93,29 +106,51 @@ export default function SubjectClient({ slug }: { slug: string }) {
   const stones = activeChapter.concepts.slice(0, 6);
   const heroTheme = HOUSE_HERO_TINTS[subject.id] || HOUSE_HERO_TINTS.maths;
 
+  const handleSelectStone = (idx: number) => {
+    if (idx === selectedStoneIdx) return;
+    setSelectedStoneIdx(idx);
+    setIsHopping(true);
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("ls-ambient-cue", { detail: { cue: "hop" } })
+      );
+    }
+    window.setTimeout(() => setIsHopping(false), 500);
+  };
+
+  const handleMasterConcept = (conceptId: string) => {
+    markConceptMastered(conceptId, 15);
+    setIsHopping(true);
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("ls-ambient-cue", { detail: { cue: "chime" } })
+      );
+    }
+    window.setTimeout(() => setIsHopping(false), 550);
+  };
+
   return (
     <StreetShell
       bg="#ffffff"
       backHref="/hub"
       backLabel="Back to Study Street"
     >
-      <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
         {/* ============================================================
-            TOP SECTION: FIGMA PASTEL SUBJECT HOUSE HERO + POWERLINE PROGRESS
+            1. TOP SECTION: SUBJECT HOUSE HERO + SINGLE-HOUSE ARTWORK
             ============================================================ */}
         <section
           style={{
             display: "grid",
-            gridTemplateColumns: "1.28fr 0.72fr",
+            gridTemplateColumns: "1.35fr 0.65fr",
             gap: 28,
             alignItems: "center",
-            padding: "24px 28px",
+            padding: "22px 28px",
             borderRadius: 28,
             backgroundColor: heroTheme.bg,
             border: `1px solid ${heroTheme.border}`,
           }}
         >
-          {/* Left: Subject Identity + Syllabus Context + Powerline Mastery Strip */}
           <div>
             <div
               style={{
@@ -153,125 +188,462 @@ export default function SubjectClient({ slug }: { slug: string }) {
               {subject.description}
             </p>
 
-            {/* Current Progress & Active Chapter Strip */}
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                alignItems: "center",
-                gap: 18,
-                padding: "14px 18px",
-                borderRadius: 18,
-                backgroundColor: "rgba(255, 255, 255, 0.88)",
-                border: "1px solid rgba(15, 16, 20, 0.08)",
-              }}
-            >
-              <div>
-                <strong
-                  style={{
-                    display: "block",
-                    fontSize: 16,
-                    fontWeight: 800,
-                    color: "var(--ls-ink)",
-                  }}
-                >
-                  {masteryPct}% Mastered
-                </strong>
-                <span style={{ fontSize: 12, color: "var(--ls-muted)" }}>
-                  {masteredCount} of {allConcepts.length} stones lit (
-                  {remainingCount} left)
-                </span>
-              </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+              <Link href={reviseHref} className="ls-btn ls-btn-primary">
+                <span>Let&apos;s Revise &ldquo;{activeConcept?.title}&rdquo;!</span>
+                <span aria-hidden="true">→</span>
+              </Link>
 
-              <div
-                style={{
-                  width: 1,
-                  height: 30,
-                  backgroundColor: "var(--ls-line)",
-                }}
-              />
-
-              <div>
-                <span className="ls-eyebrow" style={{ fontSize: 10 }}>
-                  ACTIVE CHAPTER
-                </span>
-                <strong
-                  style={{
-                    display: "block",
-                    fontSize: 14,
-                    color: "var(--ls-ink)",
-                    marginTop: 2,
-                  }}
-                >
-                  Ch {activeChapter.number} — {activeChapter.title}
-                </strong>
-              </div>
-
-              <div style={{ marginLeft: "auto" }}>
-                <Link href={reviseHref} className="ls-btn ls-btn-primary">
-                  <span>Let&apos;s Revise!</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
+              <Link
+                href={`/ai-screen?q=${encodeURIComponent(
+                  `Explain ${activeConcept?.title}`
+                )}`}
+                className="ls-btn ls-btn-ghost"
+              >
+                👩‍🏫 Ask AI Aunty
+              </Link>
             </div>
           </div>
 
-          {/* Right: Figma Subject House + Telephone Pylon Artwork */}
+          {/* Right: Animated Floating Subject House Artwork */}
           <div
+            className="ls-float-slow"
             style={{
-              display: "grid",
-              gridTemplateColumns: "1.25fr 0.75fr",
+              height: 185,
+              display: "flex",
               alignItems: "center",
-              gap: 12,
-              height: 195,
+              justifyContent: "center",
             }}
           >
-            <div style={{ height: "100%" }}>
-              <FigmaHouseArt subjectId={subject.id} />
-            </div>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: "12px",
-                borderRadius: 20,
-                backgroundColor: "rgba(255, 255, 255, 0.72)",
-              }}
-            >
-              <img
-                src="/figma/assets/individual-subject-house-img-1.png"
-                alt="Telephone Powerline"
-                style={{ width: 92, height: 92, objectFit: "contain" }}
-              />
-              <span
-                style={{
-                  fontSize: 11.5,
-                  fontWeight: 700,
-                  color: "var(--ls-ink)",
-                  marginTop: 4,
-                }}
-              >
-                🗼 {masteredCount}/{allConcepts.length} Stones Lit
-              </span>
-            </div>
+            <FigmaHouseArt subjectId={subject.id} />
           </div>
         </section>
 
         {/* ============================================================
-            BOTTOM SECTION: CHAPTERS + LIVELY HOPSCOTCH COURT (LEFT)
-            + SELECTED CONCEPT STUDY CARD & GAME LAUNCHERS (RIGHT)
+            2. CONNECTED CELL-PHONE / POWERLINE TOWER PROGRESSION
+               (Matching Figma Reference: "{masteryPct}% {subject.name} revised"
+                | "Your materials", "{remainingCount} concepts remaining",
+                and connected towers that light up from concept to concept!)
+            ============================================================ */}
+        <section
+          style={{
+            padding: "20px 26px 22px",
+            borderRadius: 24,
+            backgroundColor: "#fafbfd",
+            border: "1px solid var(--ls-line)",
+          }}
+        >
+          {/* Top Tabs: "38% Biology revised" | "Your materials" */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 28,
+              borderBottom: "1.5px solid #d8dce6",
+              maxWidth: 460,
+              marginBottom: 8,
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setProgressTab("revised")}
+              style={{
+                padding: "0 4px 8px",
+                border: "none",
+                borderBottom:
+                  progressTab === "revised"
+                    ? "2.5px solid var(--ls-ink)"
+                    : "2.5px solid transparent",
+                marginBottom: -1.5,
+                backgroundColor: "transparent",
+                color:
+                  progressTab === "revised"
+                    ? "var(--ls-ink)"
+                    : "var(--ls-muted)",
+                fontSize: 16,
+                fontWeight: progressTab === "revised" ? 700 : 500,
+                cursor: "pointer",
+              }}
+            >
+              <strong>{masteryPct}%</strong> {subject.name} revised
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setProgressTab("materials")}
+              style={{
+                padding: "0 4px 8px",
+                border: "none",
+                borderBottom:
+                  progressTab === "materials"
+                    ? "2.5px solid var(--ls-ink)"
+                    : "2.5px solid transparent",
+                marginBottom: -1.5,
+                backgroundColor: "transparent",
+                color:
+                  progressTab === "materials"
+                    ? "var(--ls-ink)"
+                    : "var(--ls-muted)",
+                fontSize: 15,
+                fontWeight: progressTab === "materials" ? 700 : 500,
+                cursor: "pointer",
+              }}
+            >
+              Your materials
+            </button>
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 12,
+              marginBottom: 16,
+            }}
+          >
+            <span
+              style={{
+                fontSize: 13.5,
+                fontWeight: 600,
+                color: "var(--ls-ink)",
+              }}
+            >
+              {remainingCount}{" "}
+              {remainingCount === 1 ? "concept" : "concepts"} remaining
+              <span
+                style={{
+                  marginLeft: 10,
+                  fontSize: 12,
+                  color: "var(--ls-muted)",
+                  fontWeight: 500,
+                }}
+              >
+                ({masteredCount} of {allConcepts.length} towers lit — click any
+                tower or complete a concept to light the powerline!)
+              </span>
+            </span>
+
+            {subject.chapters.length > 1 && (
+              <div style={{ display: "flex", gap: 6 }}>
+                {subject.chapters.map((ch, idx) => (
+                  <button
+                    key={ch.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedChapterIdx(idx);
+                      setSelectedStoneIdx(0);
+                    }}
+                    className={`ls-btn ls-btn-sm ${
+                      idx === selectedChapterIdx
+                        ? "ls-btn-primary"
+                        : "ls-btn-ghost"
+                    }`}
+                  >
+                    Ch {ch.number}: {ch.title}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {progressTab === "revised" ? (
+            /* Horizontal Connected Cell-Phone / Powerline Towers Row */
+            <div
+              style={{
+                position: "relative",
+                display: "grid",
+                gridTemplateColumns: `repeat(${stones.length}, minmax(0, 1fr))`,
+                gap: 8,
+                alignItems: "start",
+                paddingTop: 6,
+              }}
+            >
+              {stones.map((st, idx) => {
+                const isLit = progress.masteredConcepts.includes(st.id);
+                const isSelected = selectedStoneIdx === idx;
+                const prevLit =
+                  idx > 0 &&
+                  progress.masteredConcepts.includes(stones[idx - 1].id);
+                const segmentEnergized = prevLit && isLit;
+                const segmentPartial = prevLit || isLit;
+
+                return (
+                  <div
+                    key={st.id}
+                    onClick={() => handleSelectStone(idx)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ")
+                        handleSelectStone(idx);
+                    }}
+                    style={{
+                      position: "relative",
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      textAlign: "center",
+                      cursor: "pointer",
+                      padding: "4px 6px",
+                    }}
+                    title={`${st.title} — ${
+                      isLit
+                        ? "Tower Lit (Mastered!)"
+                        : "Click to select this concept"
+                    }`}
+                  >
+                    {/* Double Horizontal Powerline Wires Connecting from Previous Tower to This Tower */}
+                    {idx > 0 && (
+                      <svg
+                        viewBox="0 0 100 20"
+                        preserveAspectRatio="none"
+                        style={{
+                          position: "absolute",
+                          top: 16,
+                          left: "-50%",
+                          width: "100%",
+                          height: 16,
+                          zIndex: 1,
+                          pointerEvents: "none",
+                        }}
+                      >
+                        {/* Upper Power Cable */}
+                        <line
+                          x1="8"
+                          y1="4"
+                          x2="92"
+                          y2="4"
+                          stroke={
+                            segmentEnergized
+                              ? "#16a34a"
+                              : segmentPartial
+                                ? "#0f1014"
+                                : "#cbd5e1"
+                          }
+                          strokeWidth={segmentEnergized ? "2.4" : "1.6"}
+                        />
+                        {/* Lower Power Cable */}
+                        <line
+                          x1="8"
+                          y1="11"
+                          x2="92"
+                          y2="11"
+                          stroke={
+                            segmentEnergized
+                              ? "#16a34a"
+                              : segmentPartial
+                                ? "#0f1014"
+                                : "#cbd5e1"
+                          }
+                          strokeWidth={segmentEnergized ? "2.2" : "1.5"}
+                        />
+                        {/* Animated Signal Pulse Along Lit Wires */}
+                        {segmentEnergized && (
+                          <line
+                            x1="8"
+                            y1="4"
+                            x2="92"
+                            y2="4"
+                            stroke="#facc15"
+                            strokeWidth="2.5"
+                            className="ls-powerline-wire-lit"
+                          />
+                        )}
+                      </svg>
+                    )}
+
+                    {/* Cell-Phone / Powerline Lattice Tower SVG */}
+                    <div
+                      style={{
+                        position: "relative",
+                        zIndex: 2,
+                        width: 44,
+                        height: 46,
+                        borderRadius: 12,
+                        backgroundColor: isLit
+                          ? "#dcfce7"
+                          : isSelected
+                            ? "var(--ls-blue)"
+                            : "#ffffff",
+                        border: isSelected
+                          ? "2px solid var(--ls-ink)"
+                          : isLit
+                            ? "1.5px solid #16a34a"
+                            : "1px solid #e2e8f0",
+                        boxShadow: isLit
+                          ? "0 0 16px rgba(22, 163, 74, 0.28)"
+                          : "none",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        marginBottom: 8,
+                        transition: "all 0.2s ease",
+                      }}
+                    >
+                      <svg
+                        width="32"
+                        height="36"
+                        viewBox="0 0 36 40"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        {/* Glowing Signal Waves & Top Beacon When Concept Is Finished */}
+                        {isLit && (
+                          <>
+                            <circle
+                              cx="18"
+                              cy="5"
+                              r="4.5"
+                              fill="#22c55e"
+                              className="ls-tower-beacon-pulse"
+                            />
+                            <path
+                              d="M9 9 C6 6, 6 3, 9 1 M27 9 C30 6, 30 3, 27 1"
+                              stroke="#16a34a"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                            />
+                          </>
+                        )}
+                        {/* Tower Apex & Cross-Arms */}
+                        <path
+                          d="M18 4 L12 36 M18 4 L24 36"
+                          stroke={isLit ? "#15803d" : "#111214"}
+                          strokeWidth="2.1"
+                          strokeLinecap="round"
+                        />
+                        {/* Upper & Lower Crossbars (Matching Figma Tower Icon) */}
+                        <path
+                          d="M6 15 L18 10 L30 15 Z"
+                          stroke={isLit ? "#15803d" : "#111214"}
+                          strokeWidth="1.9"
+                          strokeLinejoin="round"
+                          fill={isLit ? "#bbf7d0" : "none"}
+                        />
+                        <path
+                          d="M8 22 L18 17 L28 22 Z"
+                          stroke={isLit ? "#15803d" : "#111214"}
+                          strokeWidth="1.8"
+                          strokeLinejoin="round"
+                        />
+                        {/* Lattice X Bracing */}
+                        <path
+                          d="M14 23 L22 31 M22 23 L14 31 M10 36 H26"
+                          stroke={isLit ? "#15803d" : "#111214"}
+                          strokeWidth="1.7"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </div>
+
+                    {/* Concept Name Under Each Tower */}
+                    <span
+                      style={{
+                        fontSize: 12.5,
+                        fontWeight: isSelected || isLit ? 800 : 600,
+                        color: isLit
+                          ? "#14532d"
+                          : isSelected
+                            ? "var(--ls-ink)"
+                            : "var(--ls-ink-secondary)",
+                        lineHeight: 1.25,
+                        maxWidth: 135,
+                      }}
+                    >
+                      {st.title}
+                    </span>
+
+                    <span
+                      style={{
+                        marginTop: 2,
+                        fontSize: 10,
+                        fontWeight: 700,
+                        color: isLit ? "#16a34a" : "var(--ls-muted)",
+                      }}
+                    >
+                      {isLit
+                        ? "⚡ Tower Lit ✓"
+                        : isSelected
+                          ? "● Standing Here"
+                          : `Stone ${idx + 1}`}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            /* "Your materials" Tab: Syllabus Concept Sheet Overview */
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                gap: 12,
+              }}
+            >
+              {stones.map((st, idx) => {
+                const isLit = progress.masteredConcepts.includes(st.id);
+                return (
+                  <div
+                    key={st.id}
+                    onClick={() => {
+                      handleSelectStone(idx);
+                      setProgressTab("revised");
+                    }}
+                    style={{
+                      padding: "12px 14px",
+                      borderRadius: 14,
+                      backgroundColor: "#ffffff",
+                      border: "1px solid var(--ls-line)",
+                      cursor: "pointer",
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        fontSize: 11,
+                        fontWeight: 800,
+                        color: isLit ? "#16a34a" : "var(--ls-muted)",
+                        marginBottom: 4,
+                      }}
+                    >
+                      <span>STONE {idx + 1}</span>
+                      <span>{isLit ? "✓ LIT" : "TO REVISE"}</span>
+                    </div>
+                    <strong style={{ display: "block", fontSize: 13.5 }}>
+                      {st.title}
+                    </strong>
+                    <p
+                      style={{
+                        margin: "4px 0 0",
+                        fontSize: 12,
+                        color: "var(--ls-ink-secondary)",
+                        lineHeight: 1.4,
+                      }}
+                    >
+                      {st.summary}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        {/* ============================================================
+            3. BOTTOM SECTION: REALISTIC HOPSCOTCH COURT WITH MOVING PLAYER
+               (LEFT) + SELECTED CONCEPT STUDY CARD & GAME LAUNCHERS (RIGHT)
             ============================================================ */}
         <section
           style={{
             display: "grid",
-            gridTemplateColumns: "1.12fr 0.88fr",
+            gridTemplateColumns: "1.15fr 0.85fr",
             gap: 28,
             alignItems: "start",
           }}
         >
-          {/* Left: Chapter Switcher + Lively Hopscotch 1-6 Court (Preserved 100%) */}
+          {/* Left: Realistic Street Playground Hopscotch Court with Your Moving Character */}
           <div>
             <div
               style={{
@@ -280,7 +652,7 @@ export default function SubjectClient({ slug }: { slug: string }) {
                 alignItems: "center",
                 justifyContent: "space-between",
                 gap: 12,
-                marginBottom: 14,
+                marginBottom: 12,
               }}
             >
               <div>
@@ -289,53 +661,36 @@ export default function SubjectClient({ slug }: { slug: string }) {
                   {activeChapter.title.toUpperCase()}
                 </span>
                 <h2 className="ls-h2" style={{ fontSize: 22, marginTop: 3 }}>
-                  Hopscotch Concept Stones
+                  Hopscotch Concept Court (Click any stone to hop!)
                 </h2>
               </div>
 
-              {subject.chapters.length > 1 && (
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                  {subject.chapters.map((ch, idx) => {
-                    const active = idx === selectedChapterIdx;
-                    return (
-                      <button
-                        key={ch.id}
-                        type="button"
-                        onClick={() => {
-                          setSelectedChapterIdx(idx);
-                          setSelectedStoneIdx(0);
-                        }}
-                        className={`ls-btn ls-btn-sm ${
-                          active ? "ls-btn-primary" : "ls-btn-ghost"
-                        }`}
-                      >
-                        Ch {ch.number}: {ch.title}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
+              <span className="ls-badge ls-badge-blue">
+                👟 Standing on Stone {selectedStoneIdx + 1}:{" "}
+                {activeConcept?.title}
+              </span>
             </div>
 
-            {/* Lively Street Playground Hopscotch Court (1 -> 2 -> 3 -> [4 stacked over 5] -> 6 Semi-Circle HOME Dome) */}
+            {/* Realistic Street Asphalt / Sidewalk Chalk Hopscotch Court */}
             <div
               style={{
                 position: "relative",
                 display: "grid",
-                gridTemplateColumns: "auto 1fr 1fr 1fr 1.08fr 1.2fr",
-                gap: 8,
+                gridTemplateColumns: "auto 1fr 1fr 1fr 1.1fr 1.25fr",
+                gap: 10,
                 alignItems: "center",
-                padding: "22px 18px",
-                borderRadius: 24,
+                padding: "36px 20px 26px",
+                borderRadius: 28,
                 background:
-                  "linear-gradient(135deg, #f4f6fa 0%, #eef2f8 100%)",
-                border: "2px dashed #cbd2e1",
-                boxShadow: "inset 0 2px 10px rgba(15, 23, 42, 0.03)",
+                  "radial-gradient(circle at 50% 45%, #edf1f7 0%, #e2e7f0 100%)",
+                border: "2.5px dashed #94a3b8",
+                boxShadow:
+                  "inset 0 3px 14px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04)",
               }}
             >
-              {/* Decorative Dashed Hop Trajectory Line Across the Court */}
+              {/* Decorative Chalk Jump Trajectory Arcs Across the Court */}
               <svg
-                viewBox="0 0 600 120"
+                viewBox="0 0 600 130"
                 preserveAspectRatio="none"
                 style={{
                   position: "absolute",
@@ -343,20 +698,20 @@ export default function SubjectClient({ slug }: { slug: string }) {
                   width: "100%",
                   height: "100%",
                   pointerEvents: "none",
-                  opacity: 0.45,
+                  opacity: 0.55,
                 }}
               >
                 <path
-                  d="M 45 60 Q 115 20, 175 60 T 305 60 Q 370 25, 425 40 M 305 60 Q 370 95, 425 80 M 445 60 Q 500 60, 545 60"
+                  d="M 45 68 Q 115 22, 175 68 T 305 68 Q 370 26, 425 42 M 305 68 Q 370 104, 425 88 M 445 68 Q 500 68, 548 68"
                   fill="none"
-                  stroke="#64748b"
-                  strokeWidth="2.2"
-                  strokeDasharray="5 5"
+                  stroke="#475569"
+                  strokeWidth="2.4"
+                  strokeDasharray="6 5"
                   strokeLinecap="round"
                 />
               </svg>
 
-              {/* Start Footprint Marker */}
+              {/* Start Chalk Footprint Zone */}
               <div
                 style={{
                   display: "flex",
@@ -367,30 +722,30 @@ export default function SubjectClient({ slug }: { slug: string }) {
                   paddingRight: 4,
                   zIndex: 1,
                 }}
-                title="Hop from Stone 1 to 6!"
+                title="Start here and hop from Stone 1 to 6!"
               >
                 <div
                   style={{
                     display: "flex",
                     gap: 3,
-                    padding: "6px 7px",
+                    padding: "7px 8px",
                     borderRadius: 12,
                     backgroundColor: "#ffffff",
-                    border: "1.5px solid #0d0e11",
+                    border: "2px solid #0d0e11",
                     boxShadow: "0 3px 0 #0d0e11",
                   }}
                 >
-                  <span style={{ fontSize: 13, lineHeight: 1 }}>👟</span>
+                  <span style={{ fontSize: 14, lineHeight: 1 }}>👟</span>
                 </div>
                 <span
                   style={{
-                    fontSize: 9,
+                    fontSize: 9.5,
                     fontWeight: 800,
                     letterSpacing: "0.08em",
-                    color: "#475569",
+                    color: "#334155",
                   }}
                 >
-                  HOP
+                  START
                 </span>
               </div>
 
@@ -403,7 +758,9 @@ export default function SubjectClient({ slug }: { slug: string }) {
                     title={stones[idx].title}
                     selected={selectedStoneIdx === idx}
                     mastered={progress.masteredConcepts.includes(stones[idx].id)}
-                    onClick={() => setSelectedStoneIdx(idx)}
+                    isHopping={isHopping && selectedStoneIdx === idx}
+                    outfitColor={heroTheme.outfit}
+                    onClick={() => handleSelectStone(idx)}
                   />
                 ) : null
               )}
@@ -413,7 +770,7 @@ export default function SubjectClient({ slug }: { slug: string }) {
                 style={{
                   display: "flex",
                   flexDirection: "column",
-                  gap: 8,
+                  gap: 10,
                   zIndex: 1,
                 }}
               >
@@ -427,7 +784,9 @@ export default function SubjectClient({ slug }: { slug: string }) {
                       mastered={progress.masteredConcepts.includes(
                         stones[idx].id
                       )}
-                      onClick={() => setSelectedStoneIdx(idx)}
+                      isHopping={isHopping && selectedStoneIdx === idx}
+                      outfitColor={heroTheme.outfit}
+                      onClick={() => handleSelectStone(idx)}
                       compact
                     />
                   ) : null
@@ -441,51 +800,82 @@ export default function SubjectClient({ slug }: { slug: string }) {
                   title={stones[5].title}
                   selected={selectedStoneIdx === 5}
                   mastered={progress.masteredConcepts.includes(stones[5].id)}
-                  onClick={() => setSelectedStoneIdx(5)}
+                  isHopping={isHopping && selectedStoneIdx === 5}
+                  outfitColor={heroTheme.outfit}
+                  onClick={() => handleSelectStone(5)}
                   isApex
                 />
               )}
             </div>
 
-            {/* Compact Concept Pills Below Court for Instant Scanning */}
+            {/* Step-by-Step Hop Controls + Concept Pills Below Court */}
             <div
               style={{
                 display: "flex",
                 flexWrap: "wrap",
-                gap: 8,
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 10,
                 marginTop: 14,
               }}
             >
-              {stones.map((st, idx) => {
-                const isSel = selectedStoneIdx === idx;
-                const isDone = progress.masteredConcepts.includes(st.id);
-                return (
-                  <button
-                    key={st.id}
-                    type="button"
-                    onClick={() => setSelectedStoneIdx(idx)}
-                    style={{
-                      padding: "7px 13px",
-                      borderRadius: 999,
-                      border: isSel
-                        ? "1.5px solid var(--ls-ink)"
-                        : "1px solid var(--ls-line)",
-                      backgroundColor: isSel
-                        ? "var(--ls-blue)"
-                        : isDone
-                          ? "var(--ls-mint)"
-                          : "#ffffff",
-                      fontSize: 12,
-                      fontWeight: 700,
-                      color: "var(--ls-ink)",
-                      cursor: "pointer",
-                      transition: "all 0.15s ease",
-                    }}
-                  >
-                    Stone {idx + 1}: {st.title} {isDone ? "✓" : ""}
-                  </button>
-                );
-              })}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                {stones.map((st, idx) => {
+                  const isSel = selectedStoneIdx === idx;
+                  const isDone = progress.masteredConcepts.includes(st.id);
+                  return (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => handleSelectStone(idx)}
+                      style={{
+                        padding: "6px 12px",
+                        borderRadius: 999,
+                        border: isSel
+                          ? "1.5px solid var(--ls-ink)"
+                          : "1px solid var(--ls-line)",
+                        backgroundColor: isSel
+                          ? "var(--ls-blue)"
+                          : isDone
+                            ? "var(--ls-mint)"
+                            : "#ffffff",
+                        fontSize: 12,
+                        fontWeight: 700,
+                        color: "var(--ls-ink)",
+                        cursor: "pointer",
+                        transition: "all 0.15s ease",
+                      }}
+                    >
+                      {idx + 1}. {st.title} {isDone ? "⚡" : ""}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div style={{ display: "flex", gap: 6 }}>
+                <button
+                  type="button"
+                  disabled={selectedStoneIdx <= 0}
+                  onClick={() =>
+                    handleSelectStone(Math.max(0, selectedStoneIdx - 1))
+                  }
+                  className="ls-btn ls-btn-ghost ls-btn-sm"
+                >
+                  ← Hop Back
+                </button>
+                <button
+                  type="button"
+                  disabled={selectedStoneIdx >= stones.length - 1}
+                  onClick={() =>
+                    handleSelectStone(
+                      Math.min(stones.length - 1, selectedStoneIdx + 1)
+                    )
+                  }
+                  className="ls-btn ls-btn-secondary ls-btn-sm"
+                >
+                  Hop Next Stone →
+                </button>
+              </div>
             </div>
           </div>
 
@@ -519,16 +909,13 @@ export default function SubjectClient({ slug }: { slug: string }) {
 
                   <button
                     type="button"
-                    onClick={() => markConceptMastered(activeConcept.id, 15)}
-                    className={`ls-btn ls-btn-sm ${
-                      progress.masteredConcepts.includes(activeConcept.id)
-                        ? "ls-btn-secondary"
-                        : "ls-btn-ghost"
-                    }`}
+                    onClick={() => handleMasterConcept(activeConcept.id)}
+                    className="ls-btn ls-btn-sm"
                     style={{
-                      minHeight: 30,
-                      padding: "0 12px",
+                      minHeight: 32,
+                      padding: "0 14px",
                       borderRadius: 999,
+                      border: "1.5px solid var(--ls-ink)",
                       backgroundColor: progress.masteredConcepts.includes(
                         activeConcept.id
                       )
@@ -542,8 +929,8 @@ export default function SubjectClient({ slug }: { slug: string }) {
                     }}
                   >
                     {progress.masteredConcepts.includes(activeConcept.id)
-                      ? "✓ Mastered (+15 XP)"
-                      : "Mark Mastered"}
+                      ? "⚡ Tower Lit & Mastered ✓"
+                      : "⚡ Finish Concept & Light Tower"}
                   </button>
                 </div>
 
@@ -719,6 +1106,8 @@ function FigmaHopscotchTile({
   title,
   selected,
   mastered,
+  isHopping = false,
+  outfitColor = "#e85d8a",
   compact = false,
   isApex = false,
   onClick,
@@ -727,6 +1116,8 @@ function FigmaHopscotchTile({
   title: string;
   selected: boolean;
   mastered: boolean;
+  isHopping?: boolean;
+  outfitColor?: string;
   compact?: boolean;
   isApex?: boolean;
   onClick: () => void;
@@ -745,16 +1136,16 @@ function FigmaHopscotchTile({
       onClick={onClick}
       style={{
         position: "relative",
-        zIndex: 1,
-        height: isApex ? 182 : compact ? 87 : 116,
+        zIndex: selected ? 4 : 1,
+        height: isApex ? 192 : compact ? 92 : 124,
         padding: compact ? "8px 10px" : "10px 10px",
-        borderRadius: isApex ? "18px 999px 999px 18px" : 16,
-        border: selected ? "2.5px solid #0d0e11" : "2px solid #0d0e11",
+        borderRadius: isApex ? "20px 999px 999px 20px" : 18,
+        border: selected ? "3px solid #0d0e11" : "2px solid #0d0e11",
         backgroundColor: bgColor,
         boxShadow: selected
-          ? "0 5px 0 #0d0e11"
-          : "0 3px 0 rgba(13, 14, 17, 0.85)",
-        transform: selected ? "translateY(-2px)" : "translateY(0)",
+          ? "0 7px 0 #0d0e11, 0 12px 24px rgba(15, 23, 42, 0.16)"
+          : "0 4px 0 rgba(13, 14, 17, 0.85)",
+        transform: selected ? "translateY(-4px)" : "translateY(0)",
         color: "#0d0e11",
         cursor: "pointer",
         display: "flex",
@@ -763,12 +1154,12 @@ function FigmaHopscotchTile({
         justifyContent: "center",
         textAlign: "center",
         gap: compact ? 3 : 5,
-        overflow: "hidden",
+        overflow: "visible",
         transition:
-          "transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease",
+          "transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.15s ease",
       }}
     >
-      {/* Subtle Geometric Chalk Diagonal Lines (Inspired by Street Hopscotch Art) */}
+      {/* Subtle Geometric Chalk Diagonal Lines & Chalk Border Texture */}
       <svg
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
@@ -778,7 +1169,9 @@ function FigmaHopscotchTile({
           width: "100%",
           height: "100%",
           pointerEvents: "none",
-          opacity: 0.18,
+          opacity: 0.2,
+          borderRadius: "inherit",
+          overflow: "hidden",
         }}
       >
         <line
@@ -787,7 +1180,7 @@ function FigmaHopscotchTile({
           x2="100"
           y2="100"
           stroke={palette.accent}
-          strokeWidth="2"
+          strokeWidth="2.2"
         />
         <line
           x1="100"
@@ -795,37 +1188,62 @@ function FigmaHopscotchTile({
           x2="0"
           y2="100"
           stroke={palette.accent}
-          strokeWidth="2"
+          strokeWidth="2.2"
         />
       </svg>
 
-      {/* Active Hopscotch Marker / Mastered Star */}
+      {/* REALISTIC HOPSCOTCH PLAYER CHARACTER STANDING / HOPPING ON THE ACTIVE STONE */}
       {selected && (
-        <span
+        <div
+          className={isHopping ? "ls-hopscotch-avatar-hopping" : ""}
           style={{
             position: "absolute",
-            top: 5,
-            right: isApex ? 18 : 6,
-            fontSize: 11,
-            lineHeight: 1,
+            top: compact ? -28 : -34,
+            right: isApex ? 16 : 6,
+            width: 44,
+            height: 48,
+            zIndex: 8,
+            pointerEvents: "none",
           }}
-          title="You are standing on this stone"
+          title="You are standing on this Hopscotch stone!"
         >
-          👟
-        </span>
+          <svg
+            viewBox="-22 -56 44 64"
+            style={{ width: "100%", height: "100%", overflow: "visible" }}
+          >
+            {/* Tossed Hopscotch Pebble Sitting Next to Player's Foot */}
+            <ellipse
+              cx="12"
+              cy="-1"
+              rx="4.8"
+              ry="3"
+              fill="#334155"
+              stroke="#ffffff"
+              strokeWidth="1.2"
+            />
+            <StreetResidentSvg
+              scale={0.92}
+              kind="child"
+              outfitColor={outfitColor}
+              pantsColor="#1e293b"
+            />
+          </svg>
+        </div>
       )}
+
       {mastered && !selected && (
         <span
           style={{
             position: "absolute",
             top: 5,
             right: isApex ? 18 : 6,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 800,
             color: "#0f766e",
           }}
+          title="Concept Mastered & Powerline Tower Lit!"
         >
-          ★
+          ⚡★
         </span>
       )}
 
@@ -838,7 +1256,7 @@ function FigmaHopscotchTile({
             textTransform: "uppercase",
             padding: "2px 7px",
             borderRadius: 999,
-            backgroundColor: "rgba(255,255,255,0.75)",
+            backgroundColor: "rgba(255,255,255,0.78)",
             border: "1px solid #0d0e11",
             color: "#0d0e11",
           }}
