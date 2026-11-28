@@ -331,9 +331,172 @@ export function FigmaSubjectMotifBadge({
 }
 
 /**
+ * Articulated SVG Indian Neighbourhood Resident Character
+ * Used in Stage 3 (Aunties chatting, Uncle watering plants, Running child, Waving neighbour)
+ */
+function StreetResidentSvg({
+  id,
+  className = "",
+  x = 0,
+  y = 0,
+  scale = 1.25,
+  flipped = false,
+  kind = "aunty",
+  outfitColor = "#2b9d8f",
+  sareePalluColor = "#f7c948",
+  pantsColor = "#2c3e50",
+  skinColor = "#c98a5b",
+  handProp,
+}: {
+  id?: string;
+  className?: string;
+  x?: number;
+  y?: number;
+  scale?: number;
+  flipped?: boolean;
+  kind?: "aunty" | "uncle" | "child";
+  outfitColor?: string;
+  sareePalluColor?: string;
+  pantsColor?: string;
+  skinColor?: string;
+  handProp?: React.ReactNode;
+}) {
+  return (
+    <g
+      id={id}
+      className={className}
+      style={
+        x !== 0 || y !== 0
+          ? { transform: `translate(${x}px, ${y}px)` }
+          : undefined
+      }
+    >
+      {/* Ground Shadow */}
+      <ellipse rx={11 * scale} ry={4 * scale} fill="rgba(15, 16, 20, 0.22)" />
+
+      <g
+        className="ls-char-flip"
+        style={flipped ? { transform: "scaleX(-1)" } : undefined}
+      >
+        <g className="ls-char-body">
+          <g transform={`scale(${scale})`}>
+            {/* Left & Right Articulated Legs */}
+            <g className="ls-char-leg-l">
+              <rect
+                x="-6"
+                y="-12"
+                width="5"
+                height="12"
+                rx="2"
+                fill={kind === "aunty" ? outfitColor : pantsColor}
+              />
+            </g>
+            <g className="ls-char-leg-r">
+              <rect
+                x="1"
+                y="-12"
+                width="5"
+                height="12"
+                rx="2"
+                fill={kind === "aunty" ? outfitColor : pantsColor}
+              />
+            </g>
+
+            {/* Torso / Traditional Saree or Kurta */}
+            {kind === "aunty" ? (
+              <>
+                <path
+                  d="M-9 -11 L9 -11 L7 -33 L-7 -33 Z"
+                  fill={outfitColor}
+                />
+                <path
+                  d="M-7 -33 L3 -11 L7 -11 L7 -33 Z"
+                  fill={sareePalluColor}
+                  opacity="0.82"
+                />
+              </>
+            ) : (
+              <rect
+                x="-7"
+                y="-33"
+                width="14"
+                height="22"
+                rx="4"
+                fill={outfitColor}
+              />
+            )}
+
+            {/* Left & Right Articulated Arms */}
+            <g className="ls-char-arm-l">
+              <rect
+                x="-11"
+                y="-33"
+                width="4"
+                height="15"
+                rx="2"
+                fill={outfitColor}
+              />
+              <circle cx="-9" cy="-17" r="2.3" fill={skinColor} />
+            </g>
+            <g className="ls-char-arm-r">
+              <rect
+                x="7"
+                y="-33"
+                width="4"
+                height="15"
+                rx="2"
+                fill={outfitColor}
+              />
+              <circle cx="9" cy="-17" r="2.3" fill={skinColor} />
+              {handProp}
+            </g>
+
+            {/* Articulated Head */}
+            <g className="ls-char-head">
+              <circle cy="-40" r="6.5" fill={skinColor} />
+              {kind === "aunty" ? (
+                <>
+                  <path
+                    d="M-6.5 -40 a6.5 6.5 0 0 1 13 0 Z"
+                    fill="#2b1a14"
+                  />
+                  {/* Hair Bun & Red Bindi */}
+                  <circle cy="-48" r="3.6" fill="#2b1a14" />
+                  <circle cy="-41.8" r="1.1" fill="#c0222b" />
+                </>
+              ) : kind === "uncle" ? (
+                <>
+                  <path
+                    d="M-6.5 -40 a6.5 6.5 0 0 1 13 0 Z"
+                    fill="#d8d8d8"
+                  />
+                  {/* Moustache */}
+                  <path
+                    d="M-3.8 -36.8 Q0 -35 3.8 -36.8"
+                    stroke="#333333"
+                    strokeWidth="1.3"
+                    fill="none"
+                  />
+                </>
+              ) : (
+                <path
+                  d="M-6.5 -40 a6.5 6.5 0 0 1 13 0 Z"
+                  fill="#2b1a14"
+                />
+              )}
+              <circle cx="-2.3" cy="-39.5" r="0.9" fill="#222222" />
+              <circle cx="2.3" cy="-39.5" r="0.9" fill="#222222" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  );
+}
+
+/**
  * Full isometric Learning Street scene (3 houses + kites + Snake & Ladder + Checkers + Hopscotch + School Bus)
- * Stage 2: Enriched with Living Neighbourhood Environmental Animations
- * (Drifting clouds, flocking birds, swaying tree canopies & potted plants, glowing windows, fluttering curtains, rotating ceiling fan, and rising chai steam)
+ * Stage 2 & 3: Enriched with Living Neighbourhood Environmental Animations & Ambient Human Residents
  */
 export function FigmaStreetScene({
   className = "",
@@ -604,6 +767,141 @@ export function FigmaStreetScene({
           </g>
         </g>
       ))}
+
+      {/* =================================================================
+          LAYER 3 (STAGE 3): AMBIENT NEIGHBOURHOOD RESIDENTS
+          (Two Aunties Chatting, Uncle Watering Plants, Child Running,
+           Passing Bicycle Rider, and Waving Doorway Neighbour)
+          ================================================================= */}
+
+      {/* 3A. Two Aunties Chatting Outside the Veranda (x: 495..538, y: 525..538) */}
+      <StreetResidentSvg
+        id="ls-aunty-chat-1"
+        className="ls-char-talk"
+        x={495}
+        y={525}
+        scale={1.32}
+        kind="aunty"
+        outfitColor="#2b9d8f"
+        sareePalluColor="#f7c948"
+      />
+      <StreetResidentSvg
+        id="ls-aunty-chat-2"
+        className="ls-char-talk ls-char-b"
+        x={534}
+        y={536}
+        scale={1.32}
+        flipped
+        kind="aunty"
+        outfitColor="#8e44ad"
+        sareePalluColor="#f7c948"
+      />
+
+      {/* 3B. Uncle Watering Potted Plants Outside Lower House Doorstep (x: 682, y: 1094) */}
+      <g className="ls-water-drops">
+        {[0, 0.2, 0.4].map((d, i) => (
+          <circle
+            key={`water-drop-${i}`}
+            cx={718 + i * 3}
+            cy={1064}
+            r="2.2"
+            fill="#4fc3f7"
+            style={{ animationDelay: `-${d}s` }}
+          />
+        ))}
+      </g>
+      <StreetResidentSvg
+        id="ls-uncle-watering"
+        className="ls-char-water"
+        x={682}
+        y={1094}
+        scale={1.32}
+        kind="uncle"
+        outfitColor="#fff8e7"
+        pantsColor="#d7ccc8"
+        handProp={
+          <>
+            <rect
+              x="7"
+              y="-20"
+              width="9"
+              height="7"
+              rx="1.5"
+              fill="#4db6ac"
+            />
+            <path
+              d="M16 -17 L22 -22"
+              stroke="#4db6ac"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+          </>
+        }
+      />
+
+      {/* 3C. Child Running Along the 30° Street Pathway (Between Houses & Courtyard) */}
+      <StreetResidentSvg
+        id="ls-child-runner"
+        className="ls-char-run ls-street-runner"
+        scale={1.12}
+        kind="child"
+        outfitColor="#f2b705"
+        pantsColor="#2c5aa0"
+      />
+
+      {/* 3D. Passing Bicycle Rider Along the 30° Lower Avenue + Waving Doorway Neighbour */}
+      <StreetResidentSvg
+        id="ls-neighbour-waving"
+        className="ls-char-wave"
+        x={634}
+        y={452}
+        scale={1.25}
+        kind="aunty"
+        outfitColor="#d84315"
+        sareePalluColor="#ffe082"
+      />
+
+      <g className="ls-street-bicycle">
+        <g transform="scale(1.22) scaleX(-1)">
+          <ellipse cx="0" cy="0" rx="18" ry="4.5" fill="rgba(15,16,20,0.2)" />
+          {/* Rear & Front Spoked Wheels */}
+          <g className="ls-bike-wheel">
+            <circle
+              cx="-13"
+              cy="-8"
+              r="8"
+              fill="none"
+              stroke="#2b2b2b"
+              strokeWidth="2"
+            />
+            <path d="M-21 -8 H-5 M-13 -16 V0" stroke="#2b2b2b" strokeWidth="1.2" />
+          </g>
+          <g className="ls-bike-wheel">
+            <circle
+              cx="13"
+              cy="-8"
+              r="8"
+              fill="none"
+              stroke="#2b2b2b"
+              strokeWidth="2"
+            />
+            <path d="M5 -8 H21 M13 -16 V0" stroke="#2b2b2b" strokeWidth="1.2" />
+          </g>
+          {/* Bicycle Frame */}
+          <path
+            d="M-13 -8 L-3 -20 L10 -20 L13 -8 M-3 -20 L0 -8 L-13 -8 M10 -20 L8 -26"
+            stroke="#c0392b"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+          {/* Cyclist */}
+          <rect x="-6" y="-38" width="10" height="17" rx="4" fill="#2c5aa0" />
+          <circle cx="-1" cy="-43" r="5.5" fill="#c98a5b" />
+          <path d="M-6 -44 a5.5 5.5 0 0 1 11 0 Z" fill="#222222" />
+        </g>
+      </g>
     </svg>
   );
 }

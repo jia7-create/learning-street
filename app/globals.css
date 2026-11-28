@@ -1110,6 +1110,216 @@
   pointer-events: none;
 }
 
+/* ==========================================================================
+   STAGE 3 — AMBIENT NEIGHBOURHOOD RESIDENTS & CHARACTER ANIMATION LOOPS
+   (Aunties Chatting, Uncle Watering Plants, Child Running, Passing Bicycle)
+   ========================================================================== */
+.ls-char-leg-l {
+  transform-origin: -3.5px -12px;
+}
+.ls-char-leg-r {
+  transform-origin: 3.5px -12px;
+}
+.ls-char-arm-l {
+  transform-origin: -9px -33px;
+}
+.ls-char-arm-r {
+  transform-origin: 9px -33px;
+}
+.ls-char-head {
+  transform-origin: 0px -34px;
+}
+
+/* A. Aunties Chatting (Subtle Hand Gestures, Head Nods & Breathing) */
+@keyframes ls-aunty-gesture {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-38deg);
+  }
+  65% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes ls-aunty-nod {
+  0%, 70%, 100% {
+    transform: rotate(0deg);
+  }
+  80% {
+    transform: rotate(7deg);
+  }
+  90% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes ls-char-breathe {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.025);
+  }
+}
+.ls-char-talk .ls-char-arm-r {
+  animation: ls-aunty-gesture 3.4s ease-in-out infinite;
+}
+.ls-char-talk .ls-char-arm-l {
+  animation: ls-aunty-gesture 4.7s ease-in-out -1.3s infinite;
+}
+.ls-char-talk .ls-char-head {
+  animation: ls-aunty-nod 5.3s ease-in-out infinite;
+}
+.ls-char-talk.ls-char-b .ls-char-arm-r {
+  animation-delay: -1.9s;
+}
+.ls-char-talk.ls-char-b .ls-char-head {
+  animation-delay: -2.8s;
+}
+.ls-char-talk .ls-char-body,
+.ls-char-water .ls-char-body {
+  animation: ls-char-breathe 4s ease-in-out infinite;
+}
+
+/* B. Uncle Watering Plants (7s Pour Cycle + Synced Falling Droplets) */
+@keyframes ls-uncle-pour {
+  0%, 15%, 85%, 100% {
+    transform: rotate(0deg);
+  }
+  30%, 70% {
+    transform: rotate(-82deg);
+  }
+}
+@keyframes ls-drops-vis {
+  0%, 28%, 73%, 100% {
+    opacity: 0;
+  }
+  36%, 65% {
+    opacity: 1;
+  }
+}
+@keyframes ls-drop-fall {
+  0% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(15px);
+    opacity: 0;
+  }
+}
+.ls-char-water .ls-char-arm-r {
+  animation: ls-uncle-pour 7s ease-in-out infinite;
+}
+.ls-water-drops {
+  animation: ls-drops-vis 7s ease-in-out infinite;
+  pointer-events: none;
+}
+.ls-water-drops circle {
+  animation: ls-drop-fall 0.58s linear infinite;
+}
+
+/* C. Child Running Along 30° Street Pathway (With Pause & Turn) */
+@keyframes ls-limb-swing {
+  from {
+    transform: rotate(36deg);
+  }
+  to {
+    transform: rotate(-36deg);
+  }
+}
+.ls-char-run .ls-char-leg-l,
+.ls-char-run .ls-char-arm-r {
+  animation: ls-limb-swing 0.34s ease-in-out infinite alternate;
+}
+.ls-char-run .ls-char-leg-r,
+.ls-char-run .ls-char-arm-l {
+  animation: ls-limb-swing 0.34s ease-in-out infinite alternate-reverse;
+}
+/* 30° isometric street lane between (785, 395) and (515, 551): Δy/Δx = 156/-270 = -0.5777 = -tan(30°) */
+@keyframes ls-child-run-30deg {
+  0% {
+    transform: translate(785px, 395px);
+  }
+  42% {
+    transform: translate(515px, 551px);
+  }
+  50% {
+    transform: translate(515px, 551px);
+  }
+  92% {
+    transform: translate(785px, 395px);
+  }
+  100% {
+    transform: translate(785px, 395px);
+  }
+}
+@keyframes ls-child-flip {
+  0%, 46% {
+    transform: scaleX(-1);
+  }
+  47%, 96% {
+    transform: scaleX(1);
+  }
+  97%, 100% {
+    transform: scaleX(-1);
+  }
+}
+.ls-street-runner {
+  animation: ls-child-run-30deg 20s linear infinite;
+}
+.ls-street-runner .ls-char-flip {
+  animation: ls-child-flip 20s step-end infinite;
+}
+
+/* D. Passing Bicycle Along 30° Lower Avenue + Waving Doorway Neighbour */
+@keyframes ls-wheel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* 30° avenue from (860, 1020) down-left to (340, 1320): Δy/Δx = 300/-520 = -0.577 = -tan(30°) */
+@keyframes ls-bicycle-30deg {
+  0% {
+    transform: translate(860px, 1020px);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(340px, 1320px);
+    opacity: 0;
+  }
+}
+.ls-street-bicycle {
+  animation: ls-bicycle-30deg 24s linear infinite;
+}
+.ls-bike-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ls-wheel-spin 0.65s linear infinite;
+}
+
+@keyframes ls-neighbour-wave {
+  0%, 65%, 100% {
+    transform: rotate(0deg);
+  }
+  72%, 88% {
+    transform: rotate(-145deg);
+  }
+  80%, 94% {
+    transform: rotate(-175deg);
+  }
+}
+.ls-char-wave .ls-char-arm-r {
+  animation: ls-neighbour-wave 8s ease-in-out infinite;
+}
+
+
 
 .ls-aunty-banner {
   border-radius: 26px;
