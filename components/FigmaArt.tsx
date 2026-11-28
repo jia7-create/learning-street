@@ -496,7 +496,8 @@ function StreetResidentSvg({
 
 /**
  * Full isometric Learning Street scene (3 houses + kites + Snake & Ladder + Checkers + Hopscotch + School Bus)
- * Stage 2 & 3: Enriched with Living Neighbourhood Environmental Animations & Ambient Human Residents
+ * Stage 2, 3 & 4: Enriched with Living Neighbourhood Environmental Animations,
+ * Ambient Human Residents, and the 9-Step Saboothree / Hopscotch Sequence
  */
 export function FigmaStreetScene({
   className = "",
@@ -508,11 +509,263 @@ export function FigmaStreetScene({
   viewBox?: string;
 }) {
   const [paused, setPaused] = React.useState(false);
+  const hopKidRef = React.useRef<SVGGElement | null>(null);
+  const hopStoneRef = React.useRef<SVGGElement | null>(null);
 
   React.useEffect(() => {
     const onVis = () => setPaused(document.hidden);
     document.addEventListener("visibilitychange", onVis);
     return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
+  // STAGE 4: Continuous 9-Step Saboothree / Hopscotch Ambient Sequence
+  // Aligned to the isometric chalk hopscotch court at (550..695, 1215..1300)
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let cancelled = false;
+    let stoneAnim: Animation | null = null;
+
+    // Isometric coordinates of the 7 hopscotch squares along the 30° court axis
+    const REST_POS: [number, number] = [516, 1196];
+    const START_POS: [number, number] = [548, 1214];
+    const SQUARES: [number, number][] = [
+      [572, 1228], // Square 1
+      [594, 1241], // Square 2
+      [616, 1254], // Square 3 (Stone target!)
+      [642, 1269], // Square 4/5
+      [666, 1283], // Square 6
+      [690, 1297], // Square 7 (Turnaround apex)
+    ];
+
+    const sleep = (ms: number) =>
+      new Promise<void>((resolve) => {
+        const id = window.setTimeout(resolve, ms);
+        if (cancelled) window.clearTimeout(id);
+      });
+
+    const emitCue = (cue: "stone" | "chime" | "hop") => {
+      if (typeof window !== "undefined" && !document.hidden) {
+        window.dispatchEvent(
+          new CustomEvent("ls-ambient-cue", { detail: { cue } })
+        );
+      }
+    };
+
+    let currentPos: [number, number] = [...REST_POS];
+
+    const moveKid = (
+      target: [number, number],
+      durationMs: number,
+      mode: "idle" | "walk" | "hop"
+    ) => {
+      const kid = hopKidRef.current;
+      if (!kid || cancelled) return sleep(durationMs);
+      kid.style.setProperty("--ls-hop-dur", `${durationMs}ms`);
+      kid.style.transform = `translate(${target[0]}px, ${target[1]}px)`;
+      currentPos = [...target];
+      kid.classList.toggle("is-walking", mode === "walk");
+      kid.classList.toggle("is-one-foot", mode === "hop");
+      return sleep(durationMs);
+    };
+
+    const setFacing = (dir: 1 | -1) => {
+      const flipEl = hopKidRef.current?.querySelector(
+        ".ls-char-flip"
+      ) as SVGGElement | null;
+      if (flipEl) {
+        flipEl.style.transform = `scaleX(${dir})`;
+      }
+    };
+
+    const hopToSquare = (sqIdx: number, durationMs = 430) => {
+      const bodyEl = hopKidRef.current?.querySelector(
+        ".ls-char-body"
+      ) as SVGGElement | null;
+      if (bodyEl && bodyEl.animate) {
+        bodyEl.animate(
+          [
+            { transform: "translateY(0px)" },
+            { transform: "translateY(-15px)" },
+            { transform: "translateY(0px)" },
+          ],
+          { duration: durationMs, easing: "ease-out" }
+        );
+      }
+      emitCue("hop");
+      return moveKid(SQUARES[sqIdx], durationMs, "hop");
+    };
+
+    async function runHopscotchSequence() {
+      const kid = hopKidRef.current;
+      const stone = hopStoneRef.current;
+      if (!kid || !stone || cancelled) return;
+
+      if (stoneAnim) stoneAnim.cancel();
+      // Face down-right along the 30° hopscotch grid
+      setFacing(-1);
+
+      // 1. Child approaches the hopscotch grid
+      await moveKid(START_POS, 1250, "walk");
+      if (cancelled) return;
+      await moveKid(START_POS, 1, "idle");
+      await sleep(320);
+
+      // 2 & 3. Child throws a small stone -> Stone lands in Square 3 (index 2)
+      const armR = kid.querySelector(".ls-char-arm-r") as SVGGElement | null;
+      if (armR && armR.animate) {
+        armR.animate(
+          [
+            { transform: "rotate(0deg)" },
+            { transform: "rotate(-118deg)" },
+            { transform: "rotate(0deg)" },
+          ],
+          { duration: 520, easing: "ease-in-out" }
+        );
+      }
+
+      const handOrigin: [number, number] = [
+        currentPos[0] + 10,
+        currentPos[1] - 26,
+      ];
+      const stoneTarget = SQUARES[2]; // Square 3
+      if (stone.animate) {
+        stoneAnim = stone.animate(
+          [
+            {
+              transform: `translate(${handOrigin[0]}px, ${handOrigin[1]}px)`,
+              opacity: 1,
+            },
+            {
+              transform: `translate(${(handOrigin[0] + stoneTarget[0]) / 2}px, ${
+                Math.min(handOrigin[1], stoneTarget[1]) - 36
+              }px)`,
+              opacity: 1,
+            },
+            {
+              transform: `translate(${stoneTarget[0]}px, ${stoneTarget[1]}px)`,
+              opacity: 1,
+            },
+          ],
+          { duration: 640, fill: "forwards", easing: "ease-in" }
+        );
+      }
+      await sleep(640);
+      if (cancelled) return;
+      emitCue("stone");
+      await sleep(380);
+
+      // 4 & 5. Child hops on one foot: Sq 1 -> Sq 2 -> SKIPS Sq 3 (stone!) -> Sq 4/5 -> Sq 6 -> Sq 7
+      await hopToSquare(0, 420);
+      await hopToSquare(1, 420);
+      await hopToSquare(3, 680); // Long hop skipping Square 3!
+      await hopToSquare(4, 420);
+      await hopToSquare(5, 420);
+      if (cancelled) return;
+
+      // 6. Child turns around at the apex of the court
+      await moveKid(SQUARES[5], 1, "idle");
+      await sleep(280);
+      setFacing(1); // Turn to face up-left back toward start
+      await sleep(360);
+
+      // 7. Child returns through the grid to Square 4 (just before the stone in Square 3)
+      await hopToSquare(4, 420);
+      await hopToSquare(3, 420);
+      if (cancelled) return;
+
+      // 8. Child bends down and picks up the stone from Square 3
+      const bodyEl = kid.querySelector(".ls-char-body") as SVGGElement | null;
+      if (bodyEl && bodyEl.animate) {
+        bodyEl.animate(
+          [
+            { transform: "scaleY(1)" },
+            { transform: "scaleY(0.78) translateY(8px)" },
+            { transform: "scaleY(1)" },
+          ],
+          { duration: 680, easing: "ease-in-out" }
+        );
+      }
+      await sleep(340);
+      if (stone.animate) {
+        stoneAnim = stone.animate(
+          [
+            {
+              transform: `translate(${stoneTarget[0]}px, ${stoneTarget[1]}px)`,
+              opacity: 1,
+            },
+            {
+              transform: `translate(${currentPos[0] - 8}px, ${
+                currentPos[1] - 22
+              }px)`,
+              opacity: 0,
+            },
+          ],
+          { duration: 340, fill: "forwards" }
+        );
+      }
+      await sleep(420);
+      if (cancelled) return;
+
+      // Hop through Square 3 -> Square 2 -> Square 1 -> Back to start
+      await hopToSquare(2, 420);
+      await hopToSquare(1, 420);
+      await hopToSquare(0, 420);
+      await moveKid(START_POS, 460, "walk");
+      if (cancelled) return;
+
+      // 9. Child celebrates!
+      setFacing(-1);
+      if (armR && armR.animate) {
+        armR.animate(
+          [
+            { transform: "rotate(0deg)" },
+            { transform: "rotate(-162deg)" },
+            { transform: "rotate(0deg)" },
+          ],
+          { duration: 880, easing: "ease-in-out" }
+        );
+      }
+      if (bodyEl && bodyEl.animate) {
+        bodyEl.animate(
+          [
+            { transform: "translateY(0px)" },
+            { transform: "translateY(-16px)" },
+            { transform: "translateY(0px)" },
+            { transform: "translateY(-14px)" },
+            { transform: "translateY(0px)" },
+          ],
+          { duration: 880, easing: "ease-out" }
+        );
+      }
+      emitCue("chime");
+      await sleep(980);
+      if (cancelled) return;
+
+      // Return to rest spot beside the court
+      await moveKid(REST_POS, 850, "walk");
+      await moveKid(REST_POS, 1, "idle");
+    }
+
+    moveKid(REST_POS, 0, "idle");
+
+    (async () => {
+      await sleep(1800);
+      while (!cancelled) {
+        if (document.hidden) {
+          await sleep(1000);
+          continue;
+        }
+        await runHopscotchSequence();
+        await sleep(6500 + Math.random() * 5500);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      if (stoneAnim) stoneAnim.cancel();
+    };
   }, []);
 
   return (
@@ -901,6 +1154,33 @@ export function FigmaStreetScene({
           <circle cx="-1" cy="-43" r="5.5" fill="#c98a5b" />
           <path d="M-6 -44 a5.5 5.5 0 0 1 11 0 Z" fill="#222222" />
         </g>
+      </g>
+
+      {/* =================================================================
+          LAYER 4 (STAGE 4): ACTUAL SABOOTHREE / HOPSCOTCH 9-STEP SEQUENCE
+          (Aligned directly onto the isometric chalk hopscotch grid)
+          ================================================================= */}
+      <g
+        ref={hopStoneRef}
+        className="ls-hop-stone"
+        style={{ opacity: 0, transform: "translate(616px, 1254px)" }}
+      >
+        <ellipse rx="5" ry="3.4" fill="#374151" stroke="#ffffff" strokeWidth="1" />
+      </g>
+
+      <g
+        ref={hopKidRef}
+        className="ls-hop-kid"
+        style={{ transform: "translate(516px, 1196px)" }}
+      >
+        <StreetResidentSvg
+          id="ls-hopscotch-child"
+          scale={1.08}
+          flipped
+          kind="child"
+          outfitColor="#e85d8a"
+          pantsColor="#2c3e50"
+        />
       </g>
     </svg>
   );

@@ -1319,6 +1319,33 @@
   animation: ls-neighbour-wave 8s ease-in-out infinite;
 }
 
+/* ==========================================================================
+   STAGE 4 — ACTUAL SABOOTHREE / HOPSCOTCH 9-STEP AMBIENT ANIMATION
+   (Approach -> Stone Throw -> Land in Sq 3 -> 1-Foot Hops -> Skip Stone ->
+    Turn Around -> Return -> Bend & Pick Up Stone -> Celebrate)
+   ========================================================================== */
+.ls-hop-kid {
+  transition: transform var(--ls-hop-dur, 0ms) linear;
+  will-change: transform;
+}
+.ls-hop-kid.is-walking .ls-char-leg-l,
+.ls-hop-kid.is-walking .ls-char-arm-r {
+  animation: ls-limb-swing 0.45s ease-in-out infinite alternate;
+}
+.ls-hop-kid.is-walking .ls-char-leg-r,
+.ls-hop-kid.is-walking .ls-char-arm-l {
+  animation: ls-limb-swing 0.45s ease-in-out infinite alternate-reverse;
+}
+/* One-foot hopping pose: left leg tucked up behind knee */
+.ls-hop-kid.is-one-foot .ls-char-leg-l {
+  transform: rotate(-58deg);
+}
+.ls-hop-stone {
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+
 
 
 .ls-aunty-banner {
