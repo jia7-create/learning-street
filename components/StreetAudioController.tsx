@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { SlidersIcon, VolumeOffIcon, VolumeOnIcon } from "@/components/StreetIcons";
 
 interface AudioVolumes {
   ambience: number;
@@ -350,11 +351,11 @@ export function StreetAudioController() {
         position: "relative",
         display: "inline-flex",
         alignItems: "center",
-        gap: 6,
-        padding: "3px 6px",
+        gap: 5,
+        padding: "3px 5px",
         borderRadius: 999,
         backgroundColor: "#ffffff",
-        border: "1.5px solid var(--ls-ink)",
+        border: "1.5px solid var(--ls-royal)",
         flexShrink: 0,
       }}
       role="region"
@@ -367,12 +368,12 @@ export function StreetAudioController() {
         style={{
           display: "inline-flex",
           alignItems: "center",
-          gap: 5,
+          gap: 6,
           padding: "5px 11px",
           borderRadius: 999,
           border: "none",
-          backgroundColor: soundOn ? "var(--ls-mint)" : "var(--ls-ink)",
-          color: soundOn ? "var(--ls-mint-ink)" : "#ffffff",
+          backgroundColor: soundOn ? "var(--ls-mint)" : "var(--ls-royal)",
+          color: soundOn ? "var(--ls-mint-ink)" : "var(--ls-cream)",
           fontSize: 11.5,
           fontWeight: 800,
           cursor: "pointer",
@@ -380,7 +381,9 @@ export function StreetAudioController() {
           transition: "all 0.16s ease",
         }}
       >
-        <span aria-hidden="true">{soundOn ? "🔊" : "🔇"}</span>
+        <span aria-hidden="true" style={{ display: "inline-flex", alignItems: "center" }}>
+          {soundOn ? <VolumeOnIcon size={13} /> : <VolumeOffIcon size={13} />}
+        </span>
         <span>{soundOn ? "Street Sound On" : "Sound Off"}</span>
       </button>
 
@@ -390,18 +393,22 @@ export function StreetAudioController() {
         aria-expanded={expanded}
         title="Adjust street ambience and effects volume"
         style={{
-          padding: "4px 8px",
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 5,
+          padding: "4px 9px",
           borderRadius: 999,
           border: "1px solid var(--ls-line)",
-          backgroundColor: expanded ? "var(--ls-blue)" : "#ffffff",
-          color: "var(--ls-ink)",
+          backgroundColor: expanded ? "var(--ls-royal-tint)" : "#ffffff",
+          color: expanded ? "var(--ls-royal)" : "var(--ls-ink)",
           fontSize: 11,
           fontWeight: 700,
           cursor: "pointer",
           whiteSpace: "nowrap",
         }}
       >
-        Mixer 🎚️
+        <span>Mixer</span>
+        <SlidersIcon size={12} />
       </button>
 
       {expanded && (
@@ -434,8 +441,11 @@ export function StreetAudioController() {
               paddingBottom: 6,
             }}
           >
-            <span className="ls-eyebrow" style={{ fontSize: 10 }}>
-              🎚️ STREET AUDIO MIXER
+            <span
+              className="ls-eyebrow"
+              style={{ fontSize: 10, display: "inline-flex", alignItems: "center", gap: 5 }}
+            >
+              <SlidersIcon size={11} /> STREET AUDIO MIXER
             </span>
             <button
               type="button"

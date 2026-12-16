@@ -6,12 +6,13 @@ import Link from "next/link";
 import { useLearning } from "@/components/LearningProvider";
 import type { Learner } from "@/lib/progress";
 import { createStudySession, saveStudySession } from "@/lib/study-session";
+import { ArrowRightIcon, EditorialStar, SubjectIcon } from "@/components/StreetIcons";
 
 const availableSubjects = [
-  { name: "Science", icon: "🌿", house: "The Biology House" },
-  { name: "Mathematics", icon: "📐", house: "The Maths House" },
-  { name: "English", icon: "📖", house: "The English House" },
-  { name: "Social Science", icon: "🏛️", house: "The History House" },
+  { name: "Science", key: "science", house: "The Biology House" },
+  { name: "Mathematics", key: "maths", house: "The Maths House" },
+  { name: "English", key: "english", house: "The English House" },
+  { name: "Social Science", key: "history", house: "The History House" },
 ];
 
 export default function Onboarding() {
@@ -88,13 +89,17 @@ export default function Onboarding() {
         overflowY: "auto",
         display: "flex",
         flexDirection: "column",
-        padding: "14px clamp(20px, 4vw, 56px) 20px",
+        padding: "18px clamp(20px, 4vw, 56px) 28px",
         boxSizing: "border-box",
+        background: "var(--ls-cream)",
       }}
     >
-      <div style={{ flexShrink: 0, marginBottom: 6 }}>
-        <Link href="/" className="brand">
-          <span className="brand-mark">LS</span> Learning Street
+      <div style={{ flexShrink: 0, marginBottom: 12 }}>
+        <Link href="/" className="brand" style={{ color: "var(--ls-royal)" }}>
+          <span className="brand-mark" style={{ background: "var(--ls-royal)", color: "var(--ls-cream)" }}>
+            LS
+          </span>{" "}
+          Learning Street
         </Link>
       </div>
 
@@ -102,23 +107,36 @@ export default function Onboarding() {
         className="onboarding-card"
         style={{
           margin: "auto",
-          padding: "20px 28px",
-          maxWidth: 620,
+          padding: "28px 32px",
+          maxWidth: 640,
           width: "100%",
           boxSizing: "border-box",
+          border: "1.5px solid var(--ls-royal-line)",
+          boxShadow: "var(--ls-shadow-lg)",
+          backgroundColor: "#ffffff",
         }}
       >
-        <div className="step-label">
-          PERSONALIZED VILLAGE SETUP <span>STEP 01 / 01</span>
+        <div
+          className="step-label"
+          style={{ color: "var(--ls-royal)" }}
+        >
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--ls-royal)" }}>
+            <EditorialStar size={11} /> PERSONALIZED STREET SETUP
+          </span>
+          <span style={{ color: "var(--ls-muted)" }}>STEP 01 / 01</span>
         </div>
 
         <h1
           style={{
-            margin: "8px 0 4px",
-            fontSize: "clamp(24px, 2.8vw, 32px)",
+            margin: "10px 0 6px",
+            fontFamily: "var(--ls-font-display)",
+            fontWeight: 400,
+            fontSize: "clamp(28px, 3.2vw, 38px)",
+            color: "var(--ls-royal)",
+            letterSpacing: "0.005em",
           }}
         >
-          Let’s meet, neighbour.
+          Let&apos;s meet, neighbour.
         </h1>
         <p style={{ margin: "0 0 14px", fontSize: 13 }}>
           Tell us your name and select your class so we can tailor the houses, games, and questions on your street.
@@ -189,28 +207,28 @@ export default function Onboarding() {
                     onClick={() => toggle(s.name)}
                     aria-pressed={isChosen}
                     style={{
-                      padding: "9px 12px",
+                      padding: "10px 12px",
                       borderRadius: "12px",
                       display: "flex",
                       alignItems: "center",
                       gap: "10px",
-                      border: isChosen ? "2px solid #111" : "1px solid #d5d7de",
-                      backgroundColor: isChosen ? "#e5ecfa" : "#fff",
+                      border: isChosen ? "2px solid var(--ls-royal)" : "1px solid var(--ls-line)",
+                      backgroundColor: isChosen ? "var(--ls-blue-soft)" : "#fff",
                       cursor: "pointer",
                       textAlign: "left",
                     }}
                   >
                     <span
                       style={{
-                        width: "20px",
-                        height: "20px",
+                        width: "22px",
+                        height: "22px",
                         borderRadius: "6px",
                         display: "grid",
                         placeItems: "center",
                         fontSize: "11px",
                         fontWeight: 800,
-                        backgroundColor: isChosen ? "#111" : "#edf0f7",
-                        color: isChosen ? "#fff" : "#777",
+                        backgroundColor: isChosen ? "var(--ls-royal)" : "#edf0f7",
+                        color: isChosen ? "var(--ls-cream)" : "#777",
                       }}
                     >
                       {isChosen ? "✓" : "+"}
@@ -218,14 +236,16 @@ export default function Onboarding() {
                     <div>
                       <strong
                         style={{
-                          display: "block",
-                          fontSize: "12.5px",
-                          color: "#111",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 6,
+                          fontSize: "13px",
+                          color: "var(--ls-ink)",
                         }}
                       >
-                        {s.icon} {s.name}
+                        <SubjectIcon subject={s.key} size={14} /> {s.name}
                       </strong>
-                      <small style={{ fontSize: "10px", color: "#666" }}>
+                      <small style={{ display: "block", fontSize: "10px", color: "var(--ls-muted)" }}>
                         {s.house}
                       </small>
                     </div>
@@ -259,11 +279,12 @@ export default function Onboarding() {
           )}
 
           <button
-            className="black-button form-submit"
+            className="ls-btn ls-btn-primary ls-btn-lg"
             type="submit"
-            style={{ minHeight: 46, marginTop: 2 }}
+            style={{ width: "100%", marginTop: 4 }}
           >
-            Enter Learning Street <span aria-hidden="true">→</span>
+            <span>Enter Learning Street</span>
+            <ArrowRightIcon size={16} />
           </button>
         </form>
       </section>

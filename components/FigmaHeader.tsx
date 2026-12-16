@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useLearning } from "@/components/LearningProvider";
 import { getSubjectsForClass } from "@/lib/curriculum";
 import { StreetAudioController } from "@/components/StreetAudioController";
+import { BoltIcon, HomeIcon, SearchIcon } from "@/components/StreetIcons";
 
 export function FigmaHeader({
   backHref,
@@ -115,27 +116,10 @@ export function FigmaHeader({
                 title="Learning Street Home"
                 className="ls-search-home-btn"
               >
-                <img
-                  src="/figma/home-icon.svg"
-                  alt="Home"
-                  style={{ width: 19, height: 19, display: "block" }}
-                />
+                <HomeIcon size={17} />
               </Link>
 
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#7a7f87"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                style={{ flexShrink: 0 }}
-              >
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
+              <SearchIcon size={15} strokeWidth={2.2} style={{ color: "var(--ls-muted)", flexShrink: 0 }} />
 
               <input
                 type="search"
@@ -161,8 +145,12 @@ export function FigmaHeader({
                   marginBottom: 4,
                 }}
               >
-                <span className="ls-eyebrow" style={{ fontSize: 10 }}>
-                  ⚡ DIRECT TOPIC DISCOVERY • CLASS {classLevel} {board}
+                <span
+                  className="ls-eyebrow"
+                  style={{ fontSize: 10, display: "inline-flex", alignItems: "center", gap: 5 }}
+                >
+                  <BoltIcon size={11} />
+                  DIRECT TOPIC DISCOVERY • CLASS {classLevel} {board}
                 </span>
                 <span
                   style={{
@@ -216,9 +204,9 @@ export function FigmaHeader({
                   <Link
                     href={m.reviseHref}
                     className="ls-btn ls-btn-primary ls-btn-sm"
-                    style={{ minHeight: 28, padding: "0 10px", fontSize: 11 }}
+                    style={{ minHeight: 28, padding: "0 10px", fontSize: 11, gap: 4 }}
                   >
-                    ⚡ Revise →
+                    <BoltIcon size={11} /> Revise →
                   </Link>
                 </div>
               ))}
@@ -226,8 +214,8 @@ export function FigmaHeader({
           )}
         </div>
 
-        {/* PAIN POINTS 4 & 5: Persistent Class-Level & Board Curriculum Context Pill */}
-        {learner && (
+        {/* PAIN POINTS 4 & 5: Persistent Class-Level & Board Curriculum Context Pill (Hidden on Home Screen /hub) */}
+        {learner && pathname !== "/hub" && (
           <div
             className="ls-context-pill"
             title="Active Class & Board Syllabus (Remains visible across all revision screens)"
@@ -287,7 +275,7 @@ export function FigmaHeader({
           href="/progress"
           className={`ls-nav-pill ${pathname === "/progress" ? "is-active" : ""}`}
         >
-          <span aria-hidden="true">🗼</span> Progress
+          Progress
         </Link>
 
         {/* Figma Subjects Pill Button */}

@@ -20,6 +20,16 @@ import {
   selectGameForSession,
   type StudySession,
 } from "@/lib/study-session";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  BoltIcon,
+  ChatIcon,
+  ClockIcon,
+  EditorialStar,
+  HandIcon,
+  TargetIcon,
+} from "@/components/StreetIcons";
 
 const instructions: Record<string, string> = {
   "catch-catch":
@@ -128,91 +138,140 @@ export default function GameIntroClient({
 
   return (
     <StreetShell
-      bg="#ffffff"
+      fullBleed
+      bg="var(--ls-cream)"
       backHref={`/saa-boo-three?subject=${subject}&concept=${concept}`}
       backLabel="Back to Saa-Boo-Three"
     >
-      <div
-        style={{
-          flex: 1,
-          display: "grid",
-          gridTemplateColumns: "1.22fr 0.78fr",
-          gap: 32,
-          alignItems: "center",
-          padding: "8px 0",
-        }}
-      >
-        {/* Left: Figma "It's [Game]!" Briefing + 3 Difficulty Session Cards + Start CTA */}
-        <div>
+      <div style={{ display: "flex", flexDirection: "column", gap: "clamp(32px, 4.2vw, 48px)" }}>
+        {/* Full-Bleed Royal Blue Game Briefing Hero */}
+        <section
+          className="ls-band-royal-spread"
+          style={{ padding: "clamp(32px, 4vw, 52px) 0" }}
+        >
           <div
+            className="ls-container ls-hero-split"
             style={{
-              display: "flex",
-              flexWrap: "wrap",
+              display: "grid",
+              gridTemplateColumns: "minmax(0, 1.28fr) minmax(240px, 0.72fr)",
+              gap: "clamp(24px, 4vw, 56px)",
               alignItems: "center",
-              gap: 8,
-              marginBottom: 12,
             }}
           >
-            <span className="ls-badge ls-badge-mint">
-              ✦ Class {classLevel} •{" "}
-              {board === "ICSE"
-                ? classLevel >= 11
-                  ? "ISC (CISCE)"
-                  : "ICSE (CISCE)"
-                : "CBSE (NCERT)"}{" "}
-              • {currentSubject.house} • {currentConcept?.title}
-            </span>
-
-            <span
-              className="ls-badge"
-              style={{
-                backgroundColor: config.accentBg,
-                color: "var(--ls-ink)",
-              }}
-            >
-              {config.badgeText}
-            </span>
-
-            {Number(classLevel) >= 10 && (
-              <span
-                className="ls-badge"
+            <div>
+              <div
                 style={{
-                  backgroundColor: "var(--ls-ink)",
-                  color: "#ffffff",
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                  gap: 12,
+                  marginBottom: 12,
                 }}
               >
-                ⚡ Senior Class {classLevel} Challenge Scaling Active
-              </span>
-            )}
+                <span
+                  className="ls-ed-kicker"
+                  style={{ color: "rgba(255, 248, 220, 0.92)" }}
+                >
+                  <EditorialStar size={11} /> Class {classLevel} •{" "}
+                  {board === "ICSE"
+                    ? classLevel >= 11
+                      ? "ISC (CISCE)"
+                      : "ICSE (CISCE)"
+                    : "CBSE (NCERT)"}{" "}
+                  • {currentSubject.house} • {currentConcept?.title}
+                </span>
+
+                <span
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 800,
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                    color: "#E6CFCB",
+                  }}
+                >
+                  {config.badgeText}
+                </span>
+
+                {Number(classLevel) >= 10 && (
+                  <span
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 4,
+                      fontSize: 11,
+                      fontWeight: 700,
+                      color: "var(--ls-yellow)",
+                    }}
+                  >
+                    <BoltIcon size={11} /> Senior Class {classLevel} Scaling
+                  </span>
+                )}
+              </div>
+
+              <h1
+                className="ls-display"
+                style={{ color: "var(--ls-cream)", marginBottom: 12 }}
+              >
+                It&apos;s <span style={{ color: "#E2D1A7" }}>{config.name}</span>!
+              </h1>
+
+              <p
+                style={{
+                  margin: 0,
+                  maxWidth: 590,
+                  fontSize: 15.5,
+                  lineHeight: 1.58,
+                  color: "rgba(255, 248, 220, 0.9)",
+                }}
+              >
+                {instructions[config.slug] || config.purpose}
+              </p>
+            </div>
+
+            {/* Game Showcase in Organic Cream Arch */}
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <div
+                style={{
+                  width: 260,
+                  height: 205,
+                  borderRadius: "130px 130px 24px 24px",
+                  backgroundColor: "var(--ls-cream)",
+                  padding: 18,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <FigmaGameArt gameSlug={config.slug} />
+              </div>
+            </div>
           </div>
+        </section>
 
-          <h1 className="ls-display" style={{ marginBottom: 10 }}>
-            It’s <span className="ls-display-accent">{config.name}</span>!
-          </h1>
-
-          <p
-            className="ls-body"
-            style={{
-              marginBottom: 22,
-              maxWidth: 580,
-              fontSize: 15.5,
-              fontWeight: 500,
-            }}
-          >
-            {instructions[config.slug] || config.purpose}
-          </p>
-
-          {/* Difficulty / Session Selection ("How do you want to play?") */}
-          <div style={{ marginBottom: 22 }}>
+        {/* Open Warm Cream Workspace: Difficulty Pace + Concept Recap */}
+        <section
+          className="ls-container ls-editorial-split"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 1.25fr) minmax(240px, 0.75fr)",
+            gap: "clamp(28px, 4vw, 56px)",
+            alignItems: "start",
+          }}
+        >
+          {/* Left: Difficulty Selection & Launch */}
+          <div>
             <div
               style={{
                 display: "flex",
                 alignItems: "baseline",
                 justifyContent: "space-between",
-                marginBottom: 12,
+                marginBottom: 14,
+                paddingBottom: 10,
+                borderBottom: "1px solid rgba(7, 80, 170, 0.16)",
               }}
             >
-              <h2 className="ls-h3" style={{ fontSize: 19 }}>
+              <h2 className="ls-h2" style={{ fontSize: 22 }}>
                 How do you want to play?
               </h2>
               <span className="ls-caption" style={{ fontSize: 12 }}>
@@ -221,10 +280,12 @@ export default function GameIntroClient({
             </div>
 
             <div
+              className="ls-grid-3"
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
                 gap: 14,
+                marginBottom: 22,
               }}
             >
               {DIFFICULTY_SESSIONS.map((opt) => {
@@ -235,29 +296,22 @@ export default function GameIntroClient({
                     type="button"
                     onClick={() => setSelectedMode(opt.mode)}
                     style={{
-                      padding: "18px 18px",
-                      borderRadius: 22,
+                      padding: "16px 14px",
+                      borderRadius: 12,
                       border: isSelected
-                        ? "2.5px solid var(--ls-ink)"
-                        : "1px solid var(--ls-line)",
+                        ? "2px solid var(--ls-royal)"
+                        : "1px solid rgba(7, 80, 170, 0.22)",
                       backgroundColor: isSelected
-                        ? opt.accentBg
-                        : "var(--ls-surface-muted)",
-                      color: "var(--ls-ink)",
+                        ? "var(--ls-royal)"
+                        : "transparent",
+                      color: isSelected ? "var(--ls-cream)" : "var(--ls-ink)",
                       textAlign: "left",
                       cursor: "pointer",
                       display: "flex",
                       flexDirection: "column",
                       justifyContent: "space-between",
                       gap: 10,
-                      transition:
-                        "transform 0.18s var(--ls-ease), box-shadow 0.18s var(--ls-ease)",
-                      transform: isSelected
-                        ? "translateY(-2px)"
-                        : "translateY(0)",
-                      boxShadow: isSelected
-                        ? "var(--ls-shadow-md)"
-                        : "none",
+                      transition: "all 0.18s var(--ls-ease)",
                     }}
                   >
                     <div>
@@ -274,21 +328,23 @@ export default function GameIntroClient({
                             fontSize: 11,
                             fontWeight: 800,
                             letterSpacing: "0.08em",
-                            color: "var(--ls-ink)",
+                            opacity: 0.9,
                           }}
                         >
                           {opt.label}
                         </span>
                         <span
                           style={{
-                            width: 20,
-                            height: 20,
+                            width: 18,
+                            height: 18,
                             borderRadius: "50%",
-                            border: "1.5px solid var(--ls-ink)",
+                            border: isSelected
+                              ? "1.5px solid var(--ls-cream)"
+                              : "1.5px solid var(--ls-royal)",
                             backgroundColor: isSelected
-                              ? "var(--ls-ink)"
-                              : "#ffffff",
-                            color: "#ffffff",
+                              ? "var(--ls-cream)"
+                              : "transparent",
+                            color: "var(--ls-royal)",
                             fontSize: 11,
                             fontWeight: 800,
                             display: "inline-flex",
@@ -302,10 +358,8 @@ export default function GameIntroClient({
 
                       <div
                         style={{
+                          fontFamily: "var(--ls-font-display)",
                           fontSize: 28,
-                          fontWeight: 800,
-                          letterSpacing: "-0.03em",
-                          color: "var(--ls-ink)",
                           marginBottom: 4,
                         }}
                       >
@@ -316,9 +370,8 @@ export default function GameIntroClient({
                         style={{
                           margin: "0 0 8px",
                           fontSize: 12.5,
-                          fontWeight: 600,
                           lineHeight: 1.4,
-                          color: "var(--ls-ink-secondary)",
+                          opacity: isSelected ? 0.88 : 0.78,
                         }}
                       >
                         {opt.description}
@@ -328,10 +381,11 @@ export default function GameIntroClient({
                     <div
                       style={{
                         paddingTop: 10,
-                        borderTop: "1px solid rgba(15, 16, 20, 0.1)",
+                        borderTop: isSelected
+                          ? "1px solid rgba(255, 248, 220, 0.24)"
+                          : "1px solid rgba(7, 80, 170, 0.14)",
                         fontSize: 11.5,
                         fontWeight: 700,
-                        color: "var(--ls-ink)",
                         display: "flex",
                         justifyContent: "space-between",
                       }}
@@ -343,111 +397,110 @@ export default function GameIntroClient({
                 );
               })}
             </div>
-          </div>
 
-          {/* Session Summary Strip + Primary Action Buttons */}
-          <div
-            style={{
-              display: "inline-flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              gap: 14,
-              padding: "10px 16px",
-              borderRadius: 12,
-              backgroundColor: "var(--ls-surface-muted)",
-              border: "1px solid var(--ls-line)",
-              fontSize: 13,
-              fontWeight: 700,
-              color: "var(--ls-ink-secondary)",
-              marginBottom: 18,
-            }}
-          >
-            <span>◴ {activeDiff.durationLabel} session</span>
-            <span style={{ color: "#cfd4dc" }}>|</span>
-            <span>🎯 {activeDiff.questionCount} street tasks</span>
-            <span style={{ color: "#cfd4dc" }}>|</span>
-            <span style={{ color: "var(--ls-mint-ink)" }}>
-              ⚡ Up to +{activeDiff.questionCount * activeDiff.xpPerCorrect} XP
-            </span>
-          </div>
-
-          <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-            <button
-              type="button"
-              onClick={startGame}
-              className="ls-btn ls-btn-primary ls-btn-lg"
-              style={{ minWidth: 230, justifyContent: "space-between" }}
+            {/* Clean Inline Session Specs (Zero Pill Box) */}
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                gap: "8px 18px",
+                padding: "12px 0",
+                borderTop: "1px solid rgba(7, 80, 170, 0.16)",
+                borderBottom: "1px solid rgba(7, 80, 170, 0.16)",
+                fontSize: 13.5,
+                fontWeight: 700,
+                color: "var(--ls-royal)",
+                marginBottom: 22,
+              }}
             >
-              <span>Start {config.name}</span>
-              <span aria-hidden="true">→</span>
-            </button>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                <ClockIcon size={14} /> {activeDiff.durationLabel} session
+              </span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                <TargetIcon size={14} /> {activeDiff.questionCount} street tasks
+              </span>
+              <span
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  color: "var(--ls-mint-strong)",
+                }}
+              >
+                <BoltIcon size={14} /> Up to +
+                {activeDiff.questionCount * activeDiff.xpPerCorrect} XP
+              </span>
+            </div>
 
-            <button
-              type="button"
-              onClick={chooseDifferentGame}
-              className="ls-btn ls-btn-secondary ls-btn-lg"
-            >
-              ✋ Flip your hand again
-            </button>
+            <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
+              <button
+                type="button"
+                onClick={startGame}
+                className="ls-btn ls-btn-primary ls-btn-lg"
+                style={{ minWidth: 230, justifyContent: "space-between" }}
+              >
+                <span>Start {config.name}</span>
+                <ArrowRightIcon size={16} />
+              </button>
+
+              <button
+                type="button"
+                onClick={chooseDifferentGame}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 7,
+                  background: "transparent",
+                  border: "none",
+                  borderBottom: "1.5px solid var(--ls-royal)",
+                  padding: "8px 2px",
+                  fontSize: 14,
+                  fontWeight: 700,
+                  color: "var(--ls-royal)",
+                  cursor: "pointer",
+                }}
+              >
+                <HandIcon size={15} /> Flip your hand again
+              </button>
+            </div>
           </div>
-        </div>
 
-        {/* Right: Game Illustration Showcase + Active Concept Brief Card */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 16,
-          }}
-        >
+          {/* Right: Open Editorial Topic Brief */}
           <div
+            className="ls-editorial-pane-right"
             style={{
-              width: "100%",
-              height: 245,
-              borderRadius: 28,
-              backgroundColor: config.accentBg,
-              padding: 20,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              boxShadow: "var(--ls-shadow-xs)",
-            }}
-          >
-            <FigmaGameArt gameSlug={config.slug} />
-          </div>
-
-          {/* Active Topic Briefing Card */}
-          <div
-            className="ls-card"
-            style={{
-              padding: "18px 20px",
-              backgroundColor: "var(--ls-surface-muted)",
+              paddingLeft: 24,
+              borderLeft: "1.5px solid rgba(7, 80, 170, 0.22)",
               display: "flex",
               flexDirection: "column",
-              gap: 10,
+              gap: 14,
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
               <img
                 src="/figma/hands-all.svg"
                 alt="Saa-Boo-Three hands"
-                style={{ width: 64, height: 64, objectFit: "contain" }}
+                style={{
+                  width: 58,
+                  height: 58,
+                  objectFit: "contain",
+                  mixBlendMode: "multiply",
+                }}
               />
               <div>
-                <span className="ls-eyebrow" style={{ fontSize: 10 }}>
-                  TODAY&apos;S REVISION CONCEPT
-                </span>
+                <span className="ls-ed-kicker">TODAY&apos;S REVISION CONCEPT</span>
                 <strong
                   style={{
                     display: "block",
-                    fontSize: 16,
-                    color: "var(--ls-ink)",
+                    fontSize: 18,
+                    color: "var(--ls-royal)",
                     marginTop: 2,
                   }}
                 >
                   {currentConcept?.title} ({currentSubject.name})
                 </strong>
-                <span style={{ fontSize: 12, color: "var(--ls-muted)" }}>
+                <span style={{ fontSize: 12.5, color: "var(--ls-muted)" }}>
                   {currentSubject.chapter}
                 </span>
               </div>
@@ -457,16 +510,14 @@ export default function GameIntroClient({
               <p
                 style={{
                   margin: 0,
-                  padding: "10px 12px",
-                  borderRadius: 12,
-                  backgroundColor: "#ffffff",
-                  border: "1px solid var(--ls-line)",
-                  fontSize: 12.5,
-                  lineHeight: 1.45,
+                  padding: "6px 0 6px 14px",
+                  borderLeft: "2.5px solid var(--ls-royal)",
+                  fontSize: 13.5,
+                  lineHeight: 1.55,
                   color: "var(--ls-ink-secondary)",
                 }}
               >
-                <strong style={{ color: "var(--ls-ink)" }}>Quick recap: </strong>
+                <strong style={{ color: "var(--ls-royal)" }}>Quick recap: </strong>
                 {currentConcept.explanation}
               </p>
             )}
@@ -476,18 +527,24 @@ export default function GameIntroClient({
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                fontSize: 12,
+                gap: 12,
+                paddingTop: 12,
+                borderTop: "1px solid rgba(7, 80, 170, 0.14)",
+                fontSize: 12.5,
               }}
             >
               <Link
                 href={`/subjects/${currentSubject.slug}?concept=${currentConcept?.id}`}
                 style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
                   fontWeight: 700,
-                  color: "var(--ls-blue-strong)",
-                  textDecoration: "none",
+                  color: "var(--ls-royal)",
+                  textDecoration: "underline",
                 }}
               >
-                ← View Hopscotch Notes
+                <ArrowLeftIcon size={12} /> View Hopscotch Notes
               </Link>
 
               <Link
@@ -495,16 +552,19 @@ export default function GameIntroClient({
                   `Explain ${currentConcept?.title}`
                 )}`}
                 style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
                   fontWeight: 700,
-                  color: "var(--ls-pink-ink)",
-                  textDecoration: "none",
+                  color: "var(--ls-pink-deep)",
+                  textDecoration: "underline",
                 }}
               >
-                👩‍🏫 Ask AI Aunty first →
+                <ChatIcon size={13} /> Ask AI Aunty first →
               </Link>
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </StreetShell>
   );

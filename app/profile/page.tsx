@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { StreetShell } from "@/components/StreetShell";
 import { useLearning } from "@/components/LearningProvider";
+import { EditorialStar, TrophyIcon } from "@/components/StreetIcons";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -66,54 +67,105 @@ export default function ProfilePage() {
   }
 
   return (
-    <StreetShell bg="#ffffff" backHref="/hub" backLabel="Back to Study Street">
-      <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-        <div>
-          <span className="ls-badge ls-badge-mint" style={{ marginBottom: 8 }}>
-            ✦ NEIGHBOURHOOD RESIDENT PASS
-          </span>
-          <h1 className="ls-h1">Street Resident Profile</h1>
-          <p className="ls-body" style={{ marginTop: 4 }}>
-            Manage your personal information, active class &amp; board syllabus,
-            and house settings on Learning Street.
-          </p>
-        </div>
-
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "320px 1fr",
-            gap: 24,
-            alignItems: "start",
-          }}
+    <StreetShell fullBleed bg="var(--ls-cream)" backHref="/hub" backLabel="Back to Study Street">
+      <div style={{ display: "flex", flexDirection: "column", gap: "clamp(28px, 4vw, 44px)" }}>
+        {/* Edge-to-Edge Royal Blue Resident Pass Header */}
+        <section
+          className="ls-band-royal-spread"
+          style={{ padding: "clamp(28px, 4vw, 48px) 0" }}
         >
-          {/* Left Card: Resident Identity & Tab Navigation */}
-          <div className="ls-card">
-            <div style={{ textAlign: "center", marginBottom: 18 }}>
+          <div
+            className="ls-container"
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 20,
+            }}
+          >
+            <div>
+              <span
+                className="ls-ed-kicker"
+                style={{ color: "rgba(255, 248, 220, 0.9)", marginBottom: 8 }}
+              >
+                <EditorialStar size={11} /> NEIGHBOURHOOD RESIDENT PASS
+              </span>
+              <h1
+                className="ls-h1"
+                style={{ color: "var(--ls-cream)", marginTop: 6 }}
+              >
+                Street Resident Profile
+              </h1>
+              <p
+                style={{
+                  margin: "8px 0 0",
+                  fontSize: 14.5,
+                  color: "rgba(255, 248, 220, 0.88)",
+                }}
+              >
+                Manage your personal information, active class &amp; board
+                syllabus, and house settings on Learning Street.
+              </p>
+            </div>
+
+            <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
               <div
                 style={{
-                  width: 80,
-                  height: 80,
+                  textAlign: "right",
+                  color: "var(--ls-cream)",
+                  fontSize: 13,
+                }}
+              >
+                <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 800 }}>
+                  <TrophyIcon size={14} /> LVL {level}
+                </div>
+                <div style={{ opacity: 0.85, fontWeight: 700, marginTop: 2 }}>
+                  {badgesCount} Stones Lit
+                </div>
+              </div>
+              <div
+                style={{
+                  width: 68,
+                  height: 68,
                   borderRadius: "50%",
-                  margin: "0 auto 12px",
-                  background:
-                    "linear-gradient(135deg, var(--ls-pink-soft) 0%, var(--ls-blue) 100%)",
-                  border: "2px solid var(--ls-ink)",
+                  backgroundColor: "var(--ls-cream)",
+                  color: "var(--ls-royal)",
                   display: "grid",
                   placeItems: "center",
+                  fontFamily: "var(--ls-font-display)",
                   fontSize: 30,
-                  fontWeight: 800,
-                  color: "var(--ls-ink)",
                 }}
               >
                 {(fullName || "J").charAt(0).toUpperCase()}
               </div>
+            </div>
+          </div>
+        </section>
+
+        <div
+          className="ls-container ls-editorial-split"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "250px 1fr",
+            gap: "clamp(24px, 4vw, 48px)",
+            alignItems: "start",
+          }}
+        >
+          {/* Left Navigation Column (Unboxed, Hairline Separated) */}
+          <div
+            style={{
+              paddingRight: 20,
+              borderRight: "1.5px solid rgba(7, 80, 170, 0.18)",
+            }}
+          >
+            <div style={{ marginBottom: 18 }}>
               <strong
                 style={{
                   display: "block",
-                  fontSize: 19,
-                  fontWeight: 700,
-                  color: "var(--ls-ink)",
+                  fontSize: 20,
+                  fontFamily: "var(--ls-font-display)",
+                  color: "var(--ls-royal)",
                 }}
               >
                 {fullName || "Jia Arun"}
@@ -123,47 +175,7 @@ export default function ProfilePage() {
               </span>
             </div>
 
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: 10,
-                marginBottom: 18,
-              }}
-            >
-              <div
-                style={{
-                  padding: "12px",
-                  borderRadius: 16,
-                  backgroundColor: "var(--ls-mint)",
-                  textAlign: "center",
-                }}
-              >
-                <div style={{ fontSize: 16 }}>🏆</div>
-                <strong
-                  style={{ fontSize: 12.5, color: "var(--ls-mint-ink)" }}
-                >
-                  LVL {level}
-                </strong>
-              </div>
-              <div
-                style={{
-                  padding: "12px",
-                  borderRadius: 16,
-                  backgroundColor: "var(--ls-blue)",
-                  textAlign: "center",
-                }}
-              >
-                <div style={{ fontSize: 16 }}>✪</div>
-                <strong
-                  style={{ fontSize: 12.5, color: "var(--ls-blue-ink)" }}
-                >
-                  {badgesCount} STONES
-                </strong>
-              </div>
-            </div>
-
-            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
               {(
                 [
                   { id: "personal", label: "Personal Info" },
@@ -182,18 +194,17 @@ export default function ProfilePage() {
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
-                      padding: "11px 14px",
-                      borderRadius: 12,
+                      padding: "10px 4px",
                       border: "none",
-                      backgroundColor: active
-                        ? "var(--ls-pink)"
-                        : "transparent",
-                      color: active ? "var(--ls-ink)" : "var(--ls-ink-secondary)",
-                      fontSize: 13.5,
-                      fontWeight: 700,
+                      borderBottom: active
+                        ? "2px solid var(--ls-royal)"
+                        : "1px solid rgba(7, 80, 170, 0.12)",
+                      backgroundColor: "transparent",
+                      color: active ? "var(--ls-royal)" : "var(--ls-muted)",
+                      fontSize: 14,
+                      fontWeight: active ? 800 : 600,
                       cursor: "pointer",
                       textAlign: "left",
-                      transition: "background-color 0.16s ease",
                     }}
                   >
                     <span>{tab.label}</span>
@@ -204,9 +215,9 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {/* Right Column: Personal Information Form + Preferences */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <div className="ls-card">
+          {/* Right Column: Clean Personal Information Form directly on Cream */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+            <div>
               {activeTab === "personal" ? (
                 <form onSubmit={handleSaveProfile}>
                   <div
@@ -403,10 +414,10 @@ export default function ProfilePage() {
 
             {/* Public Mastery Profile Toggle Bar */}
             <div
-              className="ls-card"
               style={{
-                padding: "16px 22px",
-                backgroundColor: "var(--ls-surface-muted)",
+                padding: "16px 0",
+                borderTop: "1px solid rgba(7, 80, 170, 0.16)",
+                borderBottom: "1px solid rgba(7, 80, 170, 0.16)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",

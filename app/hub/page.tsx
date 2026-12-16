@@ -12,6 +12,15 @@ import {
 } from "@/components/FigmaArt";
 import { useLearning } from "@/components/LearningProvider";
 import { getSubjectsForClass } from "@/lib/curriculum";
+import { EditorialSectionHeader } from "@/components/EditorialPrimitives";
+import {
+  ArrowDownIcon,
+  ArrowRightIcon,
+  BoltIcon,
+  ChatIcon,
+  CompassIcon,
+  EditorialStar,
+} from "@/components/StreetIcons";
 
 const HOUSE_MAP_POSITIONS: Record<
   string,
@@ -25,31 +34,31 @@ const HOUSE_MAP_POSITIONS: Record<
   }
 > = {
   biology: {
-    top: "12%",
-    left: "18%",
-    pillBg: "#dff7ea",
-    pillText: "#14532d",
+    top: "10%",
+    left: "6%",
+    pillBg: "#A8B9A0",
+    pillText: "#2C412A",
     spotClass: "ls-house-spot-biology",
   },
   maths: {
     top: "38%",
     left: "4%",
-    pillBg: "#e3eaf8",
-    pillText: "#1e293b",
+    pillBg: "#91A9BD",
+    pillText: "#252D35",
     spotClass: "ls-house-spot-maths",
   },
   english: {
-    top: "56%",
-    right: "14%",
-    pillBg: "#fde4ea",
-    pillText: "#591629",
+    top: "50%",
+    right: "2%",
+    pillBg: "#C58F87",
+    pillText: "#4A2824",
     spotClass: "ls-house-spot-english",
   },
   history: {
     top: "18%",
-    right: "10%",
-    pillBg: "#fef3c7",
-    pillText: "#5c3c00",
+    right: "6%",
+    pillBg: "#D2B979",
+    pillText: "#57461A",
     spotClass: "ls-house-spot-history",
   },
 };
@@ -189,26 +198,20 @@ export default function Hub() {
   const revisePrimaryHref = `/saa-boo-three?subject=${nextRecommendation.subject.slug}&concept=${nextRecommendation.nextConcept.id}&from=/hub`;
 
   return (
-    <StreetShell bg="#ffffff">
+    <StreetShell fullBleed bg="var(--ls-cream)">
       <div className="ls-hub-page">
         {/* ============================================================
-            1. FIGMA NEIGHBOURHOOD HERO:
-               Left Editorial Intro + Central/Right Isometric Street
+            1. EDGE-TO-EDGE EDITORIAL NEIGHBOURHOOD HERO
             ============================================================ */}
         <section className="ls-hub-hero">
-          {/* Left: Introductory Section ("Revision is a game on Study Street.") */}
+          {/* Left: Full-Height Solid Royal Blue Editorial Block */}
           <div className="ls-hub-intro">
-            <div className="ls-hub-context-row">
-              <span className="ls-badge ls-badge-mint">
-                ✦ {firstName.toUpperCase()}&apos;S NEIGHBOURHOOD • CLASS{" "}
-                {classLevel} •{" "}
-                {board === "ICSE"
-                  ? classLevel >= 11
-                    ? "ISC (CISCE)"
-                    : "ICSE (CISCE)"
-                  : "CBSE (NCERT)"}
-              </span>
-            </div>
+            <span
+              className="ls-ed-kicker"
+              style={{ color: "rgba(246, 244, 236, 0.9)" }}
+            >
+              <EditorialStar size={12} color="#B98B55" /> SECTION 01 • STUDY STREET
+            </span>
 
             <h1 className="ls-hub-title">
               Revision is a{" "}
@@ -223,32 +226,68 @@ export default function Hub() {
               around the corner.
             </p>
 
-            {/* Prominent "Let's Revise!" CTA + Browse Houses Action */}
+            {/* Primary CTA + Understated Editorial Text Link */}
             <div className="ls-hub-cta-row">
               <Link href={revisePrimaryHref} className="ls-hub-revise-btn">
                 <span>Let&apos;s Revise!</span>
-                <span aria-hidden="true" style={{ fontSize: 22 }}>
-                  →
-                </span>
+                <ArrowRightIcon size={18} />
               </Link>
 
               <Link
                 href="/subjects"
-                className="ls-btn ls-btn-secondary"
-                style={{ minHeight: 60, padding: "0 22px", borderRadius: 16 }}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  padding: "10px 6px",
+                  color: "var(--ls-cream)",
+                  fontSize: 14,
+                  fontWeight: 700,
+                  textDecoration: "underline",
+                  textUnderlineOffset: 5,
+                }}
               >
-                Explore All Houses
+                <span>Explore All Houses</span>
+                <ArrowRightIcon size={14} />
               </Link>
             </div>
+
+            {/* Minimal Editorial Scroll-Down Link (No Pill Box) */}
+            <a
+              href="#subject-neighbourhood"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                paddingTop: 6,
+                color: "rgba(255, 248, 220, 0.86)",
+                fontSize: 12.5,
+                fontWeight: 700,
+                textDecoration: "none",
+              }}
+              onClick={(e) => {
+                e.preventDefault();
+                document
+                  .getElementById("subject-neighbourhood")
+                  ?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              <span className="ls-scroll-chevron" aria-hidden="true" style={{ display: "inline-flex" }}>
+                <ArrowDownIcon size={14} />
+              </span>
+              <span>
+                Scroll down for Subject Houses &amp; AI Aunty
+              </span>
+            </a>
           </div>
 
-          {/* Central & Right: Large Colourful Isometric Neighbourhood with Interactive Labelled Houses */}
+          {/* Right: Open Isometric Neighbourhood Directly on Warm Cream Canvas */}
           <div className="ls-hub-street-stage">
             <div className="ls-hub-street-artwork">
               <FigmaStreetScene />
             </div>
 
-            {/* Individual Labelled Houses Positioned Directly Across the Isometric Street */}
+            {/* Typographic Map Annotations Across the Open Street */}
             {allSubjects.map((subj) => {
               const pos =
                 HOUSE_MAP_POSITIONS[subj.id] || HOUSE_MAP_POSITIONS.maths;
@@ -280,12 +319,15 @@ export default function Hub() {
                     top: pos.top,
                     left: pos.left,
                     right: pos.right,
-                    backgroundColor: pos.pillBg,
-                    color: pos.pillText,
-                    opacity: isBuilt ? 1 : 0.88,
+                    opacity: isBuilt ? 1 : 0.86,
                   }}
                   title={`Enter ${subj.houseName} (${subj.name})`}
                 >
+                  <span
+                    className="ls-house-hotspot-dot"
+                    style={{ backgroundColor: pos.pillBg }}
+                    aria-hidden="true"
+                  />
                   <div>
                     <span style={{ display: "block", lineHeight: 1.15 }}>
                       {subj.houseName.replace(/^The\s+/i, "")}
@@ -301,18 +343,7 @@ export default function Hub() {
               );
             })}
 
-            {/* Prominent Floating "Let's Revise!" Anchor on the Street (Matching Figma Learners Hub) */}
-            <Link
-              href={revisePrimaryHref}
-              className="ls-street-floating-revise"
-            >
-              <span>Let&apos;s Revise!</span>
-              <span aria-hidden="true" style={{ fontSize: 22 }}>
-                →
-              </span>
-            </Link>
-
-            {/* AI Aunty Living Street Presence Right at Her Neighbourhood Café Tables */}
+            {/* AI Aunty Café Corner Annotation */}
             <Link
               href="/ai-screen"
               className="ls-house-hotspot"
@@ -326,22 +357,22 @@ export default function Hub() {
                 }
               }}
               style={{
-                top: "65%",
-                right: "8%",
-                backgroundColor: "var(--ls-pink-soft)",
-                color: "var(--ls-pink-ink)",
-                border: "1.5px solid var(--ls-ink)",
+                top: "68%",
+                right: "2%",
+                borderBottomColor: "var(--ls-pink-deep)",
               }}
               title="Tap AI Aunty at the street café corner for step-by-step explanations!"
             >
+              <span
+                className="ls-house-hotspot-dot"
+                style={{ backgroundColor: "var(--ls-pink)" }}
+                aria-hidden="true"
+              />
               <div>
-                <span style={{ display: "block", lineHeight: 1.15 }}>
-                  👩‍🏫 AI Aunty&apos;s Corner
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5, lineHeight: 1.15 }}>
+                  <ChatIcon size={13} /> AI Aunty&apos;s Corner
                 </span>
-                <span
-                  className="ls-house-hotspot-sub"
-                  style={{ color: "var(--ls-pink-ink)" }}
-                >
+                <span className="ls-house-hotspot-sub">
                   Ask a Doubt • Café Table
                 </span>
               </div>
@@ -357,7 +388,8 @@ export default function Hub() {
               title="Catch the wandering street cow for Mental Ability Riddles!"
             >
               <span className="ls-walking-cow-badge">
-                <span>🐄 Mental Ability</span>
+                <CompassIcon size={12} />
+                <span>Mental Ability</span>
                 <span aria-hidden="true">›</span>
               </span>
               <img
@@ -366,74 +398,41 @@ export default function Hub() {
                 className="ls-walking-cow-sprite"
               />
             </Link>
-
-            {/* Quick Street Plot Customization Pill at Bottom-Left of the Isometric Canvas */}
-            <button
-              type="button"
-              onClick={() => setAddHouseOpen(true)}
-              className="ls-btn ls-btn-ghost ls-btn-sm"
-              style={{
-                position: "absolute",
-                left: "3%",
-                bottom: "3%",
-                zIndex: 5,
-                borderRadius: 999,
-                boxShadow: "0 6px 18px rgba(15, 23, 42, 0.08)",
-              }}
-            >
-              🏘️{" "}
-              {unbuiltSubjects.length > 0
-                ? `+ Build ${unbuiltSubjects[0].houseName}`
-                : "Customize Street Houses"}
-            </button>
           </div>
         </section>
 
         {/* ============================================================
-            2. INTERACTIVE SUBJECT HOUSES ALONG THE STREET
-               (Isometric House Illustration + Rooftop Motif + Next Stone)
+            2. OPEN ARCHITECTURAL SUBJECT NEIGHBOURHOOD ON WARM CREAM
             ============================================================ */}
-        <section>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "flex-end",
-              justifyContent: "space-between",
-              gap: 12,
-              marginBottom: 16,
-            }}
-          >
-            <div>
-              <span className="ls-eyebrow">STEP INSIDE A HOUSE</span>
-              <h2 className="ls-h2" style={{ marginTop: 4 }}>
-                Your Subject Neighbourhood
-              </h2>
-            </div>
-
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              {unbuiltSubjects.map((s) => (
+        <section id="subject-neighbourhood" className="ls-container">
+          <div style={{ marginBottom: 24 }}>
+            <EditorialSectionHeader
+              numeral="02"
+              kicker="Step Inside A House"
+              title="Your Subject Neighbourhood"
+              action={
                 <button
-                  key={s.id}
                   type="button"
-                  onClick={() => addSubjectHouse(s.id)}
-                  className="ls-btn ls-btn-ghost ls-btn-sm"
+                  onClick={() => setAddHouseOpen(true)}
+                  style={{
+                    background: "transparent",
+                    border: "none",
+                    borderBottom: "1.5px solid var(--ls-royal)",
+                    padding: "4px 2px",
+                    color: "var(--ls-royal)",
+                    fontSize: 13,
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
                 >
-                  + Build {s.houseName}
+                  Manage / Upload House SVG
                 </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => setAddHouseOpen(true)}
-                className="ls-btn ls-btn-secondary ls-btn-sm"
-              >
-                Manage / Upload House SVG
-              </button>
-            </div>
+              }
+            />
           </div>
 
           <div className="ls-neighbourhood-strip">
-            {allSubjects.map((subj) => {
+            {allSubjects.map((subj, idx) => {
               const isBuilt = enrolledIds.includes(subj.id);
               const concepts = subj.chapters.flatMap((c) => c.concepts);
               const done = concepts.filter((c) =>
@@ -456,14 +455,9 @@ export default function Hub() {
                   key={subj.id}
                   onClick={() => router.push(`/subjects/${subj.slug}`)}
                   className={`ls-house-spot ${pos.spotClass}`}
-                  style={{
-                    opacity: isBuilt ? 1 : 0.78,
-                    border: isBuilt
-                      ? "1px solid rgba(15, 16, 20, 0.06)"
-                      : "1.5px dashed #b9c0ce",
-                  }}
+                  style={{ opacity: isBuilt ? 1 : 0.78 }}
                 >
-                  {/* Top Row: Subject Syllabus Tag + Rooftop Motif Badge */}
+                  {/* Top Row: Editorial Index + Unboxed Subject Motif */}
                   <div
                     style={{
                       display: "flex",
@@ -474,23 +468,22 @@ export default function Hub() {
                   >
                     <span
                       style={{
-                        fontSize: 10.5,
-                        fontWeight: 800,
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                        color: "var(--ls-ink-secondary)",
+                        fontFamily: "var(--ls-font-display)",
+                        fontSize: 22,
+                        color: "rgba(7, 80, 170, 0.35)",
+                        lineHeight: 1,
                       }}
                     >
-                      {subj.name} • {pct}%
+                      0{idx + 1}
                     </span>
                     <FigmaSubjectMotifBadge subjectId={subj.id} />
                   </div>
 
-                  {/* Isometric Single-House Illustration with Rooftop Icon */}
+                  {/* Open Isometric Single-House Illustration (Transparent on Cream) */}
                   <div
                     style={{
-                      height: 155,
-                      margin: "6px 0",
+                      height: 165,
+                      margin: "12px 0 10px",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -504,6 +497,7 @@ export default function Hub() {
                           width: "100%",
                           height: "100%",
                           objectFit: "contain",
+                          mixBlendMode: "multiply",
                         }}
                       />
                     ) : (
@@ -511,23 +505,34 @@ export default function Hub() {
                     )}
                   </div>
 
-                  {/* House Title, Next Hopscotch Stone & Direct Actions */}
+                  {/* House Title, Hairline Mastery Bar & Direct Text Actions */}
                   <div>
-                    <h3
+                    <div
                       style={{
-                        margin: "0 0 4px",
-                        fontSize: 19,
-                        fontWeight: 700,
-                        letterSpacing: "-0.02em",
-                        color: "var(--ls-ink)",
+                        display: "flex",
+                        alignItems: "baseline",
+                        justifyContent: "space-between",
+                        gap: 8,
+                        marginBottom: 4,
                       }}
                     >
-                      {subj.houseName}
-                    </h3>
+                      <h3 className="ls-h3" style={{ fontSize: 21 }}>
+                        {subj.houseName}
+                      </h3>
+                      <span
+                        style={{
+                          fontSize: 11.5,
+                          fontWeight: 800,
+                          color: "var(--ls-royal)",
+                        }}
+                      >
+                        {pct}%
+                      </span>
+                    </div>
 
                     <p
                       style={{
-                        margin: "0 0 10px",
+                        margin: "0 0 12px",
                         fontSize: 12.5,
                         color: "var(--ls-ink-secondary)",
                         lineHeight: 1.4,
@@ -537,22 +542,20 @@ export default function Hub() {
                       {subj.chapters[0]?.title}
                     </p>
 
-                    {/* Soft Progress Bar */}
+                    {/* Thin Editorial Mastery Rule */}
                     <div
                       style={{
-                        height: 5,
-                        borderRadius: 999,
-                        backgroundColor: "rgba(255, 255, 255, 0.78)",
+                        height: 3,
+                        backgroundColor: "rgba(22, 75, 131, 0.14)",
                         overflow: "hidden",
-                        marginBottom: 10,
+                        marginBottom: 12,
                       }}
                     >
                       <div
                         style={{
-                          width: `${Math.max(pct, 5)}%`,
+                          width: `${Math.max(pct, 4)}%`,
                           height: "100%",
-                          backgroundColor: "var(--ls-ink)",
-                          borderRadius: 999,
+                          backgroundColor: pct > 0 ? "var(--ls-ochre)" : "var(--ls-royal)",
                         }}
                       />
                     </div>
@@ -563,8 +566,8 @@ export default function Hub() {
                         alignItems: "center",
                         justifyContent: "space-between",
                         gap: 8,
-                        fontSize: 11.5,
-                        marginBottom: 12,
+                        fontSize: 12,
+                        marginBottom: 14,
                         color: "var(--ls-ink-secondary)",
                       }}
                     >
@@ -581,13 +584,16 @@ export default function Hub() {
                         href={`/saa-boo-three?subject=${subj.slug}&concept=${nextUnmastered?.id}&from=/hub`}
                         onClick={(e) => e.stopPropagation()}
                         style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 3,
                           fontWeight: 700,
-                          color: "var(--ls-ink)",
+                          color: "var(--ls-royal)",
                           textDecoration: "underline",
                           flexShrink: 0,
                         }}
                       >
-                        ⚡ Revise
+                        <BoltIcon size={12} /> Revise
                       </Link>
                     </div>
 
@@ -595,14 +601,21 @@ export default function Hub() {
                       <Link
                         href={`/subjects/${subj.slug}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="ls-btn ls-btn-primary ls-btn-sm"
                         style={{
-                          width: "100%",
+                          display: "inline-flex",
+                          alignItems: "center",
                           justifyContent: "space-between",
+                          width: "100%",
+                          paddingTop: 10,
+                          borderTop: "1px solid rgba(7, 80, 170, 0.14)",
+                          fontSize: 13.5,
+                          fontWeight: 800,
+                          color: "var(--ls-royal)",
+                          textDecoration: "none",
                         }}
                       >
                         <span>Step Inside House</span>
-                        <span aria-hidden="true">→</span>
+                        <ArrowRightIcon size={15} />
                       </Link>
                     ) : (
                       <button
@@ -611,14 +624,23 @@ export default function Hub() {
                           e.stopPropagation();
                           addSubjectHouse(subj.id);
                         }}
-                        className="ls-btn ls-btn-ghost ls-btn-sm"
                         style={{
-                          width: "100%",
+                          display: "inline-flex",
+                          alignItems: "center",
                           justifyContent: "space-between",
+                          width: "100%",
+                          padding: "10px 0 0",
+                          border: "none",
+                          borderTop: "1px solid rgba(7, 80, 170, 0.14)",
+                          background: "transparent",
+                          fontSize: 13.5,
+                          fontWeight: 800,
+                          color: "var(--ls-royal)",
+                          cursor: "pointer",
                         }}
                       >
                         <span>+ Build on Street</span>
-                        <span aria-hidden="true">→</span>
+                        <ArrowRightIcon size={15} />
                       </button>
                     )}
                   </div>
@@ -629,98 +651,88 @@ export default function Hub() {
         </section>
 
         {/* ============================================================
-            3. CHARACTER-LED NEIGHBOURHOOD INTERACTIONS
-               (AI Aunty Companion, Saa-Boo-Three Hand Toss, Mental Ability Cow)
+            3. FULL-BLEED DEEP BLUE EDITORIAL SPREAD: AI AUNTY
             ============================================================ */}
-        <section className="ls-companions-grid">
-          {/* AI Aunty Character-Led Companion Callout (Soft Pink Figma Surface) */}
-          <div className="ls-aunty-banner">
-            <div>
-              <span
-                className="ls-eyebrow"
-                style={{ color: "var(--ls-pink-ink)" }}
-              >
-                👩‍🏫 NEIGHBOURHOOD MENTOR
-              </span>
-              <h2
-                className="ls-h2"
-                style={{ margin: "6px 0 8px", fontSize: 24 }}
-              >
-                Stuck on a concept? Ask AI Aunty.
-              </h2>
-              <p
+        <section className="ls-band-royal-spread">
+          <div className="ls-container">
+            <div className="ls-aunty-banner">
+              <div>
+                <span
+                  className="ls-ed-kicker"
+                  style={{ color: "#E6CFCB" }}
+                >
+                  <ChatIcon size={13} /> SECTION 03 • NEIGHBOURHOOD MENTOR
+                </span>
+                <h2
+                  className="ls-h1"
+                  style={{ margin: "10px 0 12px", color: "var(--ls-cream)" }}
+                >
+                  Stuck on a concept? Ask AI Aunty.
+                </h2>
+                <p
+                  style={{
+                    margin: "0 0 22px",
+                    fontSize: 15,
+                    lineHeight: 1.58,
+                    maxWidth: 500,
+                    color: "rgba(246, 244, 236, 0.88)",
+                  }}
+                >
+                  AI Aunty sits right on the street corner with warm, step-by-step
+                  analogies tailored to your Class {classLevel} {board} syllabus.
+                </p>
+                <Link
+                  href="/ai-screen"
+                  className="ls-btn"
+                  style={{
+                    backgroundColor: "var(--ls-cream)",
+                    color: "var(--ls-royal)",
+                    borderColor: "var(--ls-cream)",
+                  }}
+                >
+                  <span>Chat with AI Aunty</span>
+                  <ArrowRightIcon size={15} />
+                </Link>
+              </div>
+
+              <div
                 style={{
-                  margin: "0 0 16px",
-                  fontSize: 13.5,
-                  lineHeight: 1.5,
-                  color: "var(--ls-pink-ink)",
+                  position: "relative",
+                  height: 220,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
                 }}
               >
-                AI Aunty sits right on the street corner with warm, step-by-step
-                analogies tailored to your Class {classLevel} {board} syllabus.
-              </p>
-              <Link href="/ai-screen" className="ls-btn ls-btn-primary">
-                <span>Chat with AI Aunty</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-
-            <div
-              style={{
-                height: 135,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <FigmaAiAuntyArt />
-            </div>
-          </div>
-
-          {/* Saa-Boo-Three Street Game Hand Toss */}
-          <div className="ls-sbt-banner">
-            <div>
-              <span className="ls-eyebrow">✋ STREET GAME TOSS</span>
-              <h2
-                className="ls-h2"
-                style={{ margin: "6px 0 8px", fontSize: 22 }}
-              >
-                Saa-Boo-Three!
-              </h2>
-              <p
-                style={{
-                  margin: "0 0 16px",
-                  fontSize: 13,
-                  lineHeight: 1.5,
-                  color: "var(--ls-ink-secondary)",
-                }}
-              >
-                Flip your hand to pick Catch-Catch, Cops &amp; Robbers, Simon
-                Says, King, or Hide &amp; Seek.
-              </p>
-              <Link href={revisePrimaryHref} className="ls-btn ls-btn-primary">
-                <span>Toss &amp; Play</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-
-            <div
-              style={{
-                height: 125,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <img
-                src="/figma/hands-all.svg"
-                alt="Saa-Boo-Three hand toss"
-                style={{
-                  maxHeight: "100%",
-                  maxWidth: "100%",
-                  objectFit: "contain",
-                }}
-              />
+                <span
+                  aria-hidden="true"
+                  className="ls-outlined-num"
+                  style={{
+                    position: "absolute",
+                    right: 0,
+                    top: -10,
+                    WebkitTextStroke: "1.5px rgba(246, 244, 236, 0.24)",
+                  }}
+                >
+                  03
+                </span>
+                <div
+                  style={{
+                    width: 240,
+                    height: 185,
+                    borderRadius: "120px 120px 24px 24px",
+                    backgroundColor: "var(--ls-cream)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: 14,
+                    position: "relative",
+                    zIndex: 1,
+                  }}
+                >
+                  <FigmaAiAuntyArt />
+                </div>
+              </div>
             </div>
           </div>
         </section>

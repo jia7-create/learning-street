@@ -7,6 +7,7 @@ import { FigmaAiAuntyArt } from "@/components/FigmaArt";
 import { useLearning } from "@/components/LearningProvider";
 import { getSubjectsForClass } from "@/lib/curriculum";
 import { readStudySession, type SessionRoundRecord } from "@/lib/study-session";
+import { ArrowRightIcon, ChatIcon, EditorialStar } from "@/components/StreetIcons";
 
 interface ChatMessage {
   role: "aunty" | "student";
@@ -278,191 +279,197 @@ export default function AiScreenPage() {
   };
 
   return (
-    <StreetShell bg="#ffffff" backHref="/hub" backLabel="Back to Study Street">
-      <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+    <StreetShell fullBleed bg="var(--ls-cream)" backHref="/hub" backLabel="Back to Study Street">
+      <div style={{ display: "flex", flexDirection: "column", gap: "clamp(28px, 4vw, 44px)" }}>
         {/* ============================================================
-            1. CHARACTER-LED AI AUNTY NEIGHBOURHOOD HERO BANNER
+            1. EDGE-TO-EDGE ROYAL BLUE AI AUNTY NEIGHBOURHOOD MENTOR SPREAD
             ============================================================ */}
         <section
-          style={{
-            display: "grid",
-            gridTemplateColumns:
-              weakConcepts.length > 0 ? "0.95fr 1.05fr" : "1fr",
-            gap: 24,
-            alignItems: "center",
-            padding: "22px 26px",
-            borderRadius: 26,
-            backgroundColor: "var(--ls-pink-soft)",
-            border: "1px solid #f7cdd8",
-          }}
+          className="ls-band-royal-spread"
+          style={{ padding: "clamp(28px, 4vw, 48px) 0" }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            <div
-              style={{
-                width: 130,
-                height: 102,
-                borderRadius: 20,
-                backgroundColor: "rgba(255, 255, 255, 0.78)",
-                padding: 6,
-                flexShrink: 0,
-              }}
-            >
-              <FigmaAiAuntyArt />
-            </div>
-            <div>
+          <div
+            className="ls-container ls-hero-split"
+            style={{
+              display: "grid",
+              gridTemplateColumns:
+                weakConcepts.length > 0 ? "1.05fr 0.95fr" : "1.2fr 0.8fr",
+              gap: "clamp(24px, 4vw, 48px)",
+              alignItems: "center",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 22, flexWrap: "wrap" }}>
               <div
                 style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: 6,
-                  marginBottom: 6,
+                  width: 146,
+                  height: 120,
+                  borderRadius: "80px 80px 20px 20px",
+                  backgroundColor: "var(--ls-cream)",
+                  padding: 8,
+                  flexShrink: 0,
                 }}
               >
-                <span className="ls-badge ls-badge-mint">
-                  ✦ NEIGHBOURHOOD MENTOR • ONLINE
-                </span>
+                <FigmaAiAuntyArt />
+              </div>
+              <div>
                 <span
-                  className="ls-badge"
-                  style={{
-                    backgroundColor: "rgba(255, 255, 255, 0.85)",
-                    color: "var(--ls-ink)",
-                  }}
+                  className="ls-ed-kicker"
+                  style={{ color: "#E6CFCB", marginBottom: 6 }}
                 >
-                  Class {classLevel} •{" "}
+                  <EditorialStar size={11} /> NEIGHBOURHOOD MENTOR • CLASS{" "}
+                  {classLevel} •{" "}
                   {board === "ICSE"
                     ? classLevel >= 11
                       ? "ISC (CISCE)"
                       : "ICSE (CISCE)"
                     : "CBSE (NCERT)"}
                 </span>
+
+                <h1
+                  className="ls-h1"
+                  style={{
+                    color: "var(--ls-cream)",
+                    marginTop: 6,
+                    marginBottom: 8,
+                  }}
+                >
+                  Ask AI Aunty
+                </h1>
+                <p
+                  style={{
+                    margin: 0,
+                    fontSize: 14.5,
+                    color: "rgba(255, 248, 220, 0.88)",
+                    lineHeight: 1.55,
+                    maxWidth: 460,
+                  }}
+                >
+                  Warm, step-by-step explanations, street analogies, and guided
+                  revision for any tricky concept.
+                </p>
               </div>
-
-              <h1 className="ls-h1" style={{ fontSize: "clamp(24px, 2.6vw, 34px)" }}>
-                Ask AI Aunty
-              </h1>
-              <p
-                style={{
-                  margin: "4px 0 0",
-                  fontSize: 13.5,
-                  color: "var(--ls-pink-ink)",
-                  lineHeight: 1.45,
-                }}
-              >
-                Warm, step-by-step explanations, street analogies, and guided
-                revision for any tricky concept.
-              </p>
             </div>
-          </div>
 
-          {/* Automatic Weak Concepts Revision Box (Populated from Game Session) */}
-          {weakConcepts.length > 0 && (
-            <div
-              style={{
-                padding: "16px 18px",
-                borderRadius: 20,
-                backgroundColor: "#ffffff",
-                border: "1.5px solid var(--ls-ink)",
-                boxShadow: "var(--ls-shadow-xs)",
-              }}
-            >
+            {/* Automatic Weak Concepts Revision Queue (Populated from Game Session) */}
+            {weakConcepts.length > 0 ? (
               <div
                 style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 10,
-                  marginBottom: 8,
+                  paddingLeft: 24,
+                  borderLeft: "1.5px solid rgba(255, 248, 220, 0.28)",
                 }}
               >
-                <span
-                  className="ls-eyebrow"
-                  style={{ color: "var(--ls-pink-ink)", fontSize: 10.5 }}
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 10,
+                    marginBottom: 8,
+                  }}
                 >
-                  ★ SESSION WRONG ANSWERS LOADED
-                </span>
-                <button
-                  type="button"
-                  onClick={() => reviseAllWeakConcepts(weakConcepts)}
-                  className="ls-btn ls-btn-primary ls-btn-sm"
-                  style={{ minHeight: 30, padding: "0 12px", borderRadius: 999 }}
-                >
-                  Revise All Weak Concepts →
-                </button>
-              </div>
+                  <span className="ls-ed-kicker" style={{ color: "var(--ls-yellow)" }}>
+                    ★ SESSION WRONG ANSWERS LOADED
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => reviseAllWeakConcepts(weakConcepts)}
+                    className="ls-btn ls-btn-sm"
+                    style={{
+                      minHeight: 30,
+                      padding: "0 14px",
+                      backgroundColor: "var(--ls-cream)",
+                      color: "var(--ls-royal)",
+                      borderColor: "var(--ls-cream)",
+                    }}
+                  >
+                    Revise All Weak Concepts →
+                  </button>
+                </div>
 
-              <p
+                <p
+                  style={{
+                    margin: "0 0 10px",
+                    fontSize: 13.5,
+                    color: "rgba(255, 248, 220, 0.92)",
+                  }}
+                >
+                  AI Aunty noticed you struggled with{" "}
+                  <strong>
+                    {weakConcepts.map((w) => w.conceptTitle).join(" and ")}
+                  </strong>
+                  . Click below to revise (+5 XP each):
+                </p>
+
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                  {weakConcepts.map((w) => {
+                    const isDone = revisedIds.includes(w.conceptId);
+                    return (
+                      <button
+                        key={w.conceptId}
+                        type="button"
+                        onClick={() => reviseSingleWeakConcept(w)}
+                        className="ls-btn ls-btn-sm"
+                        style={{
+                          minHeight: 32,
+                          backgroundColor: isDone
+                            ? "var(--ls-mint)"
+                            : "rgba(255, 248, 220, 0.16)",
+                          color: isDone ? "var(--ls-mint-ink)" : "var(--ls-cream)",
+                          border: "1px solid rgba(255, 248, 220, 0.4)",
+                        }}
+                      >
+                        {isDone ? "✓ " : "↻ "}
+                        {w.conceptTitle} ({w.mistakes}{" "}
+                        {w.mistakes === 1 ? "mistake" : "mistakes"}) →
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : (
+              <span
+                aria-hidden="true"
+                className="ls-outlined-num"
                 style={{
-                  margin: "0 0 10px",
-                  fontSize: 13,
-                  fontWeight: 600,
-                  color: "var(--ls-ink)",
+                  justifySelf: "end",
+                  WebkitTextStroke: "1.5px rgba(255, 248, 220, 0.24)",
                 }}
               >
-                AI Aunty noticed you struggled with{" "}
-                <strong>
-                  {weakConcepts.map((w) => w.conceptTitle).join(" and ")}
-                </strong>
-                . Click below to revise (+5 XP each):
-              </p>
-
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                {weakConcepts.map((w) => {
-                  const isDone = revisedIds.includes(w.conceptId);
-                  return (
-                    <button
-                      key={w.conceptId}
-                      type="button"
-                      onClick={() => reviseSingleWeakConcept(w)}
-                      className="ls-btn ls-btn-sm"
-                      style={{
-                        minHeight: 32,
-                        backgroundColor: isDone
-                          ? "var(--ls-mint)"
-                          : "var(--ls-pink-soft)",
-                        color: isDone
-                          ? "var(--ls-mint-ink)"
-                          : "var(--ls-pink-ink)",
-                        border: "1px solid rgba(15, 16, 20, 0.12)",
-                      }}
-                    >
-                      {isDone ? "✓ " : "↻ "}
-                      {w.conceptTitle} ({w.mistakes}{" "}
-                      {w.mistakes === 1 ? "mistake" : "mistakes"}) →
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+                04
+              </span>
+            )}
+          </div>
         </section>
 
         {/* ============================================================
-            2. TWO-COLUMN CONVERSATION & QUICK DOUBT STARTERS
+            2. TWO-COLUMN CONVERSATION & UNBOXED DOUBT STARTERS ON CREAM
             ============================================================ */}
         <section
+          className="ls-container ls-editorial-split"
           style={{
             display: "grid",
             gridTemplateColumns: "1.35fr 0.65fr",
-            gap: 22,
+            gap: "clamp(24px, 3.5vw, 44px)",
             alignItems: "start",
           }}
         >
-          {/* Left: Conversational Chat Thread + Prompt Bar */}
+          {/* Left: Functional Conversational Chat Container */}
           <div
-            className="ls-card"
             style={{
-              padding: 0,
+              backgroundColor: "#ffffff",
+              borderRadius: 20,
+              border: "1.5px solid var(--ls-royal-line)",
               overflow: "hidden",
               display: "flex",
               flexDirection: "column",
             }}
           >
-            {/* Chat Card Header */}
+            {/* Chat Header */}
             <div
               style={{
                 padding: "14px 20px",
-                backgroundColor: "var(--ls-surface-muted)",
-                borderBottom: "1px solid var(--ls-line)",
+                backgroundColor: "var(--ls-cream-alt)",
+                borderBottom: "1px solid rgba(7, 80, 170, 0.16)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -474,16 +481,16 @@ export default function AiScreenPage() {
                     width: 34,
                     height: 34,
                     borderRadius: "50%",
-                    backgroundColor: "var(--ls-pink)",
+                    backgroundColor: "var(--ls-royal)",
+                    color: "var(--ls-cream)",
                     display: "grid",
                     placeItems: "center",
-                    fontSize: 18,
                   }}
                 >
-                  👩‍🏫
+                  <ChatIcon size={16} />
                 </span>
                 <div>
-                  <strong style={{ display: "block", fontSize: 14 }}>
+                  <strong style={{ display: "block", fontSize: 14, color: "var(--ls-royal)" }}>
                     AI Study Aunty
                   </strong>
                   <span style={{ fontSize: 11.5, color: "var(--ls-muted)" }}>
@@ -493,7 +500,7 @@ export default function AiScreenPage() {
                 </div>
               </div>
 
-              <span className="ls-badge ls-badge-mint" style={{ borderRadius: 999 }}>
+              <span style={{ fontSize: 11.5, fontWeight: 700, color: "var(--ls-mint-strong)" }}>
                 ● Ready to help
               </span>
             </div>
@@ -502,8 +509,8 @@ export default function AiScreenPage() {
             <div
               ref={listRef}
               style={{
-                maxHeight: 330,
-                minHeight: 240,
+                maxHeight: 340,
+                minHeight: 250,
                 overflowY: "auto",
                 padding: "18px 20px",
                 display: "flex",
@@ -521,30 +528,33 @@ export default function AiScreenPage() {
                     padding: "14px 18px",
                     borderRadius:
                       m.role === "student"
-                        ? "18px 18px 4px 18px"
-                        : "18px 18px 18px 4px",
+                        ? "16px 16px 4px 16px"
+                        : "16px 16px 16px 4px",
                     backgroundColor:
                       m.role === "student"
-                        ? "var(--ls-ink)"
-                        : "var(--ls-blue-soft)",
-                    color: m.role === "student" ? "#ffffff" : "var(--ls-ink)",
+                        ? "var(--ls-royal)"
+                        : "var(--ls-cream)",
+                    color: m.role === "student" ? "var(--ls-cream)" : "var(--ls-ink)",
                     fontSize: 13.5,
                     lineHeight: 1.55,
                     whiteSpace: "pre-line",
-                    boxShadow: "var(--ls-shadow-xs)",
+                    border:
+                      m.role === "student"
+                        ? "none"
+                        : "1px solid rgba(7, 80, 170, 0.14)",
                   }}
                 >
                   <strong
                     style={{
                       display: "block",
                       fontSize: 11,
-                      letterSpacing: "0.04em",
+                      letterSpacing: "0.06em",
                       textTransform: "uppercase",
                       marginBottom: 4,
-                      opacity: 0.72,
+                      opacity: 0.78,
                     }}
                   >
-                    {m.role === "aunty" ? "👩‍🏫 AI Aunty" : firstName}
+                    {m.role === "aunty" ? "AI Aunty" : firstName}
                   </strong>
                   <div>{m.text}</div>
                   {m.relatedLink && (
@@ -565,8 +575,8 @@ export default function AiScreenPage() {
               onSubmit={handleSubmit}
               style={{
                 padding: "12px 16px",
-                backgroundColor: "var(--ls-surface-muted)",
-                borderTop: "1px solid var(--ls-line)",
+                backgroundColor: "var(--ls-cream-alt)",
+                borderTop: "1px solid rgba(7, 80, 170, 0.16)",
                 display: "flex",
                 gap: 10,
               }}
@@ -581,32 +591,39 @@ export default function AiScreenPage() {
               <button
                 type="submit"
                 className="ls-btn ls-btn-primary"
-                style={{ borderRadius: 999, padding: "0 24px" }}
+                style={{ borderRadius: 999, padding: "0 22px" }}
               >
-                Ask Aunty →
+                <span>Ask Aunty</span>
+                <ArrowRightIcon size={14} />
               </button>
             </form>
           </div>
 
-          {/* Right: Quick Doubt Prompts & House Concept Starters */}
+          {/* Right: Open Editorial Doubt Starters (Unboxed) */}
           <div
-            className="ls-card"
+            className="ls-editorial-pane-right"
             style={{
-              backgroundColor: "var(--ls-surface-muted)",
-              padding: "20px 22px",
+              paddingLeft: 24,
+              borderLeft: "1.5px solid rgba(7, 80, 170, 0.22)",
               display: "flex",
               flexDirection: "column",
-              gap: 14,
+              gap: 18,
             }}
           >
             <div>
-              <span className="ls-eyebrow">ONE-CLICK DOUBT STARTERS</span>
-              <h2 className="ls-h3" style={{ marginTop: 4 }}>
+              <span className="ls-ed-kicker">ONE-CLICK DOUBT STARTERS</span>
+              <h2 className="ls-h2" style={{ marginTop: 4, fontSize: 24 }}>
                 What should AI Aunty explain?
               </h2>
             </div>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                borderTop: "1px solid rgba(7, 80, 170, 0.14)",
+              }}
+            >
               <button
                 type="button"
                 onClick={() =>
@@ -618,70 +635,82 @@ export default function AiScreenPage() {
                     } in more depth with examples`
                   )
                 }
-                className="ls-btn ls-btn-secondary"
                 style={{
-                  width: "100%",
+                  display: "flex",
+                  alignItems: "center",
                   justifyContent: "space-between",
+                  gap: 10,
+                  width: "100%",
                   textAlign: "left",
-                  whiteSpace: "normal",
-                  padding: "10px 14px",
-                  lineHeight: 1.35,
+                  padding: "14px 2px",
+                  border: "none",
+                  borderBottom: "1px solid rgba(7, 80, 170, 0.14)",
+                  background: "transparent",
+                  color: "var(--ls-ink)",
+                  fontSize: 13.5,
+                  fontWeight: 600,
+                  cursor: "pointer",
                 }}
               >
                 <span>
                   Explain{" "}
-                  <strong>
+                  <strong style={{ color: "var(--ls-royal)" }}>
                     {weakConcepts[0]?.conceptTitle ||
                       allConcepts[0]?.title ||
                       "a concept"}
                   </strong>{" "}
                   with street examples
                 </span>
-                <span aria-hidden="true">→</span>
+                <ArrowRightIcon size={14} />
               </button>
 
               <button
                 type="button"
                 onClick={() => answerPrompt("Review my repeated mistakes")}
-                className="ls-btn ls-btn-pink"
                 style={{
-                  width: "100%",
+                  display: "flex",
+                  alignItems: "center",
                   justifyContent: "space-between",
+                  gap: 10,
+                  width: "100%",
                   textAlign: "left",
-                  whiteSpace: "normal",
-                  padding: "10px 14px",
-                  lineHeight: 1.35,
+                  padding: "14px 2px",
+                  border: "none",
+                  borderBottom: "1px solid rgba(7, 80, 170, 0.14)",
+                  background: "transparent",
+                  color: "var(--ls-pink-deep)",
+                  fontSize: 13.5,
+                  fontWeight: 700,
+                  cursor: "pointer",
                 }}
               >
                 <span>Review my repeated mistakes from today&apos;s session</span>
-                <span aria-hidden="true">→</span>
+                <ArrowRightIcon size={14} />
               </button>
             </div>
 
-            <div
-              style={{
-                paddingTop: 10,
-                borderTop: "1px solid var(--ls-line)",
-              }}
-            >
+            <div>
               <span
-                className="ls-eyebrow"
-                style={{ fontSize: 10, marginBottom: 8 }}
+                className="ls-ed-kicker"
+                style={{ fontSize: 10, marginBottom: 10, display: "block" }}
               >
                 POPULAR TOPICS ON YOUR STREET
               </span>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 14px" }}>
                 {allConcepts.slice(0, 8).map((c) => (
                   <button
                     key={c.id}
                     type="button"
                     onClick={() => answerPrompt(`Explain ${c.title}`)}
-                    className="ls-btn ls-btn-ghost ls-btn-sm"
                     style={{
-                      minHeight: 30,
-                      padding: "0 10px",
-                      fontSize: 11.5,
-                      borderRadius: 999,
+                      background: "transparent",
+                      border: "none",
+                      borderBottom: "1px solid rgba(7, 80, 170, 0.35)",
+                      padding: "2px 0",
+                      fontSize: 13,
+                      fontWeight: 700,
+                      color: "var(--ls-royal)",
+                      cursor: "pointer",
                     }}
                   >
                     {c.title}

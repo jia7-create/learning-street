@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { SubjectIcon } from "@/components/StreetIcons";
 
 /**
  * Renders clean cropped illustrations extracted from the Figma files
@@ -94,7 +95,7 @@ export function FigmaHouseArt({
           href="/figma/assets/all-subjects-img-0.png"
           width="1200"
           height="1697"
-          style={{ filter: houseTint }}
+          style={{ filter: houseTint, mixBlendMode: "multiply" }}
         />
 
         {/* ONE Clean Minimal Subject SVG Icon Integrated on the House Roof */}
@@ -227,21 +228,14 @@ export function FigmaSubjectMotifBadge({
           display: "inline-flex",
           alignItems: "center",
           gap: 6,
-          padding: "5px 11px",
-          borderRadius: 10,
-          backgroundColor: "#fff7ed",
-          border: "1.5px solid #fdba74",
-          color: "#9a3412",
-          fontSize: 13,
-          fontWeight: 800,
+          color: "var(--ls-royal)",
+          fontSize: 12,
+          fontWeight: 700,
           letterSpacing: "0.06em",
-          boxShadow: "0 2px 8px rgba(154, 52, 18, 0.08)",
         }}
       >
-        <span style={{ color: "#ea580c", fontSize: 15 }}>+</span>
-        <span style={{ color: "#2563eb", fontSize: 15 }}>−</span>
-        <span style={{ color: "#16a34a", fontSize: 14 }}>×</span>
-        <span style={{ color: "#9333ea", fontSize: 15 }}>÷</span>
+        <SubjectIcon subject="maths" size={14} />
+        <span>+ − × ÷</span>
       </span>
     );
   }
@@ -253,21 +247,15 @@ export function FigmaSubjectMotifBadge({
         style={{
           display: "inline-flex",
           alignItems: "center",
-          gap: 5,
-          padding: "5px 11px",
-          borderRadius: 10,
-          backgroundColor: "#fdf2f8",
-          border: "1.5px solid #f9a8d4",
-          color: "#9d174d",
-          fontSize: 13,
-          fontWeight: 800,
-          boxShadow: "0 2px 8px rgba(157, 23, 77, 0.08)",
+          gap: 6,
+          color: "var(--ls-pink-deep)",
+          fontSize: 12,
+          fontWeight: 700,
+          letterSpacing: "0.04em",
         }}
       >
-        <span style={{ fontFamily: "Georgia, serif", fontSize: 15 }}>“ ”</span>
-        <span style={{ color: "#0d0e11" }}>!</span>
-        <span style={{ color: "#1d4ed8" }}>?</span>
-        <span style={{ color: "#be185d" }}>;</span>
+        <SubjectIcon subject="english" size={14} />
+        <span>Grammar &amp; Stories</span>
       </span>
     );
   }
@@ -279,25 +267,19 @@ export function FigmaSubjectMotifBadge({
         style={{
           display: "inline-flex",
           alignItems: "center",
-          gap: 5,
-          padding: "5px 11px",
-          borderRadius: 10,
-          backgroundColor: "#fffbeb",
-          border: "1.5px solid #fcd34d",
-          color: "#92400e",
+          gap: 6,
+          color: "var(--ls-yellow-ink)",
           fontSize: 12,
-          fontWeight: 800,
-          boxShadow: "0 2px 8px rgba(146, 64, 14, 0.08)",
+          fontWeight: 700,
+          letterSpacing: "0.04em",
         }}
       >
-        <span>📜</span>
-        <span>🧭</span>
-        <span>🏛️</span>
+        <SubjectIcon subject="history" size={14} />
+        <span>Heritage</span>
       </span>
     );
   }
 
-  // Biology (Plant / Sprout / Leaf SVG motif)
   return (
     <span
       title="Biology House: Living Plants, Leaves & Cells"
@@ -305,27 +287,14 @@ export function FigmaSubjectMotifBadge({
         display: "inline-flex",
         alignItems: "center",
         gap: 6,
-        padding: "5px 11px",
-        borderRadius: 10,
-        backgroundColor: "#ecfdf5",
-        border: "1.5px solid #86efac",
-        color: "#14532d",
+        color: "var(--ls-mint-ink)",
         fontSize: 12,
-        fontWeight: 800,
-        boxShadow: "0 2px 8px rgba(20, 83, 45, 0.08)",
+        fontWeight: 700,
+        letterSpacing: "0.04em",
       }}
     >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path
-          d="M12 21V11M12 11C12 7 15.5 4 20 4C20 8.5 17 11 12 11ZM12 14C12 10 8.5 7 4 7C4 11.5 7 14 12 14Z"
-          stroke="#15803d"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="#4ade80"
-        />
-      </svg>
-      <span>🌱 🌿</span>
+      <SubjectIcon subject="science" size={14} />
+      <span>Botany &amp; Life</span>
     </span>
   );
 }
@@ -810,11 +779,12 @@ export function FigmaStreetScene({
         </radialGradient>
       </defs>
 
-      {/* LAYER 1: Original Isometric Learning Street Base Artwork */}
+      {/* LAYER 1: Original Isometric Learning Street Base Artwork (transparent over Warm Cream) */}
       <image
         href="/figma/assets/ai-screen-img-0.png"
         width="1200"
         height="1697"
+        style={{ mixBlendMode: "multiply" }}
       />
 
       {/* =================================================================
@@ -1170,7 +1140,7 @@ export function FigmaStreetScene({
       </g>
 
       <g className="ls-street-bicycle">
-        <g transform="scale(1.22) scaleX(-1)">
+        <g transform="scale(-1.22, 1.22)">
           <ellipse cx="0" cy="0" rx="18" ry="4.5" fill="rgba(15,16,20,0.2)" />
           {/* Rear & Front Spoked Wheels */}
           <g className="ls-bike-wheel">
@@ -1323,6 +1293,7 @@ export function FigmaSnakeLadderArt({
         href="/figma/assets/ai-screen-img-0.png"
         width="1200"
         height="1697"
+        style={{ mixBlendMode: "multiply" }}
       />
     </svg>
   );
@@ -1339,30 +1310,18 @@ export function FigmaAiAuntyArt({
   style?: React.CSSProperties;
 }) {
   return (
-    <svg
-      viewBox="700 940 420 290"
+    <img
+      src="/figma/assets/ai-aunty-cutout.png"
+      alt="AI Aunty neighborhood table"
       className={`ls-float-slow ${className}`}
-      style={{ width: "100%", height: "100%", display: "block", ...style }}
-      aria-label="AI Aunty neighborhood table"
-    >
-      <image
-        href="/figma/assets/ai-screen-img-0.png"
-        width="1200"
-        height="1697"
-      />
-      {/* Rising Chai Steam at AI Aunty's Café Tables */}
-      {[0.1, 1.5].map((delay, idx) => (
-        <circle
-          key={`aunty-crop-steam-${idx}`}
-          cx={815 + idx * 125}
-          cy={1135}
-          r="5"
-          fill="#ffffff"
-          className="ls-env-steam"
-          style={{ animationDelay: `-${delay}s` }}
-        />
-      ))}
-    </svg>
+      style={{
+        width: "100%",
+        height: "100%",
+        objectFit: "contain",
+        display: "block",
+        ...style,
+      }}
+    />
   );
 }
 
@@ -1387,6 +1346,7 @@ export function FigmaHopscotchArt({
         href="/figma/assets/ai-screen-img-0.png"
         width="1200"
         height="1697"
+        style={{ mixBlendMode: "multiply" }}
       />
     </svg>
   );
@@ -1413,6 +1373,7 @@ export function FigmaSchoolBusArt({
         href="/figma/assets/ai-screen-img-0.png"
         width="1200"
         height="1697"
+        style={{ mixBlendMode: "multiply" }}
       />
     </svg>
   );
@@ -1442,6 +1403,7 @@ export function FigmaGameArt({
           href="/figma/assets/desktop-19-img-0.png"
           width="626"
           height="469"
+          style={{ mixBlendMode: "multiply" }}
         />
       </svg>
     );
@@ -1459,6 +1421,7 @@ export function FigmaGameArt({
           href="/figma/assets/simon-says-2-img-2.png"
           width="980"
           height="980"
+          style={{ mixBlendMode: "multiply" }}
         />
       </svg>
     );
@@ -1476,6 +1439,7 @@ export function FigmaGameArt({
           href="/figma/assets/simon-says-2-img-1.png"
           width="762"
           height="980"
+          style={{ mixBlendMode: "multiply" }}
         />
       </svg>
     );
@@ -1493,6 +1457,7 @@ export function FigmaGameArt({
           href="/figma/assets/desktop-19-img-0.png"
           width="626"
           height="469"
+          style={{ mixBlendMode: "multiply" }}
         />
       </svg>
     );
@@ -1510,6 +1475,7 @@ export function FigmaGameArt({
         href="/figma/assets/ai-screen-img-0.png"
         width="1200"
         height="1697"
+        style={{ mixBlendMode: "multiply" }}
       />
     </svg>
   );

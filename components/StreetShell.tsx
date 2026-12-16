@@ -9,20 +9,22 @@ interface StreetShellProps {
   backHref?: string;
   backLabel?: string;
   hideNav?: boolean;
+  fullBleed?: boolean;
 }
 
 export function StreetShell({
   children,
-  bg = "#ffffff",
+  bg = "var(--ls-cream)",
   backHref,
   backLabel,
   hideNav = false,
+  fullBleed = false,
 }: StreetShellProps) {
   return (
     <div className="ls-shell" style={{ backgroundColor: bg }}>
       {!hideNav && <FigmaHeader backHref={backHref} backLabel={backLabel} />}
 
-      <main className="ls-main">
+      <main className={fullBleed ? "ls-main ls-main-bleed" : "ls-main"}>
         {children}
       </main>
     </div>

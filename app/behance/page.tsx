@@ -30,9 +30,11 @@ export default function BehancePresentationPage() {
 
         :root {
           --bh-blue: #004AAC;
+          --bh-blue-dark: #003884;
           --bh-cream: #FFF9D6;
+          --bh-cream-soft: #FFFDF0;
           --bh-white: #FFFFFF;
-          --bh-dark: #121212;
+          --bh-ink: #0B1933;
           --bh-font-display: 'JA Jayagiri Sans', 'DM Sans', sans-serif;
           --bh-font-body: 'Aileron', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         }
@@ -43,25 +45,27 @@ export default function BehancePresentationPage() {
 
         .bh-page {
           min-height: 100vh;
-          background: var(--bh-dark);
+          background: #0B1325;
           color: var(--bh-cream);
           font-family: var(--bh-font-body);
+          font-kerning: normal;
+          text-rendering: geometricPrecision;
           -webkit-font-smoothing: antialiased;
           margin: 0;
           padding: 0;
         }
 
-        /* Continuous 1440px Behance Deck Canvas */
+        /* Continuous 1440px Behance Showcase Canvas */
         .bh-canvas {
           max-width: 1440px;
           width: 100%;
           margin: 0 auto;
-          background: var(--bh-blue);
+          background: var(--bh-cream);
           overflow: hidden;
-          box-shadow: 0 0 120px rgba(0, 0, 0, 0.7);
+          box-shadow: 0 0 140px rgba(0, 0, 0, 0.75);
         }
 
-        /* Floating minimal action pill (hidden in print) */
+        /* Minimal Floating Action Pill */
         .bh-floating-actions {
           position: fixed;
           bottom: 24px;
@@ -69,23 +73,23 @@ export default function BehancePresentationPage() {
           z-index: 999;
           display: flex;
           gap: 8px;
-          background: rgba(0, 20, 60, 0.88);
+          background: rgba(8, 22, 54, 0.9);
           backdrop-filter: blur(12px);
-          border: 1px solid rgba(255, 249, 214, 0.25);
+          border: 1.5px solid rgba(255, 249, 214, 0.28);
           padding: 6px;
           border-radius: 999px;
-          box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+          box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
         }
         .bh-action-btn {
           background: var(--bh-cream);
           color: var(--bh-blue);
           border: 0;
-          padding: 8px 16px;
+          padding: 8px 18px;
           border-radius: 999px;
           font-family: var(--bh-font-body);
           font-size: 12px;
           font-weight: 700;
-          letter-spacing: 0.04em;
+          letter-spacing: 0.03em;
           cursor: pointer;
           text-decoration: none;
           display: inline-flex;
@@ -97,99 +101,138 @@ export default function BehancePresentationPage() {
           color: var(--bh-cream);
         }
 
-        /* Section bands */
-        .bh-sec {
-          position: relative;
-          width: 100%;
-          padding: 72px 56px 96px;
-          overflow: hidden;
+        /* Typography — Clean natural kerning and word spacing */
+        .bh-jaya {
+          font-family: var(--bh-font-display);
+          font-weight: 400;
+          letter-spacing: 0em;
+          word-spacing: 0.02em;
+          font-kerning: normal;
+          margin: 0;
         }
-        .bh-sec-blue {
+
+        /* Top Pill Navigation Bar (Inspired by Behance reference video) */
+        .bh-top-pills {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          flex-wrap: wrap;
+          padding-bottom: 24px;
+          border-bottom: 1px solid rgba(255, 249, 214, 0.25);
+        }
+        .bh-top-pill-group {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+        .bh-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          padding: 8px 16px;
+          border-radius: 999px;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+          line-height: 1;
+        }
+        .bh-pill-cream {
+          background: var(--bh-cream);
+          color: var(--bh-blue);
+        }
+        .bh-pill-blue {
           background: var(--bh-blue);
           color: var(--bh-cream);
         }
+        .bh-pill-ghost-cream {
+          background: rgba(255, 249, 214, 0.11);
+          border: 1px solid rgba(255, 249, 214, 0.3);
+          color: var(--bh-cream);
+        }
+        .bh-pill-ghost-blue {
+          background: rgba(0, 74, 172, 0.07);
+          border: 1px solid rgba(0, 74, 172, 0.25);
+          color: var(--bh-blue);
+        }
+
+        /* Smooth Section Containers & Rounded Editorial Cards */
+        .bh-sec-blue {
+          position: relative;
+          background: var(--bh-blue);
+          color: var(--bh-cream);
+          padding: 56px 56px 96px;
+          overflow: hidden;
+        }
         .bh-sec-cream {
+          position: relative;
+          background: var(--bh-cream);
+          color: var(--bh-blue);
+          padding: 84px 56px;
+          overflow: hidden;
+        }
+        /* Behance Reference Rounded Container Module */
+        .bh-rounded-module-blue {
+          background: var(--bh-blue);
+          color: var(--bh-cream);
+          border-radius: 44px;
+          margin: 0 28px;
+          padding: 72px 56px;
+          position: relative;
+          overflow: hidden;
+          box-shadow: 0 30px 80px rgba(0, 42, 108, 0.22);
+        }
+
+        /* Giant Watermark Text / Section Numbers */
+        .bh-bg-word {
+          position: absolute;
+          font-family: var(--bh-font-display);
+          font-size: clamp(180px, 22vw, 310px);
+          line-height: 0.8;
+          color: rgba(255, 249, 214, 0.07);
+          pointer-events: none;
+          user-select: none;
+          z-index: 0;
+          white-space: nowrap;
+        }
+        .bh-sec-num-badge {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          font-family: var(--bh-font-display);
+          font-size: 22px;
+          background: var(--bh-blue);
+          color: var(--bh-cream);
+          flex-shrink: 0;
+        }
+        .bh-sec-blue .bh-sec-num-badge,
+        .bh-rounded-module-blue .bh-sec-num-badge {
           background: var(--bh-cream);
           color: var(--bh-blue);
         }
 
-        /* Top bar & Hairline dividers */
-        .bh-topbar {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding-bottom: 18px;
-          border-bottom: 1px solid rgba(255, 249, 214, 0.32);
-          font-size: 11.5px;
-          font-weight: 700;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-        }
-        .bh-sec-cream .bh-topbar {
-          border-bottom-color: rgba(0, 74, 172, 0.25);
-        }
-        .bh-rule {
-          width: 100%;
-          height: 1px;
-          background: rgba(255, 249, 214, 0.32);
-          margin: 36px 0;
-        }
-        .bh-sec-cream .bh-rule {
-          background: rgba(0, 74, 172, 0.25);
-        }
-
-        /* Display Typography (JA Jayagiri Sans) */
-        .bh-jaya {
-          font-family: var(--bh-font-display);
-          font-weight: 400;
-          letter-spacing: -0.015em;
-          margin: 0;
-        }
-
-        /* Giant Watermark Section Numbers (01 - 06) */
-        .bh-sec-head {
-          position: relative;
-          display: flex;
-          justify-content: space-between;
-          align-items: flex-end;
-          padding-bottom: 28px;
-          margin-bottom: 44px;
-          border-bottom: 1.5px solid currentColor;
-        }
-        .bh-watermark-num {
-          font-family: var(--bh-font-body);
-          font-weight: 700;
-          font-size: clamp(140px, 18vw, 240px);
-          line-height: 0.78;
-          letter-spacing: -0.05em;
-          opacity: 0.15;
-          user-select: none;
-          pointer-events: none;
-        }
-
-        /* 6-Point Star Asterisk Motif */
-        .bh-star-svg {
-          width: 52px;
-          height: 52px;
-          flex-shrink: 0;
-        }
-
-        /* Website-Ratio Laptop & Browser Mockups */
+        /* Website-Ratio Browser & Angled Laptop Mockups */
         .bh-browser {
           background: #FFFFFF;
-          border-radius: 14px;
+          border-radius: 18px;
           overflow: hidden;
-          border: 1px solid rgba(0, 74, 172, 0.16);
-          box-shadow: 0 24px 64px rgba(0, 20, 60, 0.26);
+          border: 1.5px solid rgba(0, 74, 172, 0.14);
+          box-shadow: 0 24px 64px rgba(0, 24, 72, 0.16);
           display: flex;
           flex-direction: column;
+          position: relative;
         }
-        .bh-sec-blue .bh-browser {
-          border: 1.5px solid rgba(255, 249, 214, 0.25);
-          box-shadow: 0 28px 75px rgba(0, 12, 42, 0.5);
+        .bh-sec-blue .bh-browser,
+        .bh-rounded-module-blue .bh-browser {
+          border: 1.5px solid rgba(255, 249, 214, 0.28);
+          box-shadow: 0 30px 80px rgba(0, 12, 42, 0.48);
         }
-        .bh-browser-chrome {
-          height: 32px;
+        .bh-browser-bar {
+          height: 34px;
           background: #F4F6FA;
           border-bottom: 1px solid #E3E7F0;
           display: flex;
@@ -202,142 +245,173 @@ export default function BehancePresentationPage() {
           display: flex;
           gap: 6px;
         }
-        .bh-dots span {
+        .bh-dots i {
           width: 9px;
           height: 9px;
           border-radius: 50%;
           display: block;
         }
-        .bh-dots span:nth-child(1) { background: #FF6B6B; }
-        .bh-dots span:nth-child(2) { background: #FFD166; }
-        .bh-dots span:nth-child(3) { background: #06D6A0; }
-        .bh-url-pill {
+        .bh-dots i:nth-child(1) { background: #FF6B6B; }
+        .bh-dots i:nth-child(2) { background: #FFD166; }
+        .bh-dots i:nth-child(3) { background: #06D6A0; }
+        .bh-url {
           margin: 0 auto;
           background: #FFFFFF;
           border: 1px solid #DCE1EC;
           border-radius: 999px;
-          padding: 2px 16px;
+          padding: 3px 16px;
           font-size: 10.5px;
           font-weight: 700;
-          color: #546480;
-          letter-spacing: 0.02em;
+          color: #4A5A78;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
-          max-width: 68%;
+          max-width: 66%;
         }
-        .bh-badge-pill {
+        .bh-tag {
           margin-left: auto;
           font-size: 9.5px;
           font-weight: 700;
-          letter-spacing: 0.1em;
+          letter-spacing: 0.08em;
           text-transform: uppercase;
           padding: 3px 9px;
           border-radius: 999px;
           background: var(--bh-blue);
           color: var(--bh-cream);
         }
-        .bh-badge-pill.before {
-          background: #6D7A92;
+        .bh-tag.before {
+          background: #6E7B94;
           color: #FFFFFF;
         }
-        .bh-badge-pill.after {
+        .bh-tag.after {
           background: var(--bh-blue);
           color: var(--bh-cream);
         }
 
-        /* Strict Website Aspect Ratio Viewport (16:10 / 16:7.6) */
-        .bh-viewport {
+        /* Website Aspect Ratio Screen (16:7.5 to match exact 2048x945 screenshots without cropping) */
+        .bh-screen {
           position: relative;
           width: 100%;
-          aspect-ratio: 16 / 7.8;
+          aspect-ratio: 16 / 7.55;
           background: #FFFFFF;
           overflow: hidden;
         }
-        .bh-viewport.tall-16-9 {
-          aspect-ratio: 16 / 9;
-        }
-        .bh-viewport.banner-ratio {
-          aspect-ratio: 16 / 4.2;
-        }
-        .bh-viewport img {
+        .bh-screen img {
           width: 100%;
           height: 100%;
           object-fit: cover;
           object-position: top center;
           display: block;
         }
-        .bh-viewport.fit-contain img {
+        .bh-screen.auto-height {
+          aspect-ratio: auto;
+        }
+        .bh-screen.auto-height img {
+          height: auto;
           object-fit: contain;
-          object-position: center;
-          padding: 8px;
         }
 
-        /* Laptop Base Shell */
-        .bh-laptop {
+        /* Hero Angled Studio Laptop Mockup (Like Behance Reference 00:01-00:05) */
+        .bh-hero-stage {
           position: relative;
-          width: 100%;
+          margin-top: 32px;
+          padding: 18px 0 36px;
+          z-index: 2;
         }
-        .bh-laptop-screen {
-          background: #0C1A36;
-          padding: 10px 10px 0;
-          border-radius: 20px 20px 0 0;
-          border: 2px solid rgba(255, 249, 214, 0.32);
+        .bh-angled-laptop {
+          position: relative;
+          width: 86%;
+          margin: 0 auto;
+          transform: perspective(1900px) rotateY(-7deg) rotateX(3deg) rotateZ(-1.2deg);
+          transform-style: preserve-3d;
+          transition: transform 0.4s ease;
+        }
+        .bh-angled-laptop-lid {
+          background: #0D1A33;
+          padding: 13px 13px 0;
+          border-radius: 24px 24px 0 0;
+          border: 2.5px solid rgba(255, 249, 214, 0.4);
           border-bottom: 0;
-          box-shadow: 0 34px 90px rgba(0, 12, 42, 0.55);
+          box-shadow: -28px 42px 95px rgba(0, 10, 34, 0.62);
         }
-        .bh-sec-cream .bh-laptop-screen {
-          border-color: rgba(0, 74, 172, 0.35);
-          box-shadow: 0 30px 75px rgba(0, 40, 110, 0.25);
-        }
-        .bh-laptop-lip {
-          height: 16px;
-          width: 104%;
-          margin-left: -2%;
-          background: linear-gradient(90deg, #B8C7E0 0%, #FFF9D6 50%, #B8C7E0 100%);
-          border-radius: 0 0 18px 18px;
+        .bh-angled-laptop-base {
+          height: 22px;
+          width: 108%;
+          margin-left: -4%;
+          background: linear-gradient(90deg, #AEBEDB 0%, #FFF9D6 46%, #8FA3C7 100%);
+          border-radius: 0 0 24px 24px;
           position: relative;
-          box-shadow: 0 14px 32px rgba(0, 12, 42, 0.4);
+          box-shadow: -20px 28px 55px rgba(0, 10, 34, 0.52);
         }
-        .bh-laptop-lip::after {
+        .bh-angled-laptop-base::after {
           content: '';
           position: absolute;
           top: 0;
           left: 50%;
           transform: translateX(-50%);
-          width: 110px;
-          height: 5px;
-          background: #6E80A0;
-          border-radius: 0 0 6px 6px;
+          width: 130px;
+          height: 6px;
+          background: #5E7091;
+          border-radius: 0 0 8px 8px;
         }
 
-        /* Chips & Pills */
-        .bh-chip {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          padding: 6px 14px;
-          border-radius: 999px;
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-        }
-        .bh-chip-cream {
+        /* Floating Callout Cards around Hero Laptop */
+        .bh-float-card {
+          position: absolute;
+          z-index: 5;
           background: var(--bh-cream);
           color: var(--bh-blue);
+          border-radius: 20px;
+          padding: 14px 18px;
+          box-shadow: 0 22px 50px rgba(0, 14, 45, 0.42);
+          border: 2px solid #FFFFFF;
+          display: flex;
+          align-items: center;
+          gap: 12px;
         }
-        .bh-chip-blue {
-          background: var(--bh-blue);
-          color: var(--bh-cream);
+
+        /* Clean Project Metadata Table (Like Behance Reference 00:08) */
+        .bh-meta-table {
+          display: grid;
+          gap: 0;
+          border-top: 1.5px solid rgba(0, 74, 172, 0.22);
         }
-        .bh-chip-outline-cream {
-          border: 1px solid rgba(255, 249, 214, 0.4);
-          color: var(--bh-cream);
+        .bh-meta-row {
+          display: grid;
+          grid-template-columns: 140px 1fr;
+          align-items: baseline;
+          gap: 20px;
+          padding: 15px 0;
+          border-bottom: 1px solid rgba(0, 74, 172, 0.16);
+          font-size: 14.5px;
         }
-        .bh-chip-outline-blue {
-          border: 1px solid rgba(0, 74, 172, 0.35);
-          color: var(--bh-blue);
+        .bh-meta-label {
+          font-weight: 700;
+          font-size: 12px;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          opacity: 0.72;
+        }
+        .bh-meta-val {
+          font-weight: 700;
+        }
+
+        /* Alternating Editorial Feature Rows (Like Behance Reference 00:34-00:37) */
+        .bh-feature-row {
+          display: grid;
+          grid-template-columns: 0.38fr 0.62fr;
+          gap: 36px;
+          align-items: center;
+          margin-bottom: 48px;
+        }
+        .bh-feature-row.reverse {
+          grid-template-columns: 0.62fr 0.38fr;
+        }
+        .bh-feature-copy {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 16px;
         }
 
         /* Grids */
@@ -345,6 +419,11 @@ export default function BehancePresentationPage() {
           display: grid;
           grid-template-columns: 1fr 1fr;
           gap: 28px;
+        }
+        .bh-grid-3 {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 22px;
         }
         .bh-grid-4 {
           display: grid;
@@ -357,55 +436,30 @@ export default function BehancePresentationPage() {
           gap: 16px;
         }
 
-        /* Evolution Row Card */
-        .bh-evo-card {
-          border-radius: 24px;
-          padding: 32px;
-          margin-bottom: 32px;
-        }
-        .bh-evo-card.on-cream {
-          background: rgba(255, 255, 255, 0.72);
-          border: 1.5px solid rgba(0, 74, 172, 0.18);
-        }
-        .bh-evo-card.on-blue {
-          background: rgba(255, 249, 214, 0.07);
-          border: 1.5px solid rgba(255, 249, 214, 0.22);
-        }
-        .bh-evo-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: flex-end;
-          flex-wrap: wrap;
-          gap: 16px;
-          margin-bottom: 24px;
-        }
-        .bh-note-pills {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px;
-          margin-top: 14px;
-        }
-        .bh-note-pill {
-          font-size: 12px;
-          font-weight: 700;
-          padding: 6px 12px;
-          border-radius: 10px;
-        }
-        .bh-sec-cream .bh-note-pill {
-          background: rgba(0, 74, 172, 0.08);
-          color: var(--bh-blue);
-        }
-        .bh-sec-blue .bh-note-pill {
-          background: rgba(255, 249, 214, 0.12);
-          color: var(--bh-cream);
+        /* Bento Mosaic Showcase */
+        .bh-bento-grid {
+          display: grid;
+          grid-template-columns: 1.05fr 0.95fr;
+          gap: 26px;
+          align-items: start;
         }
 
         @media (max-width: 1024px) {
-          .bh-sec {
-            padding: 48px 24px 64px;
+          .bh-sec-blue, .bh-sec-cream, .bh-rounded-module-blue {
+            padding: 48px 24px;
+            margin: 0;
+            border-radius: 0;
           }
-          .bh-grid-2, .bh-grid-4, .bh-grid-5 {
+          .bh-grid-2, .bh-grid-3, .bh-grid-4, .bh-grid-5, .bh-feature-row, .bh-feature-row.reverse, .bh-bento-grid {
             grid-template-columns: 1fr;
+          }
+          .bh-angled-laptop {
+            width: 100%;
+            transform: none;
+          }
+          .bh-float-card {
+            position: static;
+            margin-top: 12px;
           }
         }
 
@@ -414,7 +468,7 @@ export default function BehancePresentationPage() {
             display: none !important;
           }
           .bh-page {
-            background: var(--bh-blue);
+            background: var(--bh-cream);
           }
           .bh-canvas {
             box-shadow: none;
@@ -435,340 +489,250 @@ export default function BehancePresentationPage() {
 
       <main className="bh-canvas">
         {/* ===================================================================
-            01 — INTRODUCTION (ROYAL BLUE HERO)
+            01 — INTRODUCTION (IMMERSIVE HERO + ANGLED LAPTOP MOCKUP)
             =================================================================== */}
-        <section className="bh-sec bh-sec-blue" style={{ paddingTop: 42, paddingBottom: 72 }}>
-          {/* Exact Top Header Strip */}
-          <div className="bh-topbar">
-            <span>UX/UI &amp; INTERACTION DESIGN</span>
-            <span>LEARNING STREET</span>
-            <span>JIA ARUN</span>
+        <section className="bh-sec-blue">
+          <div className="bh-bg-word" style={{ bottom: 40, right: -30 }}>
+            STREET
           </div>
 
-          {/* Title + 6-Point Star + Isometric Neighbourhood Artwork */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: 24, alignItems: 'start', marginTop: 34 }}>
-            <div style={{ position: 'relative', zIndex: 2 }}>
+          {/* Top Behance Category Pill Bar (Matches Recording 00:00) */}
+          <div className="bh-top-pills">
+            <div className="bh-top-pill-group">
+              <span className="bh-pill bh-pill-cream">* LEARNING STREET</span>
+              <span className="bh-pill bh-pill-ghost-cream">UX/UI Design</span>
+              <span className="bh-pill bh-pill-ghost-cream">Interaction Design</span>
+              <span className="bh-pill bh-pill-ghost-cream">Educational Technology</span>
+            </div>
+            <span className="bh-pill bh-pill-cream">Full-Cycle Case Study • Jia Arun</span>
+          </div>
+
+          {/* Hero Title + Concise Editorial Intro + Isometric Artwork */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: 32, alignItems: 'end', marginTop: 42, position: 'relative', zIndex: 2 }}>
+            <div>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                <span className="bh-sec-num-badge">01</span>
+                <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em' }}>INTRODUCTION</span>
+              </div>
               <h1
                 className="bh-jaya"
                 style={{
-                  fontSize: 'clamp(76px, 11vw, 156px)',
-                  lineHeight: 0.86,
+                  fontSize: 'clamp(74px, 10.2vw, 146px)',
+                  lineHeight: 0.9,
                   color: 'var(--bh-cream)',
                 }}
               >
-                Learning
-                <br />
-                <span style={{ paddingLeft: '0.35em' }}>Street</span>
+                Learning Street.
               </h1>
-
               <p
+                className="bh-jaya"
                 style={{
-                  fontSize: 'clamp(22px, 2.3vw, 31px)',
-                  fontWeight: 700,
-                  lineHeight: 1.24,
+                  fontSize: 'clamp(30px, 3.3vw, 46px)',
+                  lineHeight: 1.06,
                   color: 'var(--bh-cream)',
-                  marginTop: 32,
-                  maxWidth: 520,
+                  marginTop: 14,
+                  opacity: 0.95,
                 }}
               >
-                Making revision feel like coming
-                <br />
-                back to the streets.
+                Making revision feel like coming back to the streets.
               </p>
             </div>
 
-            {/* Isometric Street Cluster + Star */}
-            <div style={{ position: 'relative', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
-              <svg
-                className="bh-star-svg"
-                viewBox="0 0 40 40"
-                style={{ position: 'absolute', top: 0, right: 12 }}
-                aria-hidden="true"
-              >
-                <path
-                  d="M20 3 L20 37 M5.3 11.5 L34.7 28.5 M34.7 11.5 L5.3 28.5"
-                  stroke="#FFF9D6"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <img
-                src="/behance/assets/behance_obj8_685x773.png"
-                alt="Learning Street Isometric Neighbourhood"
-                style={{
-                  width: '100%',
-                  maxWidth: 560,
-                  height: 'auto',
-                  marginTop: -12,
-                  display: 'block',
-                }}
-              />
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', justifyContent: 'space-between', gap: 18 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                <svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true">
+                  <path
+                    d="M20 3 L20 37 M5.3 11.5 L34.7 28.5 M34.7 11.5 L5.3 28.5"
+                    stroke="#FFF9D6"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <p style={{ fontSize: 15.5, lineHeight: 1.5, margin: 0, maxWidth: 370, opacity: 0.92 }}>
+                  End-to-end web platform turning CBSE &amp; ICSE revision into a living Indian neighbourhood of subject houses, hopscotch stones, and street games.
+                </p>
+              </div>
             </div>
           </div>
 
-          {/* Large Website-Ratio Hero Mockup Composition */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1.38fr 0.62fr', gap: 24, alignItems: 'end', marginTop: -24, position: 'relative', zIndex: 3 }}>
-            {/* Main Laptop Mockup */}
-            <div className="bh-laptop">
-              <div className="bh-laptop-screen">
-                <div className="bh-browser" style={{ borderRadius: '12px 12px 0 0', border: 0, boxShadow: 'none' }}>
-                  <div className="bh-browser-chrome">
-                    <div className="bh-dots"><span /><span /><span /></div>
-                    <div className="bh-url-pill">edtechplatform-mocha.vercel.app/hub — Learning Street Hub</div>
-                    <span className="bh-badge-pill">LIVE WEBSITE</span>
+          {/* Angled Studio Laptop Mockup + Floating UI Badges (Matches Recording 00:02-00:05) */}
+          <div className="bh-hero-stage">
+            {/* Floating Badge Top-Right */}
+            <div className="bh-float-card" style={{ top: -10, right: 16 }}>
+              <span className="bh-sec-num-badge" style={{ width: 34, height: 34, fontSize: 16 }}>*</span>
+              <div>
+                <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', opacity: 0.75 }}>LIVING NEIGHBOURHOOD</div>
+                <div style={{ fontSize: 14, fontWeight: 700 }}>Ambient Street Sound &amp; AI Aunty</div>
+              </div>
+            </div>
+
+            <div className="bh-angled-laptop">
+              <div className="bh-angled-laptop-lid">
+                <div className="bh-browser" style={{ borderRadius: '14px 14px 0 0', border: 0, boxShadow: 'none' }}>
+                  <div className="bh-browser-bar">
+                    <div className="bh-dots"><i /><i /><i /></div>
+                    <div className="bh-url">edtechplatform-mocha.vercel.app/hub — Revision is a game on Study Street</div>
+                    <span className="bh-tag">LIVE PRODUCT • 16:10</span>
                   </div>
-                  <div className="bh-viewport">
+                  <div className="bh-screen">
                     <img
-                      src="/behance/assets/behance_obj35_1500x708.jpg"
-                      alt="Learning Street Website Hero Laptop Mockup"
+                      src="/behance/assets/new_hub_street.jpg"
+                      alt="Learning Street Living Neighbourhood Hero Screen"
                     />
                   </div>
                 </div>
               </div>
-              <div className="bh-laptop-lip" />
+              <div className="bh-angled-laptop-base" />
             </div>
 
-            {/* Secondary Website-Ratio Screen Composition (Right) */}
-            <div style={{ display: 'grid', gap: 16 }}>
-              <div className="bh-browser">
-                <div className="bh-browser-chrome" style={{ height: 28 }}>
-                  <div className="bh-dots"><span /><span /><span /></div>
-                  <div className="bh-url-pill">edtechplatform-mocha.vercel.app — Welcome</div>
-                </div>
-                <div className="bh-viewport">
-                  <img
-                    src="/behance/assets/slides_obj76_1040x446.png"
-                    alt="Welcome to the study street"
-                  />
-                </div>
+            {/* Floating Badge Bottom-Left */}
+            <div className="bh-float-card" style={{ bottom: 14, left: 18 }}>
+              <img
+                src="/behance/assets/behance_obj8_685x773.png"
+                alt="Street Houses"
+                style={{ width: 52, height: 52, objectFit: 'contain' }}
+              />
+              <div>
+                <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', opacity: 0.75 }}>5 INDIAN STREET GAMES</div>
+                <div style={{ fontSize: 14, fontWeight: 700 }}>Catch-Catch • Simon Says • Cops &amp; Robbers</div>
               </div>
-
-              <div className="bh-browser">
-                <div className="bh-browser-chrome" style={{ height: 28 }}>
-                  <div className="bh-dots"><span /><span /><span /></div>
-                  <div className="bh-url-pill">edtechplatform-mocha.vercel.app/subjects</div>
-                </div>
-                <div className="bh-viewport">
-                  <img
-                    src="/behance/assets/slides_obj100_1052x493.png"
-                    alt="Subject Houses screen"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Minimal 4-Column Project Metadata Footer (Exact match to original deck) */}
-          <div
-            style={{
-              marginTop: 52,
-              paddingTop: 24,
-              borderTop: '1px solid rgba(255, 249, 214, 0.35)',
-              display: 'grid',
-              gridTemplateColumns: '1.1fr 0.9fr 1.1fr 0.8fr',
-              gap: 24,
-              alignItems: 'start',
-            }}
-          >
-            <div>
-              <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', opacity: 0.75, marginBottom: 8 }}>
-                PROJECT
-              </div>
-              <div style={{ fontSize: 14.5, lineHeight: 1.5, opacity: 0.95 }}>
-                A playful educational platform built around familiar Indian street games. Subjects live in houses on a neighbourhood street, and revision happens through the games played there.
-              </div>
-            </div>
-
-            <div>
-              <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', opacity: 0.75, marginBottom: 8 }}>
-                CATEGORY
-              </div>
-              <div style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.65 }}>
-                UX/UI Design
-                <br />
-                Interaction Design
-                <br />
-                Educational Technology
-              </div>
-            </div>
-
-            <div>
-              <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', opacity: 0.75, marginBottom: 8 }}>
-                ROLE
-              </div>
-              <div style={{ fontSize: 14.5, lineHeight: 1.5, opacity: 0.95 }}>
-                <strong>UX/UI and Interaction Designer — Jia Arun.</strong>
-                <br />
-                Hypothesis, user testing, prioritisation, prototype iterations and the final website.
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-              <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', opacity: 0.75, marginBottom: 10, alignSelf: 'flex-start' }}>
-                FINAL WEBSITE
-              </div>
-              <a
-                href="https://edtechplatform-mocha.vercel.app"
-                target="_blank"
-                rel="noreferrer"
-                style={{
-                  background: 'var(--bh-cream)',
-                  color: 'var(--bh-blue)',
-                  padding: '13px 22px',
-                  borderRadius: 999,
-                  fontWeight: 700,
-                  fontSize: 14,
-                  textDecoration: 'none',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  alignSelf: 'flex-start',
-                }}
-              >
-                Open Learning Street ↗
-              </a>
             </div>
           </div>
         </section>
 
         {/* ===================================================================
-            02 — THE PROBLEM + THE CONCEPT (CREAM BAND)
+            02 — THE PROBLEM + THE CONCEPT (EDITORIAL OVERVIEW + VISUAL SYSTEM)
+            Matches Recording 00:06-00:18 (Overview + Meta Table + Visual Identity + Full Bleed Frame)
             =================================================================== */}
-        <section className="bh-sec bh-sec-cream">
-          <div className="bh-sec-head">
-            <div>
-              <span className="bh-chip bh-chip-blue" style={{ marginBottom: 14 }}>* 02 — THE PROBLEM + THE CONCEPT</span>
-              <h2 className="bh-jaya" style={{ fontSize: 'clamp(54px, 7.2vw, 108px)', lineHeight: 0.9 }}>
-                The Problem &amp;
-                <br />
-                The Street Idea.
-              </h2>
-            </div>
-            <div className="bh-watermark-num">02</div>
-          </div>
-
-          {/* Split Composition: THE PROBLEM vs THE IDEA */}
-          <div className="bh-grid-2" style={{ marginBottom: 42 }}>
+        <section className="bh-sec-cream">
+          {/* Split Overview: Closeup Street Card Left + Editorial Statement & Meta Table Right */}
+          <div style={{ display: 'grid', gridTemplateColumns: '0.95fr 1.05fr', gap: 44, alignItems: 'center', marginBottom: 64 }}>
             <div
               style={{
                 background: '#FFFFFF',
-                border: '1.5px solid rgba(0, 74, 172, 0.2)',
-                borderRadius: 24,
-                padding: '36px 38px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
+                borderRadius: 28,
+                padding: 20,
+                border: '1.5px solid rgba(0, 74, 172, 0.16)',
+                boxShadow: '0 24px 60px rgba(0, 42, 108, 0.1)',
+                position: 'relative',
               }}
             >
-              <div>
-                <span className="bh-chip bh-chip-outline-blue" style={{ marginBottom: 18 }}>THE PROBLEM</span>
-                <h3 className="bh-jaya" style={{ fontSize: 'clamp(34px, 3.6vw, 52px)', lineHeight: 1.02, marginBottom: 16 }}>
-                  Revision is something you return to — not a one-time test.
-                </h3>
-                <p style={{ fontSize: 16.5, lineHeight: 1.55, margin: 0, opacity: 0.88 }}>
-                  Revision feels repetitive, intimidating and disconnected from familiar experiences when presented as static worksheets or isolated quizzes.
-                </p>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, padding: '0 6px' }}>
+                <span className="bh-pill bh-pill-blue">THE LIVING STREET METAPHOR</span>
+                <span style={{ fontSize: 12, fontWeight: 700, opacity: 0.75 }}>Isometric Neighbourhood</span>
               </div>
-              <div style={{ marginTop: 28, paddingTop: 16, borderTop: '1px solid rgba(0, 74, 172, 0.16)', fontSize: 13.5, fontWeight: 700 }}>
-                × Passive memorisation &nbsp;&nbsp;•&nbsp;&nbsp; × High test anxiety &nbsp;&nbsp;•&nbsp;&nbsp; × No sense of place
+              <div style={{ borderRadius: 18, overflow: 'hidden', border: '1px solid rgba(0, 74, 172, 0.1)' }}>
+                <img
+                  src="/behance/assets/new_living_street_closeup.jpg"
+                  alt="Learning Street Isometric Neighbourhood Closeup"
+                  style={{ width: '100%', height: 'auto', display: 'block' }}
+                />
               </div>
             </div>
 
-            <div
-              style={{
-                background: 'var(--bh-blue)',
-                color: 'var(--bh-cream)',
-                borderRadius: 24,
-                padding: '36px 38px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-              }}
-            >
-              <div>
-                <span className="bh-chip bh-chip-cream" style={{ marginBottom: 18 }}>THE IDEA</span>
-                <h3 className="bh-jaya" style={{ fontSize: 'clamp(34px, 3.6vw, 52px)', lineHeight: 1.02, marginBottom: 16, color: 'var(--bh-cream)' }}>
-                  What if revision felt like returning to a familiar street?
-                </h3>
-                <p style={{ fontSize: 16.5, lineHeight: 1.55, margin: 0, opacity: 0.92 }}>
-                  By anchoring syllabus subjects inside neighbourhood houses and turning active recall into Indian street games, students revise in a world they already know how to play.
-                </p>
+            <div>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                <span className="bh-sec-num-badge">02</span>
+                <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em' }}>THE PROBLEM + THE CONCEPT</span>
               </div>
-              <div style={{ marginTop: 28, paddingTop: 16, borderTop: '1px solid rgba(255, 249, 214, 0.22)', fontSize: 13.5, fontWeight: 700 }}>
-                ✓ Spatial familiarity &nbsp;&nbsp;•&nbsp;&nbsp; ✓ Playful recall loops &nbsp;&nbsp;•&nbsp;&nbsp; ✓ Self-directed mastery
+
+              <h2 className="bh-jaya" style={{ fontSize: 'clamp(42px, 4.6vw, 66px)', lineHeight: 0.96, marginBottom: 24 }}>
+                What if revision felt like returning to a familiar street?
+              </h2>
+
+              {/* Concise Problem vs Idea Split Pills */}
+              <div className="bh-grid-2" style={{ gap: 16, marginBottom: 28 }}>
+                <div style={{ background: '#FFFFFF', borderRadius: 18, padding: '18px 20px', border: '1.5px solid rgba(0, 74, 172, 0.16)' }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', opacity: 0.7, marginBottom: 6 }}>THE PROBLEM</div>
+                  <div style={{ fontSize: 14.5, fontWeight: 700, lineHeight: 1.45 }}>
+                    Revision feels repetitive, intimidating and disconnected from familiar everyday experiences.
+                  </div>
+                </div>
+                <div style={{ background: 'var(--bh-blue)', color: 'var(--bh-cream)', borderRadius: 18, padding: '18px 20px' }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', opacity: 0.85, marginBottom: 6 }}>THE IDEA</div>
+                  <div style={{ fontSize: 14.5, fontWeight: 700, lineHeight: 1.45 }}>
+                    Turn subjects into neighbourhood houses and active recall into Indian street games.
+                  </div>
+                </div>
+              </div>
+
+              {/* Clean Project Spec Table (Matches Recording 00:08) */}
+              <div className="bh-meta-table">
+                <div className="bh-meta-row">
+                  <span className="bh-meta-label">Discipline</span>
+                  <span className="bh-meta-val">UX/UI Design • Interaction Design • Educational Technology</span>
+                </div>
+                <div className="bh-meta-row">
+                  <span className="bh-meta-label">Designer</span>
+                  <span className="bh-meta-val">Jia Arun (Research, Visual Identity, Prototyping &amp; Web App)</span>
+                </div>
+                <div className="bh-meta-row">
+                  <span className="bh-meta-label">Mental Model</span>
+                  <span className="bh-meta-val">Indian streets → Houses → Subjects → Street games → Revision</span>
+                </div>
+                <div className="bh-meta-row">
+                  <span className="bh-meta-label">Live Platform</span>
+                  <span className="bh-meta-val">edtechplatform-mocha.vercel.app</span>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Visual Diagram: Indian streets -> Houses -> Subjects -> Street games -> Revision */}
+          {/* Mental Model Translation + Core Pedagogical Insight Strip */}
           <div
             style={{
               background: '#FFFFFF',
-              border: '1.5px solid rgba(0, 74, 172, 0.2)',
-              borderRadius: 24,
+              borderRadius: 28,
               padding: '32px 36px',
+              border: '1.5px solid rgba(0, 74, 172, 0.16)',
+              boxShadow: '0 20px 50px rgba(0, 42, 108, 0.07)',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 24 }}>
-              <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase' }}>
-                * MENTAL MODEL DIAGRAM — FROM NEIGHBOURHOOD PLAY TO ACTIVE RECALL
-              </span>
-              <span style={{ fontSize: 12, fontWeight: 700, opacity: 0.8 }}>
-                Catch-Catch • Cops &amp; Robbers • Simon Says • King • Hide &amp; Seek
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 22 }}>
+              <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.14em' }}>* THE MENTAL MODEL FLOW</span>
+              <span style={{ fontSize: 13, fontWeight: 700 }}>
+                Engagement alone isn’t enough — revision must support recall, feedback, and continuity
               </span>
             </div>
 
-            <div className="bh-grid-5" style={{ marginBottom: 26 }}>
+            <div className="bh-grid-5" style={{ marginBottom: 22 }}>
               {[
-                { step: '01', title: 'Indian streets', sub: 'Familiar neighbourhood world', active: false },
-                { step: '02', title: '→ Houses', sub: 'Distinct street landmarks', active: false },
-                { step: '03', title: '→ Subjects', sub: 'Biology, Maths, English, History', active: false },
-                { step: '04', title: '→ Street games', sub: 'Saa-Boo-Three & Hopscotch', active: false },
-                { step: '05', title: '→ Revision', sub: 'Recall, feedback & mastery', active: true },
-              ].map((node) => (
+                { num: '01', title: 'Indian streets', desc: 'Warm, familiar neighbourhood environment', active: false },
+                { num: '02', title: '→ Houses', desc: 'Distinct colourful homes on the street', active: false },
+                { num: '03', title: '→ Subjects', desc: 'Biology, Maths, English & History', active: false },
+                { num: '04', title: '→ Street games', desc: 'Saa-Boo-Three, Hopscotch & Catch', active: false },
+                { num: '05', title: '→ Revision', desc: 'Active recall, feedback & mastery', active: true },
+              ].map((step) => (
                 <div
-                  key={node.step}
+                  key={step.num}
                   style={{
-                    background: node.active ? 'var(--bh-blue)' : 'var(--bh-cream)',
-                    color: node.active ? 'var(--bh-cream)' : 'var(--bh-blue)',
-                    border: '1.5px solid var(--bh-blue)',
+                    background: step.active ? 'var(--bh-blue)' : 'var(--bh-cream)',
+                    color: step.active ? 'var(--bh-cream)' : 'var(--bh-blue)',
                     borderRadius: 18,
-                    padding: '20px 18px',
+                    padding: '18px 18px',
+                    border: '1.5px solid var(--bh-blue)',
                   }}
                 >
-                  <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', opacity: 0.75 }}>{node.step}</div>
-                  <div className="bh-jaya" style={{ fontSize: 30, marginTop: 6, lineHeight: 1 }}>{node.title}</div>
-                  <div style={{ fontSize: 12.5, marginTop: 8, opacity: 0.88 }}>{node.sub}</div>
+                  <div style={{ fontSize: 11, fontWeight: 700, opacity: 0.75 }}>{step.num}</div>
+                  <div className="bh-jaya" style={{ fontSize: 28, marginTop: 4, lineHeight: 1.02 }}>{step.title}</div>
+                  <div style={{ fontSize: 12.5, marginTop: 6, opacity: 0.88 }}>{step.desc}</div>
                 </div>
               ))}
             </div>
 
-            {/* Key Insight Strip */}
-            <div
-              style={{
-                borderTop: '1.5px solid rgba(0, 74, 172, 0.16)',
-                paddingTop: 22,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                flexWrap: 'wrap',
-                gap: 16,
-              }}
-            >
-              <div className="bh-jaya" style={{ fontSize: 28 }}>
-                Engagement alone isn’t enough — revision must also support:
-              </div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, paddingTop: 16, borderTop: '1px solid rgba(0, 74, 172, 0.14)' }}>
+              <span style={{ fontSize: 13, fontWeight: 700 }}>6 Revision Pillars Supported:</span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {[
-                  'Recall',
+                  'Active Recall',
                   'Recognising Weaknesses',
                   'Immediate Feedback',
                   'Understanding Progress',
                   'Returning to Hard Concepts',
                   'Independent Learning Decisions',
-                ].map((tag) => (
-                  <span key={tag} className="bh-chip bh-chip-blue">
-                    {tag}
+                ].map((pillar) => (
+                  <span key={pillar} className="bh-pill bh-pill-blue" style={{ padding: '6px 13px', fontSize: 11 }}>
+                    {pillar}
                   </span>
                 ))}
               </div>
@@ -777,203 +741,179 @@ export default function BehancePresentationPage() {
         </section>
 
         {/* ===================================================================
-            03 — RESEARCH + INSIGHTS (ROYAL BLUE BAND)
+            03 — RESEARCH + INSIGHTS (ROUNDED ROYAL BLUE CONTAINER MODULE)
+            Matches Recording 00:19-00:23
             =================================================================== */}
-        <section className="bh-sec bh-sec-blue">
-          <div className="bh-sec-head">
+        <section className="bh-rounded-module-blue">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 20, marginBottom: 36 }}>
             <div>
-              <span className="bh-chip bh-chip-cream" style={{ marginBottom: 14 }}>* 03 — RESEARCH + INSIGHTS</span>
-              <h2 className="bh-jaya" style={{ fontSize: 'clamp(54px, 7.2vw, 108px)', lineHeight: 0.9, color: 'var(--bh-cream)' }}>
-                What User Testing
-                <br />
-                Revealed.
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                <span className="bh-sec-num-badge">03</span>
+                <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em' }}>RESEARCH + INSIGHTS</span>
+              </div>
+              <h2 className="bh-jaya" style={{ fontSize: 'clamp(48px, 6.2vw, 92px)', lineHeight: 0.92, color: 'var(--bh-cream)' }}>
+                Testing the Street Metaphor.
               </h2>
             </div>
-            <div className="bh-watermark-num">03</div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <span className="bh-pill bh-pill-cream">01 Learnable</span>
+              <span className="bh-pill bh-pill-cream">02 Efficient</span>
+              <span className="bh-pill bh-pill-cream">03 Engaging</span>
+            </div>
           </div>
 
-          {/* Initial Hypothesis + 5 Participant Indicators */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1.25fr 0.75fr', gap: 28, marginBottom: 36 }}>
+          {/* Highlighted Initial Hypothesis + 5 Participant Indicators */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: 24, marginBottom: 32 }}>
             <div
               style={{
                 background: 'var(--bh-cream)',
                 color: 'var(--bh-blue)',
                 borderRadius: 24,
-                padding: '32px 36px',
+                padding: '28px 32px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
               }}
             >
               <div>
-                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' }}>
-                  * INITIAL HYPOTHESIS
-                </span>
+                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.15em' }}>* INITIAL HYPOTHESIS</span>
                 <p
                   className="bh-jaya"
                   style={{
-                    fontSize: 'clamp(26px, 2.7vw, 38px)',
-                    lineHeight: 1.08,
-                    marginTop: 12,
-                    marginBottom: 20,
+                    fontSize: 'clamp(25px, 2.5vw, 35px)',
+                    lineHeight: 1.12,
+                    marginTop: 10,
+                    marginBottom: 14,
                   }}
                 >
-                  “If revision is presented through a familiar street-game environment, students will be able to independently navigate the platform, understand what they are revising, and engage with revision activities without external guidance.”
+                  “If revision is presented through a familiar street-game environment, students will independently navigate the platform, understand what they are revising, and engage without external guidance.”
                 </p>
               </div>
-              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                <span className="bh-chip bh-chip-blue">01 LEARNABLE</span>
-                <span className="bh-chip bh-chip-blue">02 EFFICIENT</span>
-                <span className="bh-chip bh-chip-blue">03 ENGAGING</span>
+              <div style={{ fontSize: 13.5, fontWeight: 700, opacity: 0.85 }}>
+                Tested via think-aloud sessions across 5 participants (3 primary school students &amp; 2 secondary evaluators).
               </div>
             </div>
 
-            {/* 5 Participant Indicators + Actual Testing Photos */}
+            {/* 5 Participant Photos Strip */}
             <div
               style={{
-                background: 'rgba(255, 249, 214, 0.08)',
+                background: 'rgba(255, 249, 214, 0.09)',
                 border: '1.5px solid rgba(255, 249, 214, 0.25)',
                 borderRadius: 24,
-                padding: '28px 28px',
+                padding: '24px 24px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
               }}
             >
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                  <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.16em' }}>* 5 PARTICIPANTS TESTED</span>
-                  <span className="bh-chip bh-chip-outline-cream" style={{ fontSize: 10, padding: '4px 10px' }}>
-                    3 PRIMARY • 2 SECONDARY
-                  </span>
-                </div>
-
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 10 }}>
-                  {[
-                    { name: 'Aarush', sub: '6th • CBSE', photo: '/behance/assets/behance_obj107_800x450.jpg', avatar: '/behance/assets/behance_obj49_260x260.png' },
-                    { name: 'Krish', sub: '12th • State', photo: '/behance/assets/behance_obj116_800x450.jpg', avatar: '/behance/assets/behance_obj51_260x260.png' },
-                    { name: 'Diyaa', sub: '9th • ICSE', photo: '/behance/assets/behance_obj125_672x896.jpg', avatar: '/behance/assets/behance_obj53_260x260.png' },
-                    { name: 'Aditi', sub: 'Sibling Eval', photo: '/behance/assets/behance_obj134_551x365.jpg', avatar: '/behance/assets/behance_obj55_260x260.png' },
-                    { name: 'Abhipsa', sub: 'Board Eval', photo: '/behance/assets/behance_obj143_752x411.jpg', avatar: '/behance/assets/behance_obj57_438x395.png' },
-                  ].map((p) => (
-                    <div key={p.name} style={{ textAlign: 'center' }}>
-                      <div
-                        style={{
-                          position: 'relative',
-                          width: '100%',
-                          aspectRatio: '1 / 1.05',
-                          borderRadius: 14,
-                          overflow: 'hidden',
-                          border: '1.5px solid var(--bh-cream)',
-                          marginBottom: 8,
-                        }}
-                      >
-                        <img src={p.photo} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                        <img
-                          src={p.avatar}
-                          alt=""
-                          style={{
-                            position: 'absolute',
-                            bottom: 4,
-                            right: 4,
-                            width: 26,
-                            height: 26,
-                            borderRadius: '50%',
-                            border: '1.5px solid var(--bh-blue)',
-                            background: 'var(--bh-cream)',
-                          }}
-                        />
-                      </div>
-                      <div style={{ fontWeight: 700, fontSize: 12.5 }}>{p.name}</div>
-                      <div style={{ fontSize: 10.5, opacity: 0.8 }}>{p.sub}</div>
-                    </div>
-                  ))}
-                </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.14em' }}>* 5 PARTICIPANTS</span>
+                <span style={{ fontSize: 11, fontWeight: 700, opacity: 0.85 }}>3 Primary Students • 2 Evaluators</span>
               </div>
 
-              <div style={{ fontSize: 12, lineHeight: 1.45, opacity: 0.88, marginTop: 16, paddingTop: 14, borderTop: '1px solid rgba(255, 249, 214, 0.2)' }}>
-                Think-aloud sessions across <strong>3 Primary Student Stakeholders</strong> (6th, 9th, 12th Grade) and <strong>2 Secondary Evaluators</strong> revealed that while the street world was inviting, learners needed stronger signposting and actionable progress.
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 10 }}>
+                {[
+                  { name: 'Aarush', role: '6th • CBSE', img: '/behance/assets/behance_obj107_800x450.jpg' },
+                  { name: 'Krish', role: '12th • State', img: '/behance/assets/behance_obj116_800x450.jpg' },
+                  { name: 'Diyaa', role: '9th • ICSE', img: '/behance/assets/behance_obj125_672x896.jpg' },
+                  { name: 'Aditi', role: 'Sibling Eval', img: '/behance/assets/behance_obj134_551x365.jpg' },
+                  { name: 'Abhipsa', role: 'Board Eval', img: '/behance/assets/behance_obj143_752x411.jpg' },
+                ].map((p) => (
+                  <div key={p.name} style={{ textAlign: 'center' }}>
+                    <div
+                      style={{
+                        width: '100%',
+                        aspectRatio: '1 / 1',
+                        borderRadius: 14,
+                        overflow: 'hidden',
+                        border: '1.5px solid var(--bh-cream)',
+                        marginBottom: 6,
+                      }}
+                    >
+                      <img src={p.img} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    </div>
+                    <div style={{ fontSize: 12.5, fontWeight: 700 }}>{p.name}</div>
+                    <div style={{ fontSize: 10.5, opacity: 0.8 }}>{p.role}</div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* 5 Concise Visual Observations with Selective Participant Quotes */}
+          {/* 5 Concise Visual Observations with Selective Quotes */}
           <div className="bh-grid-5">
             {[
               {
                 num: '01',
                 title: 'House recognition',
-                desc: 'Students loved the street art but could not immediately tell which subject each house represented.',
+                desc: 'Students could not immediately tell which subject each house represented at a glance.',
                 quote: '“I wasn’t immediately sure what the houses were for.”',
-                author: 'Aarush • 6th Grader (CBSE)',
+                who: 'Aarush • 6th CBSE',
               },
               {
                 num: '02',
                 title: 'Faster topic discovery',
-                desc: 'Exploring house-by-house slowed down learners who already knew the exact topic they wanted to revise.',
+                desc: 'Browsing houses slowed down learners who already knew the exact topic they wanted to revise.',
                 quote: '“I had to look around when I already knew what I wanted to revise.”',
-                author: 'Diyaa • 9th Grader (ICSE)',
+                who: 'Diyaa • 9th ICSE',
               },
               {
                 num: '03',
                 title: 'Actionable progress',
-                desc: 'Percentage scores alone felt abstract and did not tell students which weak concept to practise next.',
+                desc: 'Mastery percentages alone did not tell students which concept to practise next.',
                 quote: '“I could see the percentage, but I wasn’t sure what it meant.”',
-                author: 'Aditi • Secondary Stakeholder',
+                who: 'Aditi • Evaluator',
               },
               {
                 num: '04',
                 title: 'Class-level difficulty',
-                desc: 'A single 5-minute game session felt too light for senior students revising deeper board chapters.',
+                desc: 'A single 5-minute session felt too basic for senior students revising deeper chapters.',
                 quote: '“It might be too basic for 12th grade.”',
-                author: 'Krish • 12th Grader (State Board)',
+                who: 'Krish • 12th State',
               },
               {
                 num: '05',
                 title: 'Curriculum clarity',
-                desc: 'Learners wanted explicit confirmation that chapters and questions matched their school board syllabus.',
+                desc: 'Students wanted visible confirmation that questions matched their exact school board.',
                 quote: '“I wasn’t sure whether the content matched my board.”',
-                author: 'Abhipsa • Secondary Stakeholder',
+                who: 'Abhipsa • Evaluator',
               },
-            ].map((obs) => (
+            ].map((item) => (
               <div
-                key={obs.num}
+                key={item.num}
                 style={{
                   background: 'rgba(255, 249, 214, 0.08)',
-                  border: '1.5px solid rgba(255, 249, 214, 0.24)',
-                  borderRadius: 22,
-                  padding: '22px 20px',
+                  border: '1.5px solid rgba(255, 249, 214, 0.22)',
+                  borderRadius: 20,
+                  padding: '20px 18px',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
                 }}
               >
                 <div>
-                  <div className="bh-jaya" style={{ fontSize: 44, lineHeight: 0.9, color: 'var(--bh-cream)', marginBottom: 10 }}>
-                    {obs.num}
+                  <div className="bh-jaya" style={{ fontSize: 40, lineHeight: 0.9, color: 'var(--bh-cream)', marginBottom: 8 }}>
+                    {item.num}
                   </div>
-                  <h3 className="bh-jaya" style={{ fontSize: 26, lineHeight: 1.05, color: 'var(--bh-cream)', marginBottom: 10 }}>
-                    {obs.title}
+                  <h3 className="bh-jaya" style={{ fontSize: 25, lineHeight: 1.05, color: 'var(--bh-cream)', marginBottom: 8 }}>
+                    {item.title}
                   </h3>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.48, opacity: 0.88, margin: '0 0 18px' }}>
-                    {obs.desc}
+                  <p style={{ fontSize: 13, lineHeight: 1.45, opacity: 0.88, margin: '0 0 14px' }}>
+                    {item.desc}
                   </p>
                 </div>
-
                 <div
                   style={{
                     background: 'rgba(255, 249, 214, 0.12)',
                     borderLeft: '3px solid var(--bh-cream)',
-                    borderRadius: 12,
-                    padding: '12px 13px',
+                    borderRadius: 10,
+                    padding: '10px 12px',
                   }}
                 >
-                  <div style={{ fontSize: 12.5, fontStyle: 'italic', lineHeight: 1.4, marginBottom: 6 }}>
-                    {obs.quote}
+                  <div style={{ fontSize: 12, fontStyle: 'italic', lineHeight: 1.38, marginBottom: 4 }}>
+                    {item.quote}
                   </div>
-                  <div style={{ fontSize: 10.5, fontWeight: 700, opacity: 0.8 }}>
-                    — {obs.author}
-                  </div>
+                  <div style={{ fontSize: 10, fontWeight: 700, opacity: 0.8 }}>— {item.who}</div>
                 </div>
               </div>
             ))}
@@ -981,244 +921,161 @@ export default function BehancePresentationPage() {
         </section>
 
         {/* ===================================================================
-            04 — THE DESIGN EVOLUTION (CREAM BAND — 4 MAJOR DESIGN DIRECTIONS)
+            04 — THE DESIGN EVOLUTION (DESKTOP PRESENTATION BEFORE -> AFTER)
+            Matches Recording 00:24-00:34
             =================================================================== */}
-        <section className="bh-sec bh-sec-cream">
-          <div className="bh-sec-head">
+        <section className="bh-sec-cream">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16, marginBottom: 44 }}>
             <div>
-              <span className="bh-chip bh-chip-blue" style={{ marginBottom: 14 }}>* 04 — THE DESIGN EVOLUTION</span>
-              <h2 className="bh-jaya" style={{ fontSize: 'clamp(54px, 7.2vw, 108px)', lineHeight: 0.9 }}>
-                How the Design
-                <br />
-                Evolved.
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                <span className="bh-sec-num-badge">04</span>
+                <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em' }}>THE DESIGN EVOLUTION</span>
+              </div>
+              <h2 className="bh-jaya" style={{ fontSize: 'clamp(48px, 6.2vw, 92px)', lineHeight: 0.92 }}>
+                Desktop Evolution • Before &amp; After.
               </h2>
             </div>
-            <div className="bh-watermark-num">04</div>
+            <span className="bh-pill bh-pill-blue">1440 PX WEBSITE RATIO</span>
           </div>
 
-          {/* DIRECTION 01 — CLARITY */}
-          <div className="bh-evo-card on-cream">
-            <div className="bh-evo-header">
-              <div>
-                <span className="bh-chip bh-chip-blue" style={{ marginBottom: 10 }}>DIRECTION 01 / 04</span>
-                <h3 className="bh-jaya" style={{ fontSize: 'clamp(34px, 3.8vw, 54px)', lineHeight: 0.98 }}>
-                  01 — Clarity &amp; Visual Signposting
-                </h3>
+          {/* 4 Major Design Directions in Clean Editorial Cards */}
+          <div style={{ display: 'grid', gap: 36 }}>
+            {/* 01 — CLARITY */}
+            <div style={{ background: '#FFFFFF', borderRadius: 28, padding: 32, border: '1.5px solid rgba(0, 74, 172, 0.15)', boxShadow: '0 20px 50px rgba(0, 42, 108, 0.06)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 12, marginBottom: 22 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                  <span className="bh-pill bh-pill-blue">01 — CLARITY</span>
+                  <h3 className="bh-jaya" style={{ fontSize: 38 }}>Subject-specific house icons &amp; syllabus signposting</h3>
+                </div>
+                <span style={{ fontSize: 13.5, fontWeight: 700, opacity: 0.78 }}>
+                  Rooftop badges • CBSE/ICSE pills • Zero unnecessary scrolling
+                </span>
               </div>
-              <p style={{ fontSize: 15.5, maxWidth: 520, margin: 0, lineHeight: 1.48 }}>
-                Subject-specific rooftop icons, visible Class &amp; Board pills, clearer gameplay instructions, and compact above-the-fold cards that eliminate unnecessary scrolling.
-              </p>
-            </div>
-
-            <div className="bh-grid-2">
-              <div>
+              <div className="bh-grid-2">
                 <div className="bh-browser">
-                  <div className="bh-browser-chrome">
-                    <div className="bh-dots"><span /><span /><span /></div>
-                    <div className="bh-url-pill">Prototype v1 — Identical house roofs &amp; vague labels</div>
-                    <span className="bh-badge-pill before">BEFORE</span>
+                  <div className="bh-browser-bar">
+                    <div className="bh-dots"><i /><i /><i /></div>
+                    <div className="bh-url">Prototype v1 — Identical house roofs &amp; vague labels</div>
+                    <span className="bh-tag before">BEFORE</span>
                   </div>
-                  <div className="bh-viewport">
-                    <img
-                      src="/behance/assets/slides_obj99_1220x544.png"
-                      alt="Before: Identical subject house cards without rooftop icons"
-                    />
+                  <div className="bh-screen">
+                    <img src="/behance/assets/slides_obj99_1220x544.png" alt="Before: Unclear subject houses" />
                   </div>
                 </div>
-                <div className="bh-note-pills">
-                  <span className="bh-note-pill">× Identical house roofs</span>
-                  <span className="bh-note-pill">× No board or syllabus signposting</span>
-                </div>
-              </div>
-
-              <div>
                 <div className="bh-browser">
-                  <div className="bh-browser-chrome">
-                    <div className="bh-dots"><span /><span /><span /></div>
-                    <div className="bh-url-pill">Final Website — Rooftop Subject Icons &amp; Syllabus Context</div>
-                    <span className="bh-badge-pill after">AFTER</span>
+                  <div className="bh-browser-bar">
+                    <div className="bh-dots"><i /><i /><i /></div>
+                    <div className="bh-url">Final Website — Colour-Coded Subject Neighbourhood &amp; Rooftop Icons</div>
+                    <span className="bh-tag after">AFTER</span>
                   </div>
-                  <div className="bh-viewport">
-                    <img
-                      src="/behance/assets/slides_obj100_1052x493.png"
-                      alt="After: Subject-specific rooftop badges and syllabus signposting"
-                    />
+                  <div className="bh-screen">
+                    <img src="/behance/assets/new_subject_neighbourhood.jpg" alt="After: Your Subject Neighbourhood with rooftop icons" />
                   </div>
-                </div>
-                <div className="bh-note-pills">
-                  <span className="bh-note-pill">✓ Subject rooftop icons (Leaf, +−×, Quotes, Compass)</span>
-                  <span className="bh-note-pill">✓ Explicit Class 6 • CBSE (NCERT) badges</span>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* DIRECTION 02 — ACCESSIBILITY AND CONTROL */}
-          <div className="bh-evo-card on-cream">
-            <div className="bh-evo-header">
-              <div>
-                <span className="bh-chip bh-chip-blue" style={{ marginBottom: 10 }}>DIRECTION 02 / 04</span>
-                <h3 className="bh-jaya" style={{ fontSize: 'clamp(34px, 3.8vw, 54px)', lineHeight: 0.98 }}>
-                  02 — Accessibility and Control
-                </h3>
+            {/* 02 — ACCESSIBILITY AND CONTROL */}
+            <div style={{ background: '#FFFFFF', borderRadius: 28, padding: 32, border: '1.5px solid rgba(0, 74, 172, 0.15)', boxShadow: '0 20px 50px rgba(0, 42, 108, 0.06)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 12, marginBottom: 22 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                  <span className="bh-pill bh-pill-blue">02 — ACCESSIBILITY &amp; CONTROL</span>
+                  <h3 className="bh-jaya" style={{ fontSize: 38 }}>1-click topic discovery, walking street cow &amp; AI Aunty</h3>
+                </div>
+                <span style={{ fontSize: 13.5, fontWeight: 700, opacity: 0.78 }}>
+                  Direct header search dropdown • Street Sound Mixer • AI Aunty’s Corner
+                </span>
               </div>
-              <p style={{ fontSize: 15.5, maxWidth: 520, margin: 0, lineHeight: 1.48 }}>
-                1-click topic discovery from the header search bar, an interactive walking street cow for Mental Ability, direct access to AI Aunty, and related revision actions grouped together.
-              </p>
-            </div>
-
-            <div className="bh-grid-2">
-              <div>
+              <div className="bh-grid-2">
                 <div className="bh-browser">
-                  <div className="bh-browser-chrome">
-                    <div className="bh-dots"><span /><span /><span /></div>
-                    <div className="bh-url-pill">Prototype v1 — Static street with buried topic access</div>
-                    <span className="bh-badge-pill before">BEFORE</span>
+                  <div className="bh-browser-bar">
+                    <div className="bh-dots"><i /><i /><i /></div>
+                    <div className="bh-url">Prototype v1 — Static street with buried topic access</div>
+                    <span className="bh-tag before">BEFORE</span>
                   </div>
-                  <div className="bh-viewport">
-                    <img
-                      src="/behance/assets/behance_obj75_622x306.jpg"
-                      alt="Before: Static hub without 1-click topic discovery"
-                    />
+                  <div className="bh-screen">
+                    <img src="/behance/assets/behance_obj75_622x306.jpg" alt="Before: Static hub" />
                   </div>
                 </div>
-                <div className="bh-note-pills">
-                  <span className="bh-note-pill">× Topics buried inside multiple house clicks</span>
-                  <span className="bh-note-pill">× Mental Ability cow &amp; AI Aunty easy to overlook</span>
-                </div>
-              </div>
-
-              <div>
                 <div className="bh-browser">
-                  <div className="bh-browser-chrome">
-                    <div className="bh-dots"><span /><span /><span /></div>
-                    <div className="bh-url-pill">Final Website — 1-Click Topic Discovery &amp; Grouped Actions</div>
-                    <span className="bh-badge-pill after">AFTER</span>
+                  <div className="bh-browser-bar">
+                    <div className="bh-dots"><i /><i /><i /></div>
+                    <div className="bh-url">Final Website — 1-Click Direct Topic Discovery &amp; Living Street</div>
+                    <span className="bh-tag after">AFTER</span>
                   </div>
-                  <div className="bh-viewport">
-                    <img
-                      src="/behance/assets/slides_obj110_1386x664.png"
-                      alt="After: 1-Click Direct Topic Discovery dropdown in header"
-                    />
+                  <div className="bh-screen">
+                    <img src="/behance/assets/new_hub_topic_dropdown.jpg" alt="After: 1-Click Direct Topic Discovery dropdown on the living street" />
                   </div>
-                </div>
-                <div className="bh-note-pills">
-                  <span className="bh-note-pill">✓ 1-Click Revise dropdown from global search</span>
-                  <span className="bh-note-pill">✓ Walking Mental Ability cow &amp; grouped action rail</span>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* DIRECTION 03 — ACTIONABLE LEARNING */}
-          <div className="bh-evo-card on-cream">
-            <div className="bh-evo-header">
-              <div>
-                <span className="bh-chip bh-chip-blue" style={{ marginBottom: 10 }}>DIRECTION 03 / 04</span>
-                <h3 className="bh-jaya" style={{ fontSize: 'clamp(34px, 3.8vw, 54px)', lineHeight: 0.98 }}>
-                  03 — Actionable Learning &amp; Adaptive Depth
-                </h3>
+            {/* 03 — ACTIONABLE LEARNING */}
+            <div style={{ background: '#FFFFFF', borderRadius: 28, padding: 32, border: '1.5px solid rgba(0, 74, 172, 0.15)', boxShadow: '0 20px 50px rgba(0, 42, 108, 0.06)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 12, marginBottom: 22 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                  <span className="bh-pill bh-pill-blue">03 — ACTIONABLE LEARNING</span>
+                  <h3 className="bh-jaya" style={{ fontSize: 38 }}>Intentional game selection &amp; class-adaptive session depth</h3>
+                </div>
+                <span style={{ fontSize: 13.5, fontWeight: 700, opacity: 0.78 }}>
+                  Saa, Boo, Three! hand toss • 5 distinct street mechanics • 10 / 15 / 20 min pacing
+                </span>
               </div>
-              <p style={{ fontSize: 15.5, maxWidth: 520, margin: 0, lineHeight: 1.48 }}>
-                Actionable “Next concept” prompts on the home screen, class-adaptive session durations (10 / 15 / 20 min), immediate session feedback, and dedicated intentional revision via Saa, Boo, Three!.
-              </p>
-            </div>
-
-            <div className="bh-grid-2">
-              <div>
+              <div className="bh-grid-2">
                 <div className="bh-browser">
-                  <div className="bh-browser-chrome">
-                    <div className="bh-dots"><span /><span /><span /></div>
-                    <div className="bh-url-pill">Prototype v1 — Fixed 5-min session with low-contrast title</div>
-                    <span className="bh-badge-pill before">BEFORE</span>
+                  <div className="bh-browser-bar">
+                    <div className="bh-dots"><i /><i /><i /></div>
+                    <div className="bh-url">Prototype v1 — Fixed 5-minute quiz with no game choice</div>
+                    <span className="bh-tag before">BEFORE</span>
                   </div>
-                  <div className="bh-viewport">
-                    <img
-                      src="/behance/assets/slides_obj119_751x500.png"
-                      alt="Before: Fixed 5-minute game intro screen"
-                    />
+                  <div className="bh-screen">
+                    <img src="/behance/assets/slides_obj119_751x500.png" alt="Before: Fixed 5 min game intro" />
                   </div>
                 </div>
-                <div className="bh-note-pills">
-                  <span className="bh-note-pill">× Single fixed 5-min mode felt too basic for senior grades</span>
-                  <span className="bh-note-pill">× No choice of game or session intensity</span>
-                </div>
-              </div>
-
-              <div>
                 <div className="bh-browser">
-                  <div className="bh-browser-chrome">
-                    <div className="bh-dots"><span /><span /><span /></div>
-                    <div className="bh-url-pill">Final Website — Simple (10m), Intermediate (15m) &amp; Hard (20m)</div>
-                    <span className="bh-badge-pill after">AFTER</span>
+                  <div className="bh-browser-bar">
+                    <div className="bh-dots"><i /><i /><i /></div>
+                    <div className="bh-url">Final Website — Saa, Boo, Three! &amp; 5 Playful Street Games</div>
+                    <span className="bh-tag after">AFTER</span>
                   </div>
-                  <div className="bh-viewport">
-                    <img
-                      src="/behance/assets/slides_obj118_1398x656.png"
-                      alt="After: Adaptive 10, 15, 20 min difficulty selection"
-                    />
+                  <div className="bh-screen">
+                    <img src="/behance/assets/new_saaboothree_top.jpg" alt="After: Saa Boo Three intentional revision screen" />
                   </div>
-                </div>
-                <div className="bh-note-pills">
-                  <span className="bh-note-pill">✓ Class-adaptive difficulty &amp; session timing</span>
-                  <span className="bh-note-pill">✓ Clear rules, task count &amp; XP reward preview</span>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* DIRECTION 04 — CONTINUITY */}
-          <div className="bh-evo-card on-cream" style={{ marginBottom: 0 }}>
-            <div className="bh-evo-header">
-              <div>
-                <span className="bh-chip bh-chip-blue" style={{ marginBottom: 10 }}>DIRECTION 04 / 04</span>
-                <h3 className="bh-jaya" style={{ fontSize: 'clamp(34px, 3.8vw, 54px)', lineHeight: 0.98 }}>
-                  04 — Continuity &amp; Mistake Recovery
-                </h3>
+            {/* 04 — CONTINUITY */}
+            <div style={{ background: '#FFFFFF', borderRadius: 28, padding: 32, border: '1.5px solid rgba(0, 74, 172, 0.15)', boxShadow: '0 20px 50px rgba(0, 42, 108, 0.06)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 12, marginBottom: 22 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                  <span className="bh-pill bh-pill-blue">04 — CONTINUITY</span>
+                  <h3 className="bh-jaya" style={{ fontSize: 38 }}>Powerline towers, hopscotch stones &amp; AI Aunty memory</h3>
+                </div>
+                <span style={{ fontSize: 13.5, fontWeight: 700, opacity: 0.78 }}>
+                  Connected powerline towers • Hopscotch progress map • 1-click mistake recovery
+                </span>
               </div>
-              <p style={{ fontSize: 15.5, maxWidth: 520, margin: 0, lineHeight: 1.48 }}>
-                Hopscotch stones work as a live learning progress map connected to overhead powerline towers, incorrect answers are explained on the spot, and AI Aunty remembers previous mistakes for continued learning.
-              </p>
-            </div>
-
-            <div className="bh-grid-2">
-              <div>
+              <div className="bh-grid-2">
                 <div className="bh-browser">
-                  <div className="bh-browser-chrome">
-                    <div className="bh-dots"><span /><span /><span /></div>
-                    <div className="bh-url-pill">Prototype v1 — Static grey hopscotch tiles</div>
-                    <span className="bh-badge-pill before">BEFORE</span>
+                  <div className="bh-browser-bar">
+                    <div className="bh-dots"><i /><i /><i /></div>
+                    <div className="bh-url">Prototype v1 — Static grey concept boxes</div>
+                    <span className="bh-tag before">BEFORE</span>
                   </div>
-                  <div className="bh-viewport">
-                    <img
-                      src="/behance/assets/slides_obj164_848x425.png"
-                      alt="Before: Static grey hopscotch concept stones"
-                    />
+                  <div className="bh-screen">
+                    <img src="/behance/assets/slides_obj164_848x425.png" alt="Before: Static grey hopscotch boxes" />
                   </div>
                 </div>
-                <div className="bh-note-pills">
-                  <span className="bh-note-pill">× Static grey boxes with no sense of progression</span>
-                  <span className="bh-note-pill">× Session mistakes were lost after gameplay</span>
-                </div>
-              </div>
-
-              <div>
                 <div className="bh-browser">
-                  <div className="bh-browser-chrome">
-                    <div className="bh-dots"><span /><span /><span /></div>
-                    <div className="bh-url-pill">Final Website — Interactive Hopscotch Progress Map</div>
-                    <span className="bh-badge-pill after">AFTER</span>
+                  <div className="bh-browser-bar">
+                    <div className="bh-dots"><i /><i /><i /></div>
+                    <div className="bh-url">Final Website — Connected Powerline Towers &amp; Hopscotch Stones</div>
+                    <span className="bh-tag after">AFTER</span>
                   </div>
-                  <div className="bh-viewport">
-                    <img
-                      src="/behance/assets/slides_obj163_848x413.png"
-                      alt="After: Interactive Hopscotch Concept Stones with player progression"
-                    />
+                  <div className="bh-screen">
+                    <img src="/behance/assets/new_english_house_towers.jpg" alt="After: The English House with connected powerline towers" />
                   </div>
-                </div>
-                <div className="bh-note-pills">
-                  <span className="bh-note-pill">✓ Hopscotch stones light up as concepts are mastered</span>
-                  <span className="bh-note-pill">✓ AI Aunty pre-loads wrong answers for 1-click revision</span>
                 </div>
               </div>
             </div>
@@ -1226,232 +1083,189 @@ export default function BehancePresentationPage() {
         </section>
 
         {/* ===================================================================
-            05 — THE FINAL EXPERIENCE (ROYAL BLUE SHOWCASE)
+            05 — THE FINAL EXPERIENCE (DARK ROYAL BLUE ROUNDED SHOWCASE + BENTO)
+            Matches Recording 00:34-00:44 (Alternating Feature Rows + Bento Grid)
             =================================================================== */}
-        <section className="bh-sec bh-sec-blue">
-          <div className="bh-sec-head">
+        <section className="bh-rounded-module-blue" style={{ marginBottom: 64 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 20, marginBottom: 48 }}>
             <div>
-              <span className="bh-chip bh-chip-cream" style={{ marginBottom: 14 }}>* 05 — THE FINAL EXPERIENCE</span>
-              <h2 className="bh-jaya" style={{ fontSize: 'clamp(54px, 7.2vw, 108px)', lineHeight: 0.9, color: 'var(--bh-cream)' }}>
-                Walking Through
-                <br />
-                Learning Street.
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                <span className="bh-sec-num-badge">05</span>
+                <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em' }}>THE FINAL EXPERIENCE</span>
+              </div>
+              <h2 className="bh-jaya" style={{ fontSize: 'clamp(48px, 6.2vw, 92px)', lineHeight: 0.92, color: 'var(--bh-cream)' }}>
+                A Living Neighbourhood Built for Revision.
               </h2>
             </div>
-            <div className="bh-watermark-num">05</div>
+            <span className="bh-pill bh-pill-cream">01 ARRIVE • 02 CHOOSE • 03 PLAY • 04 RETURN</span>
           </div>
 
-          {/* Full-Width Hero Laptop Showcase of Final Hub */}
-          <div className="bh-laptop" style={{ maxWidth: 1180, margin: '0 auto 64px' }}>
-            <div className="bh-laptop-screen">
-              <div className="bh-browser" style={{ borderRadius: '12px 12px 0 0', border: 0, boxShadow: 'none' }}>
-                <div className="bh-browser-chrome">
-                  <div className="bh-dots"><span /><span /><span /></div>
-                  <div className="bh-url-pill">https://edtechplatform-mocha.vercel.app/hub — The Final Learning Street Hub</div>
-                  <span className="bh-badge-pill">FINAL PRODUCT • 16:10</span>
-                </div>
-                <div className="bh-viewport">
-                  <img
-                    src="/behance/assets/slides_obj94_1578x745.png"
-                    alt="Final Learning Street Hub in Laptop Mockup"
-                  />
-                </div>
+          {/* FEATURE ROW 1: 01 ARRIVE & EXPLORE THE LIVING STREET */}
+          <div className="bh-feature-row">
+            <div className="bh-feature-copy">
+              <div>
+                <span className="bh-pill bh-pill-cream" style={{ marginBottom: 14 }}>01 — ARRIVE</span>
+                <h3 className="bh-jaya" style={{ fontSize: 'clamp(34px, 3.4vw, 50px)', lineHeight: 1.02, color: 'var(--bh-cream)', marginBottom: 14 }}>
+                  Step onto a living Indian study street.
+                </h3>
+                <p style={{ fontSize: 15.5, lineHeight: 1.55, opacity: 0.9, margin: 0 }}>
+                  Students arrive in a personalised neighbourhood complete with ambient street audio, a walking Mental Ability cow, AI Aunty’s café corner, and direct access to every subject house.
+                </p>
+              </div>
+              <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', opacity: 0.75 }}>
+                PERSONALISED LEARNER’S HUB • AMBIENT SOUND MIXER
               </div>
             </div>
-            <div className="bh-laptop-lip" />
-          </div>
 
-          {/* MOMENT 01 — ARRIVE */}
-          <div style={{ marginBottom: 56 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 12, marginBottom: 20 }}>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
-                <span className="bh-jaya" style={{ fontSize: 48, color: 'var(--bh-cream)' }}>01 — Arrive</span>
-                <span className="bh-chip bh-chip-outline-cream">WELCOME &amp; PERSONALISATION</span>
+            <div className="bh-browser">
+              <div className="bh-browser-bar">
+                <div className="bh-dots"><i /><i /><i /></div>
+                <div className="bh-url">edtechplatform-mocha.vercel.app/hub — Living Study Street Hub</div>
+                <span className="bh-tag">01 ARRIVE</span>
               </div>
-              <p style={{ fontSize: 15, margin: 0, opacity: 0.9, maxWidth: 540 }}>
-                A warm illustrated welcome and 30-second neighbour onboarding build a personalised street around the student’s class, board, and subjects.
-              </p>
-            </div>
-
-            <div className="bh-grid-2">
-              <div className="bh-browser">
-                <div className="bh-browser-chrome">
-                  <div className="bh-dots"><span /><span /><span /></div>
-                  <div className="bh-url-pill">edtechplatform-mocha.vercel.app — Welcome to the study street</div>
-                  <span className="bh-badge-pill">WELCOME</span>
-                </div>
-                <div className="bh-viewport">
-                  <img src="/behance/assets/slides_obj76_1040x446.png" alt="Welcome screen" />
-                </div>
-              </div>
-
-              <div className="bh-browser">
-                <div className="bh-browser-chrome">
-                  <div className="bh-dots"><span /><span /><span /></div>
-                  <div className="bh-url-pill">edtechplatform-mocha.vercel.app/onboarding — Let’s meet, neighbour</div>
-                  <span className="bh-badge-pill">ONBOARDING</span>
-                </div>
-                <div className="bh-viewport">
-                  <img src="/behance/assets/slides_obj77_1055x467.png" alt="Onboarding screen" />
-                </div>
+              <div className="bh-screen">
+                <img src="/behance/assets/new_hub_street.jpg" alt="Living Study Street Hub" />
               </div>
             </div>
           </div>
 
-          {/* MOMENT 02 — CHOOSE */}
-          <div style={{ marginBottom: 56 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 12, marginBottom: 20 }}>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
-                <span className="bh-jaya" style={{ fontSize: 48, color: 'var(--bh-cream)' }}>02 — Choose</span>
-                <span className="bh-chip bh-chip-outline-cream">SUBJECT HOUSES &amp; 1-CLICK DISCOVERY</span>
+          {/* FEATURE ROW 2 (REVERSED): 02 CHOOSE SUBJECT HOUSES OR 1-CLICK SEARCH */}
+          <div className="bh-feature-row reverse">
+            <div className="bh-browser">
+              <div className="bh-browser-bar">
+                <div className="bh-dots"><i /><i /><i /></div>
+                <div className="bh-url">edtechplatform-mocha.vercel.app/subjects — Your Subject Neighbourhood</div>
+                <span className="bh-tag">02 CHOOSE</span>
               </div>
-              <p style={{ fontSize: 15, margin: 0, opacity: 0.9, maxWidth: 540 }}>
-                Students can step inside any Subject House or use the 1-click header search dropdown to jump straight into a specific syllabus concept.
-              </p>
+              <div className="bh-screen">
+                <img src="/behance/assets/new_subject_neighbourhood.jpg" alt="Your Subject Neighbourhood" />
+              </div>
             </div>
 
-            <div className="bh-grid-2">
-              <div className="bh-browser">
-                <div className="bh-browser-chrome">
-                  <div className="bh-dots"><span /><span /><span /></div>
-                  <div className="bh-url-pill">edtechplatform-mocha.vercel.app/subjects — Signposted Subject Houses</div>
-                  <span className="bh-badge-pill">SUBJECT HOUSES</span>
-                </div>
-                <div className="bh-viewport">
-                  <img src="/behance/assets/slides_obj100_1052x493.png" alt="Subject Houses screen" />
-                </div>
+            <div className="bh-feature-copy">
+              <div>
+                <span className="bh-pill bh-pill-cream" style={{ marginBottom: 14 }}>02 — CHOOSE</span>
+                <h3 className="bh-jaya" style={{ fontSize: 'clamp(34px, 3.4vw, 50px)', lineHeight: 1.02, color: 'var(--bh-cream)', marginBottom: 14 }}>
+                  Signposted Subject Houses with instant topic jump.
+                </h3>
+                <p style={{ fontSize: 15.5, lineHeight: 1.55, opacity: 0.9, margin: 0 }}>
+                  Each house carries distinct rooftop icons, chapter previews, and a “Next concept” shortcut — while the global header search lets learners jump straight to any topic in one click.
+                </p>
               </div>
-
-              <div className="bh-browser">
-                <div className="bh-browser-chrome">
-                  <div className="bh-dots"><span /><span /><span /></div>
-                  <div className="bh-url-pill">edtechplatform-mocha.vercel.app/hub — Direct Topic Discovery</div>
-                  <span className="bh-badge-pill">1-CLICK REVISE</span>
-                </div>
-                <div className="bh-viewport">
-                  <img src="/behance/assets/slides_obj110_1386x664.png" alt="Direct Topic Discovery dropdown" />
-                </div>
+              <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', opacity: 0.75 }}>
+                BIOLOGY • MATHS • ENGLISH • HISTORY HOUSES
               </div>
             </div>
           </div>
 
-          {/* MOMENT 03 — PLAY */}
-          <div style={{ marginBottom: 56 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 12, marginBottom: 20 }}>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
-                <span className="bh-jaya" style={{ fontSize: 48, color: 'var(--bh-cream)' }}>03 — Play</span>
-                <span className="bh-chip bh-chip-outline-cream">ADAPTIVE STREET GAMES &amp; INSTANT FEEDBACK</span>
+          {/* FEATURE ROW 3: 03 PLAY — 5 DISTINCT STREET GAME MECHANICS */}
+          <div className="bh-feature-row">
+            <div className="bh-feature-copy">
+              <div>
+                <span className="bh-pill bh-pill-cream" style={{ marginBottom: 14 }}>03 — PLAY</span>
+                <h3 className="bh-jaya" style={{ fontSize: 'clamp(34px, 3.4vw, 50px)', lineHeight: 1.02, color: 'var(--bh-cream)', marginBottom: 14 }}>
+                  Flip your hand on Saa, Boo, Three! or pick any street game.
+                </h3>
+                <p style={{ fontSize: 15.5, lineHeight: 1.55, opacity: 0.9, margin: 0 }}>
+                  Five distinct playground mechanics — Catch Catch, Cops &amp; Robbers, Simon Says, King, and Hide &amp; Seek — turn concept recall into active reflex and decision-making.
+                </p>
               </div>
-              <p style={{ fontSize: 15, margin: 0, opacity: 0.9, maxWidth: 540 }}>
-                From choosing session timing (10 / 15 / 20 min) to active street gameplay, every move gives immediate visual feedback and clear concept explanations.
-              </p>
-            </div>
-
-            <div className="bh-grid-2" style={{ marginBottom: 24 }}>
-              <div className="bh-browser">
-                <div className="bh-browser-chrome">
-                  <div className="bh-dots"><span /><span /><span /></div>
-                  <div className="bh-url-pill">edtechplatform-mocha.vercel.app/games/intro — Adaptive Session Pacing</div>
-                  <span className="bh-badge-pill">10 / 15 / 20 MIN</span>
-                </div>
-                <div className="bh-viewport">
-                  <img src="/behance/assets/slides_obj118_1398x656.png" alt="Simon Says intro screen" />
-                </div>
-              </div>
-
-              <div className="bh-browser">
-                <div className="bh-browser-chrome">
-                  <div className="bh-dots"><span /><span /><span /></div>
-                  <div className="bh-url-pill">edtechplatform-mocha.vercel.app/games/play?game=catch-catch — Catch Catch</div>
-                  <span className="bh-badge-pill">CATCH CATCH</span>
-                </div>
-                <div className="bh-viewport">
-                  <img src="/behance/assets/slides_obj127_1405x669.png" alt="Catch Catch gameplay" />
-                </div>
+              <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', opacity: 0.75 }}>
+                5 PLAYGROUND MECHANICS • 10 / 15 / 20 MIN SESSIONS
               </div>
             </div>
 
-            <div className="bh-grid-2">
-              <div className="bh-browser">
-                <div className="bh-browser-chrome">
-                  <div className="bh-dots"><span /><span /><span /></div>
-                  <div className="bh-url-pill">edtechplatform-mocha.vercel.app/games/play?game=cops-robbers — Error Explanation</div>
-                  <span className="bh-badge-pill">COPS &amp; ROBBERS</span>
-                </div>
-                <div className="bh-viewport">
-                  <img src="/behance/assets/slides_obj133_1566x746.png" alt="Cops and Robbers error explanation" />
-                </div>
+            <div className="bh-browser">
+              <div className="bh-browser-bar">
+                <div className="bh-dots"><i /><i /><i /></div>
+                <div className="bh-url">edtechplatform-mocha.vercel.app/saa-boo-three — 5 Street Games</div>
+                <span className="bh-tag">03 PLAY</span>
               </div>
-
-              <div className="bh-browser">
-                <div className="bh-browser-chrome">
-                  <div className="bh-dots"><span /><span /><span /></div>
-                  <div className="bh-url-pill">edtechplatform-mocha.vercel.app/games/result — 100% Session Accuracy Summary</div>
-                  <span className="bh-badge-pill">SESSION FEEDBACK</span>
-                </div>
-                <div className="bh-viewport">
-                  <img src="/behance/assets/slides_obj140_1720x741.png" alt="100% Session Accuracy Summary" />
-                </div>
+              <div className="bh-screen">
+                <img src="/behance/assets/new_saaboothree_5games.jpg" alt="5 Distinct Street Games" />
               </div>
             </div>
           </div>
 
-          {/* MOMENT 04 — RETURN */}
-          <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 12, marginBottom: 20 }}>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
-                <span className="bh-jaya" style={{ fontSize: 48, color: 'var(--bh-cream)' }}>04 — Return</span>
-                <span className="bh-chip bh-chip-outline-cream">INTENTIONAL REVISION &amp; AI AUNTY CONTINUITY</span>
-              </div>
-              <p style={{ fontSize: 15, margin: 0, opacity: 0.9, maxWidth: 540 }}>
-                Students return to weak concepts through Saa, Boo, Three!, track mastery across Hopscotch stones, solve Mental Ability cow riddles, and review mistakes with AI Aunty.
-              </p>
+          {/* BENTO MOSAIC SHOWCASE: 04 RETURN — POWERLINE TOWERS, MENTAL ABILITY COW, AI AUNTY & GAMEPLAY */}
+          <div style={{ marginTop: 56, paddingTop: 44, borderTop: '1px solid rgba(255, 249, 214, 0.22)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 12, marginBottom: 28 }}>
+              <h3 className="bh-jaya" style={{ fontSize: 'clamp(36px, 4vw, 56px)', color: 'var(--bh-cream)' }}>
+                04 — Return, Track Progress &amp; Recover Mistakes.
+              </h3>
+              <span className="bh-pill bh-pill-ghost-cream">CLOSED-LOOP REVISION ECOSYSTEM</span>
             </div>
 
-            <div className="bh-grid-2" style={{ marginBottom: 24 }}>
-              <div className="bh-browser">
-                <div className="bh-browser-chrome">
-                  <div className="bh-dots"><span /><span /><span /></div>
-                  <div className="bh-url-pill">edtechplatform-mocha.vercel.app/saa-boo-three — Intentional Game Selection</div>
-                  <span className="bh-badge-pill">SAA, BOO, THREE!</span>
+            <div className="bh-bento-grid">
+              {/* Left Column of Bento */}
+              <div style={{ display: 'grid', gap: 26 }}>
+                <div className="bh-browser">
+                  <div className="bh-browser-bar">
+                    <div className="bh-dots"><i /><i /><i /></div>
+                    <div className="bh-url">edtechplatform-mocha.vercel.app/subjects/english — Powerline Towers</div>
+                    <span className="bh-tag">PROGRESS TOWERS</span>
+                  </div>
+                  <div className="bh-screen">
+                    <img src="/behance/assets/new_english_house_towers.jpg" alt="The English House Powerline Towers" />
+                  </div>
                 </div>
-                <div className="bh-viewport">
-                  <img src="/behance/assets/slides_obj155_1382x653.png" alt="Saa Boo Three intentional revision hub" />
+
+                <div className="bh-browser">
+                  <div className="bh-browser-bar">
+                    <div className="bh-dots"><i /><i /><i /></div>
+                    <div className="bh-url">edtechplatform-mocha.vercel.app/mental-ability — Study Street Brain Warm-Up</div>
+                    <span className="bh-tag">MENTAL ABILITY COW</span>
+                  </div>
+                  <div className="bh-screen">
+                    <img src="/behance/assets/new_mental_ability_cow.png" alt="Mental Ability Cow Riddles" />
+                  </div>
+                </div>
+
+                <div className="bh-browser">
+                  <div className="bh-browser-bar">
+                    <div className="bh-dots"><i /><i /><i /></div>
+                    <div className="bh-url">edtechplatform-mocha.vercel.app/games/play?game=cops-robbers — Error Feedback</div>
+                    <span className="bh-tag">INSTANT EXPLANATION</span>
+                  </div>
+                  <div className="bh-screen">
+                    <img src="/behance/assets/slides_obj133_1566x746.png" alt="Cops and Robbers Error Explanation" />
+                  </div>
                 </div>
               </div>
 
-              <div className="bh-browser">
-                <div className="bh-browser-chrome">
-                  <div className="bh-dots"><span /><span /><span /></div>
-                  <div className="bh-url-pill">edtechplatform-mocha.vercel.app/mental-ability — Street Cow Logic Riddles</div>
-                  <span className="bh-badge-pill">MENTAL ABILITY</span>
+              {/* Right Column of Bento */}
+              <div style={{ display: 'grid', gap: 26 }}>
+                <div className="bh-browser">
+                  <div className="bh-browser-bar">
+                    <div className="bh-dots"><i /><i /><i /></div>
+                    <div className="bh-url">edtechplatform-mocha.vercel.app/ai-screen — Ask AI Aunty</div>
+                    <span className="bh-tag">AI STUDY AUNTY</span>
+                  </div>
+                  <div className="bh-screen">
+                    <img src="/behance/assets/new_ask_ai_aunty.jpg" alt="Ask AI Aunty screen" />
+                  </div>
                 </div>
-                <div className="bh-viewport">
-                  <img src="/behance/assets/slides_obj145_1226x577.png" alt="Mental Ability cow riddles" />
-                </div>
-              </div>
-            </div>
 
-            <div className="bh-grid-2">
-              <div className="bh-browser">
-                <div className="bh-browser-chrome">
-                  <div className="bh-dots"><span /><span /><span /></div>
-                  <div className="bh-url-pill">edtechplatform-mocha.vercel.app/subjects/science — Hopscotch Progress Map</div>
-                  <span className="bh-badge-pill">HOPSCOTCH MAP</span>
+                <div className="bh-browser">
+                  <div className="bh-browser-bar">
+                    <div className="bh-dots"><i /><i /><i /></div>
+                    <div className="bh-url">edtechplatform-mocha.vercel.app/subjects/science — Hopscotch Concept Stones</div>
+                    <span className="bh-tag">HOPSCOTCH MAP</span>
+                  </div>
+                  <div className="bh-screen">
+                    <img src="/behance/assets/slides_obj163_848x413.png" alt="Hopscotch Concept Stones" />
+                  </div>
                 </div>
-                <div className="bh-viewport">
-                  <img src="/behance/assets/slides_obj163_848x413.png" alt="Hopscotch Concept Stones map" />
-                </div>
-              </div>
 
-              <div className="bh-browser">
-                <div className="bh-browser-chrome">
-                  <div className="bh-dots"><span /><span /><span /></div>
-                  <div className="bh-url-pill">edtechplatform-mocha.vercel.app/ai-screen — AI Aunty Remembers Session Mistakes</div>
-                  <span className="bh-badge-pill">AI AUNTY MEMORY</span>
-                </div>
-                <div className="bh-viewport fit-contain">
-                  <img src="/behance/assets/slides_obj166_1157x241.png" alt="AI Aunty loaded wrong answers" />
+                <div className="bh-browser">
+                  <div className="bh-browser-bar">
+                    <div className="bh-dots"><i /><i /><i /></div>
+                    <div className="bh-url">edtechplatform-mocha.vercel.app/games/result — 100% Session Accuracy</div>
+                    <span className="bh-tag">SESSION SUMMARY</span>
+                  </div>
+                  <div className="bh-screen">
+                    <img src="/behance/assets/slides_obj140_1720x741.png" alt="100% Session Accuracy Summary" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -1459,150 +1273,146 @@ export default function BehancePresentationPage() {
         </section>
 
         {/* ===================================================================
-            06 — CLOSING (CREAM BAND + ROYAL BLUE THANK YOU)
+            06 — CLOSING (PROCESS TIMELINE + 4 PRINCIPLES + THANK YOU)
+            Matches Recording 00:45-00:48
             =================================================================== */}
-        <section className="bh-sec bh-sec-cream" style={{ paddingBottom: 72 }}>
-          <div className="bh-sec-head">
+        <section className="bh-sec-cream" style={{ paddingTop: 24, paddingBottom: 72 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 20, marginBottom: 36 }}>
             <div>
-              <span className="bh-chip bh-chip-blue" style={{ marginBottom: 14 }}>* 06 — CLOSING</span>
-              <h2 className="bh-jaya" style={{ fontSize: 'clamp(54px, 7.2vw, 108px)', lineHeight: 0.9 }}>
-                From Playful Street
-                <br />
-                to Purposeful Revision.
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                <span className="bh-sec-num-badge">06</span>
+                <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.16em' }}>CLOSING</span>
+              </div>
+              <h2 className="bh-jaya" style={{ fontSize: 'clamp(48px, 6.2vw, 92px)', lineHeight: 0.92 }}>
+                From Playful Exploration to Purposeful Revision.
               </h2>
             </div>
-            <div className="bh-watermark-num">06</div>
           </div>
 
-          {/* FROM -> TO Split Banner */}
-          <div className="bh-grid-2" style={{ marginBottom: 32 }}>
-            <div
-              style={{
-                background: '#FFFFFF',
-                border: '1.5px solid rgba(0, 74, 172, 0.2)',
-                borderRadius: 24,
-                padding: '32px 36px',
-              }}
-            >
-              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', opacity: 0.7 }}>FROM</span>
-              <div className="bh-jaya" style={{ fontSize: 'clamp(36px, 4vw, 56px)', marginTop: 8, lineHeight: 0.95 }}>
-                Playful exploration
-              </div>
-              <p style={{ fontSize: 15.5, margin: '12px 0 0', opacity: 0.85, lineHeight: 1.5 }}>
-                An evocative neighbourhood world that sparked curiosity but required clearer signposting and curriculum control.
-              </p>
-            </div>
-
-            <div
-              style={{
-                background: 'var(--bh-blue)',
-                color: 'var(--bh-cream)',
-                borderRadius: 24,
-                padding: '32px 36px',
-              }}
-            >
-              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', opacity: 0.85 }}>TO</span>
-              <div className="bh-jaya" style={{ fontSize: 'clamp(36px, 4vw, 56px)', marginTop: 8, lineHeight: 0.95, color: 'var(--bh-cream)' }}>
-                Purposeful revision
-              </div>
-              <p style={{ fontSize: 15.5, margin: '12px 0 0', opacity: 0.92, lineHeight: 1.5 }}>
-                A self-directed learning street where students know where they are, what to revise next, and how to recover from mistakes.
-              </p>
-            </div>
-          </div>
-
-          {/* 4 Principles Strip */}
-          <div className="bh-grid-4">
+          {/* 4 Guiding Principles Grid */}
+          <div className="bh-grid-4" style={{ marginBottom: 42 }}>
             {[
               { num: '01', title: 'Clarity', desc: 'Subject rooftop icons, explicit board tags, and self-explanatory street game cards.' },
               { num: '02', title: 'Control', desc: '1-click topic jump from the header search and intentional game choice via Saa, Boo, Three!.' },
               { num: '03', title: 'Relevance', desc: 'Class-adaptive session durations (10 / 15 / 20 min) aligned to CBSE and ICSE chapters.' },
-              { num: '04', title: 'Continuity', desc: 'Hopscotch concept stones and AI Aunty remembering past session mistakes.' },
+              { num: '04', title: 'Continuity', desc: 'Connected powerline towers, Hopscotch stones, and AI Aunty mistake memory.' },
             ].map((p) => (
               <div
                 key={p.num}
                 style={{
                   background: '#FFFFFF',
-                  border: '1.5px solid rgba(0, 74, 172, 0.18)',
-                  borderRadius: 20,
-                  padding: '24px 22px',
+                  border: '1.5px solid rgba(0, 74, 172, 0.16)',
+                  borderRadius: 24,
+                  padding: '26px 24px',
+                  boxShadow: '0 14px 36px rgba(0, 42, 108, 0.05)',
                 }}
               >
                 <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.14em', opacity: 0.7 }}>{p.num}</div>
                 <div className="bh-jaya" style={{ fontSize: 38, marginTop: 4, lineHeight: 1 }}>{p.title}</div>
-                <p style={{ fontSize: 13.5, lineHeight: 1.48, margin: '10px 0 0', opacity: 0.85 }}>{p.desc}</p>
+                <p style={{ fontSize: 13.5, lineHeight: 1.5, margin: '10px 0 0', opacity: 0.86 }}>{p.desc}</p>
               </div>
             ))}
           </div>
-        </section>
 
-        {/* FINAL ROYAL BLUE THANK YOU FOOTER (Matches original y:45781..46574) */}
-        <footer
-          className="bh-sec bh-sec-blue"
-          style={{
-            paddingTop: 64,
-            paddingBottom: 64,
-            borderTop: '1px solid rgba(255, 249, 214, 0.25)',
-          }}
-        >
-          <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: 32, alignItems: 'center' }}>
-            <div>
-              <h2
-                className="bh-jaya"
-                style={{
-                  fontSize: 'clamp(72px, 10vw, 148px)',
-                  lineHeight: 0.88,
-                  color: 'var(--bh-cream)',
-                  marginBottom: 24,
-                }}
-              >
-                Thank
-                <br />
-                You!
-              </h2>
-              <p style={{ fontSize: 18, lineHeight: 1.5, maxWidth: 480, margin: '0 0 28px', opacity: 0.92 }}>
-                Making revision feel like coming back to the streets — designed and iterated through student testing by <strong>Jia Arun</strong>.
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
-                <a
-                  href="https://edtechplatform-mocha.vercel.app"
-                  target="_blank"
-                  rel="noreferrer"
+          {/* Final Rounded Royal Blue Closing Banner (Matches Recording 00:46) */}
+          <div
+            style={{
+              background: 'var(--bh-blue)',
+              color: 'var(--bh-cream)',
+              borderRadius: 36,
+              padding: '56px 56px',
+              position: 'relative',
+              overflow: 'hidden',
+              boxShadow: '0 30px 80px rgba(0, 42, 108, 0.25)',
+            }}
+          >
+            {/* Process Journey Timeline Strip (Matches Recording 00:46) */}
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(5, 1fr)',
+                gap: 12,
+                paddingBottom: 36,
+                marginBottom: 42,
+                borderBottom: '1px solid rgba(255, 249, 214, 0.22)',
+                position: 'relative',
+              }}
+            >
+              {[
+                { label: '01 • Mental Model', done: true },
+                { label: '02 • User Testing (N=5)', done: true },
+                { label: '03 • Priority Matrix', done: true },
+                { label: '04 • UI Evolution', done: true },
+                { label: '05 • Live Street App', active: true },
+              ].map((node) => (
+                <div key={node.label} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <span
+                    style={{
+                      width: 12,
+                      height: 12,
+                      borderRadius: '50%',
+                      background: 'var(--bh-cream)',
+                      boxShadow: node.active ? '0 0 0 6px rgba(255, 249, 214, 0.25)' : 'none',
+                      flexShrink: 0,
+                    }}
+                  />
+                  <span style={{ fontSize: 12.5, fontWeight: 700, opacity: node.active ? 1 : 0.82 }}>
+                    {node.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: 32, alignItems: 'center' }}>
+              <div>
+                <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 16 }}>
+                  <span className="bh-pill bh-pill-ghost-cream">FROM: Playful exploration</span>
+                  <span>→</span>
+                  <span className="bh-pill bh-pill-cream">TO: Purposeful revision</span>
+                </div>
+
+                <h2
+                  className="bh-jaya"
                   style={{
-                    background: 'var(--bh-cream)',
-                    color: 'var(--bh-blue)',
-                    padding: '15px 28px',
-                    borderRadius: 999,
-                    fontWeight: 700,
-                    fontSize: 15,
-                    textDecoration: 'none',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 10,
+                    fontSize: 'clamp(64px, 8.5vw, 124px)',
+                    lineHeight: 0.9,
+                    color: 'var(--bh-cream)',
+                    marginBottom: 20,
                   }}
                 >
-                  Open Live Learning Street Website ↗
-                </a>
-                <span style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.08em', opacity: 0.85 }}>
-                  edtechplatform-mocha.vercel.app
-                </span>
+                  Thank You!
+                </h2>
+
+                <p style={{ fontSize: 17, lineHeight: 1.5, maxWidth: 500, margin: '0 0 28px', opacity: 0.92 }}>
+                  Making revision feel like coming back to the streets — designed and built by <strong>Jia Arun</strong>.
+                </p>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
+                  <a
+                    href="https://edtechplatform-mocha.vercel.app"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="bh-pill bh-pill-cream"
+                    style={{ padding: '14px 26px', fontSize: 14, textDecoration: 'none' }}
+                  >
+                    Explore Live Learning Street ↗
+                  </a>
+                  <span style={{ fontSize: 13, fontWeight: 700, opacity: 0.85 }}>
+                    https://edtechplatform-mocha.vercel.app
+                  </span>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                <img
+                  src="/behance/assets/behance_obj358_642x725.png"
+                  alt="Learning Street Isometric Neighbourhood"
+                  style={{ width: '100%', maxWidth: 420, height: 'auto', display: 'block' }}
+                />
               </div>
             </div>
-
-            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-              <img
-                src="/behance/assets/behance_obj358_642x725.png"
-                alt="Learning Street Isometric Neighbourhood"
-                style={{
-                  width: '100%',
-                  maxWidth: 480,
-                  height: 'auto',
-                  display: 'block',
-                }}
-              />
-            </div>
           </div>
-        </footer>
+        </section>
       </main>
     </div>
   );

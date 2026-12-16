@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { StreetShell } from "@/components/StreetShell";
 import { useLearning } from "@/components/LearningProvider";
+import { ArrowRightIcon, CompassIcon, EditorialStar } from "@/components/StreetIcons";
 
 const RIDDLES = [
   {
@@ -60,33 +61,39 @@ export default function MentalAbilityPage() {
   };
 
   return (
-    <StreetShell bg="#ffffff" backHref="/hub" backLabel="Back to Study Street">
-      {/* Matches Figma mental-ability.svg: Left interactive riddle + CTA, Right isometric Cow */}
-      <div
-        style={{
-          flex: 1,
-          display: "grid",
-          gridTemplateColumns: "1.18fr 0.82fr",
-          gap: 36,
-          alignItems: "center",
-          padding: "12px 0",
-        }}
-      >
-        <div>
+    <StreetShell fullBleed bg="var(--ls-cream)" backHref="/hub" backLabel="Back to Study Street">
+      <div style={{ display: "flex", flexDirection: "column", gap: "clamp(32px, 4.5vw, 52px)" }}>
+        {/* Edge-to-Edge Royal Blue Riddle Header */}
+        <section
+          className="ls-band-royal-spread"
+          style={{ padding: "clamp(28px, 4vw, 48px) 0" }}
+        >
           <div
+            className="ls-container"
             style={{
               display: "flex",
               flexWrap: "wrap",
-              alignItems: "center",
-              gap: 8,
-              marginBottom: 12,
+              alignItems: "flex-end",
+              justifyContent: "space-between",
+              gap: 20,
             }}
           >
-            <span className="ls-badge ls-badge-mint">
-              ✦ MENTAL ABILITY • {current.category}
-            </span>
+            <div>
+              <span
+                className="ls-ed-kicker"
+                style={{ color: "rgba(255, 248, 220, 0.9)", marginBottom: 8 }}
+              >
+                <EditorialStar size={11} /> MENTAL ABILITY • {current.category}
+              </span>
+              <h1
+                className="ls-display"
+                style={{ color: "var(--ls-cream)", marginTop: 8 }}
+              >
+                Mental <span style={{ color: "#E2D1A7" }}>Ability</span>
+              </h1>
+            </div>
 
-            <div style={{ display: "inline-flex", gap: 6 }}>
+            <div style={{ display: "inline-flex", gap: 10 }}>
               {RIDDLES.map((r, rIdx) => (
                 <button
                   key={r.id}
@@ -95,185 +102,206 @@ export default function MentalAbilityPage() {
                     setIdx(rIdx);
                     setSelected(null);
                   }}
-                  className={`ls-btn ls-btn-sm ${
-                    rIdx === idx ? "ls-btn-primary" : "ls-btn-ghost"
-                  }`}
-                  style={{ minHeight: 28, padding: "0 10px", fontSize: 11 }}
+                  style={{
+                    padding: "8px 16px",
+                    borderRadius: 999,
+                    border: "1.5px solid var(--ls-cream)",
+                    backgroundColor:
+                      rIdx === idx ? "var(--ls-cream)" : "transparent",
+                    color: rIdx === idx ? "var(--ls-royal)" : "var(--ls-cream)",
+                    fontSize: 12.5,
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
                 >
                   Riddle {rIdx + 1}
                 </button>
               ))}
             </div>
           </div>
+        </section>
 
-          <h1 className="ls-display" style={{ marginBottom: 10 }}>
-            Mental <span className="ls-display-accent">Ability</span>
-          </h1>
-
-          <p
-            className="ls-body"
-            style={{
-              marginBottom: 22,
-              maxWidth: 540,
-            }}
-          >
-            Quick logic puzzles, number patterns, and spatial direction riddles
-            on Study Street. Solve each riddle to earn <strong>+15 XP</strong>!
-          </p>
-
-          {/* Interactive Riddle Card */}
-          <div
-            className="ls-card"
-            style={{
-              backgroundColor: "var(--ls-blue-soft)",
-              border: "1px solid #d8e2f7",
-              marginBottom: 22,
-            }}
-          >
-            <p
-              style={{
-                margin: "0 0 16px",
-                fontSize: 17,
-                fontWeight: 700,
-                color: "var(--ls-ink)",
-                lineHeight: 1.45,
-              }}
-            >
-              {current.question}
-            </p>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: 12,
-              }}
-            >
-              {current.options.map((opt, i) => {
-                const isSelected = selected === i;
-                const isCorrect =
-                  selected !== null && i === current.correctIndex;
-                const isWrong = isSelected && !isCorrect;
-
-                return (
-                  <button
-                    key={opt}
-                    type="button"
-                    disabled={selected !== null}
-                    onClick={() => handleSelect(i)}
-                    style={{
-                      padding: "14px 18px",
-                      borderRadius: 14,
-                      border: isCorrect
-                        ? "2px solid #15803d"
-                        : isWrong
-                          ? "2px solid #b91c1c"
-                          : "1.5px solid rgba(15, 16, 20, 0.12)",
-                      backgroundColor: isCorrect
-                        ? "var(--ls-mint)"
-                        : isWrong
-                          ? "var(--ls-pink-soft)"
-                          : "#ffffff",
-                      color: "var(--ls-ink)",
-                      fontSize: 15,
-                      fontWeight: 700,
-                      textAlign: "left",
-                      cursor: selected !== null ? "default" : "pointer",
-                      boxShadow: "var(--ls-shadow-xs)",
-                      transition: "transform 0.16s ease",
-                    }}
-                  >
-                    {String.fromCharCode(65 + i)}. {opt}
-                  </button>
-                );
-              })}
-            </div>
-
-            {selected !== null && (
-              <div
-                style={{
-                  marginTop: 16,
-                  padding: "12px 16px",
-                  borderRadius: 14,
-                  backgroundColor: "#ffffff",
-                  border: "1px solid var(--ls-line)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 14,
-                  fontSize: 13.5,
-                  color: "var(--ls-ink)",
-                }}
-              >
-                <div>
-                  <strong
-                    style={{
-                      display: "block",
-                      color:
-                        selected === current.correctIndex
-                          ? "var(--ls-mint-ink)"
-                          : "var(--ls-pink-ink)",
-                      marginBottom: 2,
-                    }}
-                  >
-                    {selected === current.correctIndex
-                      ? "✓ Spot on! (+15 XP earned)"
-                      : "Not quite — here is how it works:"}
-                  </strong>
-                  <span>{current.explanation}</span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelected(null);
-                    setIdx((p) => (p + 1) % RIDDLES.length);
-                  }}
-                  className="ls-btn ls-btn-primary ls-btn-sm"
-                >
-                  Next Riddle →
-                </button>
-              </div>
-            )}
-          </div>
-
-          <Link
-            href="/saa-boo-three?subject=mathematics&from=/mental-ability"
-            className="ls-btn ls-btn-primary ls-btn-lg"
-          >
-            <span>Let’s Revise!</span>
-            <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-
-        {/* Right: Figma Isometric Street Cow Illustration */}
-        <div
+        {/* Open Warm Cream Riddle Arena + Street Cow Blended Directly on Cream */}
+        <section
+          className="ls-container ls-editorial-split"
           style={{
-            padding: 28,
-            borderRadius: 32,
-            backgroundColor: "#f7faf4",
-            border: "1px solid #e3eedb",
-            display: "flex",
-            flexDirection: "column",
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 1.18fr) minmax(240px, 0.82fr)",
+            gap: "clamp(28px, 4vw, 56px)",
             alignItems: "center",
-            justifyContent: "center",
-            gap: 12,
           }}
         >
-          <img
-            src="/figma/assets/mental-ability-img-0.png"
-            alt="Mental Ability Cow"
+          <div>
+            <p
+              style={{
+                margin: "0 0 20px",
+                fontSize: 15.5,
+                lineHeight: 1.55,
+                color: "var(--ls-ink-secondary)",
+                maxWidth: 540,
+              }}
+            >
+              Quick logic puzzles, number patterns, and spatial direction riddles
+              on Study Street. Solve each riddle to earn <strong>+15 XP</strong>!
+            </p>
+
+            {/* Open Question & Options (Only functional buttons framed, no outer riddle box) */}
+            <div style={{ marginBottom: 24 }}>
+              <p
+                style={{
+                  margin: "0 0 18px",
+                  paddingTop: 18,
+                  borderTop: "1.5px solid rgba(7, 80, 170, 0.22)",
+                  fontSize: 19,
+                  fontWeight: 700,
+                  color: "var(--ls-royal)",
+                  lineHeight: 1.45,
+                }}
+              >
+                {current.question}
+              </p>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: 12,
+                }}
+              >
+                {current.options.map((opt, i) => {
+                  const isSelected = selected === i;
+                  const isCorrect =
+                    selected !== null && i === current.correctIndex;
+                  const isWrong = isSelected && !isCorrect;
+
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      disabled={selected !== null}
+                      onClick={() => handleSelect(i)}
+                      style={{
+                        padding: "14px 18px",
+                        borderRadius: 12,
+                        border: isCorrect
+                          ? "2px solid #15803d"
+                          : isWrong
+                            ? "2px solid #b91c1c"
+                            : "1.5px solid rgba(7, 80, 170, 0.24)",
+                        backgroundColor: isCorrect
+                          ? "var(--ls-mint)"
+                          : isWrong
+                            ? "var(--ls-pink-soft)"
+                            : "#ffffff",
+                        color: "var(--ls-ink)",
+                        fontSize: 15,
+                        fontWeight: 700,
+                        textAlign: "left",
+                        cursor: selected !== null ? "default" : "pointer",
+                        transition: "transform 0.16s ease",
+                      }}
+                    >
+                      {String.fromCharCode(65 + i)}. {opt}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {selected !== null && (
+                <div
+                  style={{
+                    marginTop: 18,
+                    padding: "12px 0 12px 16px",
+                    borderLeft:
+                      selected === current.correctIndex
+                        ? "3px solid var(--ls-mint-strong)"
+                        : "3px solid var(--ls-pink-deep)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 16,
+                    fontSize: 14,
+                    color: "var(--ls-ink)",
+                  }}
+                >
+                  <div>
+                    <strong
+                      style={{
+                        display: "block",
+                        color:
+                          selected === current.correctIndex
+                            ? "var(--ls-mint-ink)"
+                            : "var(--ls-pink-deep)",
+                        marginBottom: 2,
+                      }}
+                    >
+                      {selected === current.correctIndex
+                        ? "✓ Spot on! (+15 XP earned)"
+                        : "Not quite — here is how it works:"}
+                    </strong>
+                    <span>{current.explanation}</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelected(null);
+                      setIdx((p) => (p + 1) % RIDDLES.length);
+                    }}
+                    className="ls-btn ls-btn-primary ls-btn-sm"
+                  >
+                    Next Riddle →
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <Link
+              href="/saa-boo-three?subject=mathematics&from=/mental-ability"
+              className="ls-btn ls-btn-primary ls-btn-lg"
+            >
+              <span>Let&apos;s Revise!</span>
+              <ArrowRightIcon size={16} />
+            </Link>
+          </div>
+
+          {/* Right: Wandering Isometric Street Cow Standing Directly on Warm Cream (Zero Container Box) */}
+          <div
             style={{
-              width: "100%",
-              maxWidth: 340,
-              maxHeight: 340,
-              objectFit: "contain",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 12,
             }}
-          />
-          <span className="ls-badge ls-badge-mint">
-            🐄 Study Street Brain Warm-Up
-          </span>
-        </div>
+          >
+            <img
+              src="/figma/assets/mental-ability-img-0.png"
+              alt="Mental Ability Cow"
+              style={{
+                width: "100%",
+                maxWidth: 340,
+                maxHeight: 340,
+                objectFit: "contain",
+                mixBlendMode: "multiply",
+              }}
+            />
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                fontSize: 12.5,
+                fontWeight: 800,
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
+                color: "var(--ls-royal)",
+              }}
+            >
+              <CompassIcon size={14} /> Study Street Brain Warm-Up
+            </span>
+          </div>
+        </section>
       </div>
     </StreetShell>
   );

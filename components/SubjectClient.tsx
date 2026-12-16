@@ -12,6 +12,15 @@ import { useLearning } from "@/components/LearningProvider";
 import { getSubjectById } from "@/lib/curriculum";
 import { games } from "@/lib/games";
 import { ctaMap } from "@/lib/cta-map";
+import { EditorialSectionHeader } from "@/components/EditorialPrimitives";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  BoltIcon,
+  ChatIcon,
+  EditorialStar,
+  FootstepsIcon,
+} from "@/components/StreetIcons";
 
 const HOUSE_HERO_TINTS: Record<
   string,
@@ -131,38 +140,35 @@ export default function SubjectClient({ slug }: { slug: string }) {
 
   return (
     <StreetShell
-      bg="#ffffff"
+      fullBleed
+      bg="var(--ls-cream)"
       backHref="/hub"
       backLabel="Back to Study Street"
     >
-      <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "clamp(32px, 4.5vw, 52px)" }}>
         {/* ============================================================
-            1. TOP SECTION: SUBJECT HOUSE HERO + SINGLE-HOUSE ARTWORK
+            1. EDGE-TO-EDGE ROYAL BLUE SUBJECT HOUSE HERO BAND
             ============================================================ */}
         <section
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1.35fr 0.65fr",
-            gap: 28,
-            alignItems: "center",
-            padding: "22px 28px",
-            borderRadius: 28,
-            backgroundColor: heroTheme.bg,
-            border: `1px solid ${heroTheme.border}`,
-          }}
+          className="ls-band-royal-spread"
+          style={{ padding: "clamp(32px, 4.2vw, 56px) 0" }}
         >
-          <div>
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                alignItems: "center",
-                gap: 8,
-                marginBottom: 10,
-              }}
-            >
-              <span className={`ls-badge ${heroTheme.badgeClass}`}>
-                ✦ {subject.name} • Class {classLevel} •{" "}
+          <div
+            className="ls-container ls-hero-split"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "minmax(0, 1.3fr) minmax(240px, 0.7fr)",
+              gap: "clamp(24px, 4vw, 56px)",
+              alignItems: "center",
+            }}
+          >
+            <div>
+              <span
+                className="ls-ed-kicker"
+                style={{ color: "rgba(255, 248, 220, 0.9)", marginBottom: 10 }}
+              >
+                <EditorialStar size={12} /> {subject.name.toUpperCase()} • CLASS{" "}
+                {classLevel} •{" "}
                 {board === "ICSE"
                   ? classLevel >= 11
                     ? "ISC (CISCE)"
@@ -170,128 +176,155 @@ export default function SubjectClient({ slug }: { slug: string }) {
                   : "CBSE (NCERT)"}
               </span>
 
-              <FigmaSubjectMotifBadge subjectId={subject.id} />
+              <h1
+                className="ls-h1"
+                style={{
+                  color: "var(--ls-cream)",
+                  marginTop: 8,
+                  marginBottom: 12,
+                }}
+              >
+                {subject.houseName}
+              </h1>
+
+              <p
+                style={{
+                  margin: "0 0 22px",
+                  maxWidth: 620,
+                  fontSize: 15,
+                  lineHeight: 1.58,
+                  color: "rgba(255, 248, 220, 0.9)",
+                }}
+              >
+                {subject.description}
+              </p>
+
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 18 }}>
+                <Link
+                  href={reviseHref}
+                  className="ls-btn"
+                  style={{
+                    backgroundColor: "var(--ls-cream)",
+                    color: "var(--ls-royal)",
+                    borderColor: "var(--ls-cream)",
+                  }}
+                >
+                  <span>
+                    Let&apos;s Revise &ldquo;{activeConcept?.title}&rdquo;
+                  </span>
+                  <ArrowRightIcon size={15} />
+                </Link>
+
+                <Link
+                  href={`/ai-screen?q=${encodeURIComponent(
+                    `Explain ${activeConcept?.title}`
+                  )}`}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    color: "var(--ls-cream)",
+                    fontSize: 14,
+                    fontWeight: 700,
+                    textDecoration: "underline",
+                    textUnderlineOffset: 5,
+                  }}
+                >
+                  <ChatIcon size={14} /> Ask AI Aunty
+                </Link>
+              </div>
             </div>
 
-            <h1 className="ls-h1" style={{ marginBottom: 8 }}>
-              {subject.houseName}
-            </h1>
-
-            <p
-              className="ls-body"
+            {/* Right: Integrated Subject House Over Cream Arch Silhouette */}
+            <div
+              className="ls-float-slow"
               style={{
-                marginBottom: 18,
-                maxWidth: 640,
-                fontSize: 14.5,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
               }}
             >
-              {subject.description}
-            </p>
-
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-              <Link href={reviseHref} className="ls-btn ls-btn-primary">
-                <span>Let&apos;s Revise &ldquo;{activeConcept?.title}&rdquo;!</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-
-              <Link
-                href={`/ai-screen?q=${encodeURIComponent(
-                  `Explain ${activeConcept?.title}`
-                )}`}
-                className="ls-btn ls-btn-ghost"
+              <div
+                style={{
+                  width: 260,
+                  height: 210,
+                  borderRadius: "130px 130px 24px 24px",
+                  backgroundColor: "var(--ls-cream)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  padding: 16,
+                }}
               >
-                👩‍🏫 Ask AI Aunty
-              </Link>
+                <FigmaHouseArt subjectId={subject.id} />
+              </div>
             </div>
-          </div>
-
-          {/* Right: Animated Floating Subject House Artwork */}
-          <div
-            className="ls-float-slow"
-            style={{
-              height: 185,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <FigmaHouseArt subjectId={subject.id} />
           </div>
         </section>
 
         {/* ============================================================
-            2. CONNECTED CELL-PHONE / POWERLINE TOWER PROGRESSION
-               (Matching Figma Reference: "{masteryPct}% {subject.name} revised"
-                | "Your materials", "{remainingCount} concepts remaining",
-                and connected towers that light up from concept to concept!)
+            2. OPEN CONNECTED POWERLINE TOWER PROGRESSION ON CREAM
             ============================================================ */}
-        <section
-          style={{
-            padding: "20px 26px 22px",
-            borderRadius: 24,
-            backgroundColor: "#fafbfd",
-            border: "1px solid var(--ls-line)",
-          }}
-        >
-          {/* Top Tabs: "38% Biology revised" | "Your materials" */}
+        <section className="ls-container">
           <div
             style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 28,
-              borderBottom: "1.5px solid #d8dce6",
-              maxWidth: 460,
-              marginBottom: 8,
+              padding: "8px 0 28px",
+              borderBottom: "1.5px solid rgba(7, 80, 170, 0.18)",
             }}
           >
-            <button
-              type="button"
-              onClick={() => setProgressTab("revised")}
-              style={{
-                padding: "0 4px 8px",
-                border: "none",
-                borderBottom:
-                  progressTab === "revised"
-                    ? "2.5px solid var(--ls-ink)"
-                    : "2.5px solid transparent",
-                marginBottom: -1.5,
-                backgroundColor: "transparent",
-                color:
-                  progressTab === "revised"
-                    ? "var(--ls-ink)"
-                    : "var(--ls-muted)",
-                fontSize: 16,
-                fontWeight: progressTab === "revised" ? 700 : 500,
-                cursor: "pointer",
-              }}
-            >
-              <strong>{masteryPct}%</strong> {subject.name} revised
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setProgressTab("materials")}
-              style={{
-                padding: "0 4px 8px",
-                border: "none",
-                borderBottom:
-                  progressTab === "materials"
-                    ? "2.5px solid var(--ls-ink)"
-                    : "2.5px solid transparent",
-                marginBottom: -1.5,
-                backgroundColor: "transparent",
-                color:
-                  progressTab === "materials"
-                    ? "var(--ls-ink)"
-                    : "var(--ls-muted)",
-                fontSize: 15,
-                fontWeight: progressTab === "materials" ? 700 : 500,
-                cursor: "pointer",
-              }}
-            >
-              Your materials
-            </button>
-          </div>
+            <EditorialSectionHeader
+              numeral="01"
+              kicker="Concept Powerline"
+              title={`${masteryPct}% ${subject.name} revised`}
+              action={
+                <div style={{ display: "flex", gap: 18 }}>
+                  <button
+                    type="button"
+                    onClick={() => setProgressTab("revised")}
+                    style={{
+                      padding: "4px 2px",
+                      border: "none",
+                      borderBottom:
+                        progressTab === "revised"
+                          ? "2px solid var(--ls-royal)"
+                          : "2px solid transparent",
+                      background: "transparent",
+                      color:
+                        progressTab === "revised"
+                          ? "var(--ls-royal)"
+                          : "var(--ls-muted)",
+                      fontSize: 14,
+                      fontWeight: 700,
+                      cursor: "pointer",
+                    }}
+                  >
+                    Powerline View
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setProgressTab("materials")}
+                    style={{
+                      padding: "4px 2px",
+                      border: "none",
+                      borderBottom:
+                        progressTab === "materials"
+                          ? "2px solid var(--ls-royal)"
+                          : "2px solid transparent",
+                      background: "transparent",
+                      color:
+                        progressTab === "materials"
+                          ? "var(--ls-royal)"
+                          : "var(--ls-muted)",
+                      fontSize: 14,
+                      fontWeight: 700,
+                      cursor: "pointer",
+                    }}
+                  >
+                    Your Materials
+                  </button>
+                </div>
+              }
+            />
 
           <div
             style={{
@@ -350,6 +383,7 @@ export default function SubjectClient({ slug }: { slug: string }) {
           {progressTab === "revised" ? (
             /* Horizontal Connected Cell-Phone / Powerline Towers Row */
             <div
+              className="ls-powerline-grid"
               style={{
                 position: "relative",
                 display: "grid",
@@ -559,26 +593,34 @@ export default function SubjectClient({ slug }: { slug: string }) {
                         marginTop: 2,
                         fontSize: 10,
                         fontWeight: 700,
-                        color: isLit ? "#16a34a" : "var(--ls-muted)",
+                        color: isLit ? "var(--ls-mint-strong)" : "var(--ls-muted)",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 3,
                       }}
                     >
-                      {isLit
-                        ? "⚡ Tower Lit ✓"
-                        : isSelected
-                          ? "● Standing Here"
-                          : `Stone ${idx + 1}`}
+                      {isLit ? (
+                        <>
+                          <BoltIcon size={10} /> Tower Lit
+                        </>
+                      ) : isSelected ? (
+                        "● Standing Here"
+                      ) : (
+                        `Stone ${idx + 1}`
+                      )}
                     </span>
                   </div>
                 );
               })}
             </div>
           ) : (
-            /* "Your materials" Tab: Syllabus Concept Sheet Overview */
+            /* "Your materials" Tab: Open Editorial Concept Sheet */
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                gap: 12,
+                gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+                borderTop: "1px solid rgba(7, 80, 170, 0.14)",
+                marginTop: 12,
               }}
             >
               {stones.map((st, idx) => {
@@ -591,10 +633,8 @@ export default function SubjectClient({ slug }: { slug: string }) {
                       setProgressTab("revised");
                     }}
                     style={{
-                      padding: "12px 14px",
-                      borderRadius: 14,
-                      backgroundColor: "#ffffff",
-                      border: "1px solid var(--ls-line)",
+                      padding: "16px 14px",
+                      borderBottom: "1px solid rgba(7, 80, 170, 0.14)",
                       cursor: "pointer",
                     }}
                   >
@@ -604,22 +644,22 @@ export default function SubjectClient({ slug }: { slug: string }) {
                         justifyContent: "space-between",
                         fontSize: 11,
                         fontWeight: 800,
-                        color: isLit ? "#16a34a" : "var(--ls-muted)",
+                        color: isLit ? "var(--ls-mint-strong)" : "var(--ls-muted)",
                         marginBottom: 4,
                       }}
                     >
                       <span>STONE {idx + 1}</span>
                       <span>{isLit ? "✓ LIT" : "TO REVISE"}</span>
                     </div>
-                    <strong style={{ display: "block", fontSize: 13.5 }}>
+                    <strong style={{ display: "block", fontSize: 14, color: "var(--ls-royal)" }}>
                       {st.title}
                     </strong>
                     <p
                       style={{
                         margin: "4px 0 0",
-                        fontSize: 12,
+                        fontSize: 12.5,
                         color: "var(--ls-ink-secondary)",
-                        lineHeight: 1.4,
+                        lineHeight: 1.45,
                       }}
                     >
                       {st.summary}
@@ -629,17 +669,18 @@ export default function SubjectClient({ slug }: { slug: string }) {
               })}
             </div>
           )}
+          </div>
         </section>
 
         {/* ============================================================
-            3. BOTTOM SECTION: REALISTIC HOPSCOTCH COURT WITH MOVING PLAYER
-               (LEFT) + SELECTED CONCEPT STUDY CARD & GAME LAUNCHERS (RIGHT)
+            3. HOPSCOTCH CONCEPT COURT (LEFT) + OPEN CONCEPT EDITORIAL PANE (RIGHT)
             ============================================================ */}
         <section
+          className="ls-container ls-editorial-split"
           style={{
             display: "grid",
-            gridTemplateColumns: "1.15fr 0.85fr",
-            gap: 28,
+            gridTemplateColumns: "minmax(0, 1.15fr) minmax(0, 0.85fr)",
+            gap: "clamp(24px, 3.5vw, 48px)",
             alignItems: "start",
           }}
         >
@@ -652,27 +693,37 @@ export default function SubjectClient({ slug }: { slug: string }) {
                 alignItems: "center",
                 justifyContent: "space-between",
                 gap: 12,
-                marginBottom: 12,
+                marginBottom: 14,
               }}
             >
               <div>
-                <span className="ls-eyebrow">
+                <span className="ls-ed-kicker">
                   CHAPTER {activeChapter.number} —{" "}
                   {activeChapter.title.toUpperCase()}
                 </span>
-                <h2 className="ls-h2" style={{ fontSize: 22, marginTop: 3 }}>
-                  Hopscotch Concept Court (Click any stone to hop!)
+                <h2 className="ls-h2" style={{ fontSize: 24, marginTop: 4 }}>
+                  Hopscotch Concept Court
                 </h2>
               </div>
 
-              <span className="ls-badge ls-badge-blue">
-                👟 Standing on Stone {selectedStoneIdx + 1}:{" "}
+              <span
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  fontSize: 12,
+                  fontWeight: 800,
+                  color: "var(--ls-royal)",
+                }}
+              >
+                <FootstepsIcon size={14} /> Stone {selectedStoneIdx + 1}:{" "}
                 {activeConcept?.title}
               </span>
             </div>
 
             {/* Realistic Street Asphalt / Sidewalk Chalk Hopscotch Court */}
             <div
+              className="ls-hopscotch-court"
               style={{
                 position: "relative",
                 display: "grid",
@@ -879,17 +930,17 @@ export default function SubjectClient({ slug }: { slug: string }) {
             </div>
           </div>
 
-          {/* Right: Selected Concept Study Card + Direct Street Game Launchers */}
+          {/* Right: Open Editorial Concept Study Pane + Game Launchers */}
           {activeConcept && (
             <div
-              className="ls-card"
+              className="ls-editorial-pane-right"
               style={{
-                backgroundColor: "var(--ls-surface-muted)",
-                border: "1px solid var(--ls-line)",
+                paddingLeft: 26,
+                borderLeft: "1.5px solid rgba(7, 80, 170, 0.22)",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
-                gap: 16,
+                gap: 18,
               }}
             >
               <div>
@@ -902,7 +953,7 @@ export default function SubjectClient({ slug }: { slug: string }) {
                     marginBottom: 10,
                   }}
                 >
-                  <span className="ls-badge ls-badge-blue">
+                  <span className="ls-ed-kicker">
                     STONE {activeConcept.stoneNumber} OF {stones.length} •{" "}
                     {activeChapter.title}
                   </span>
@@ -929,8 +980,8 @@ export default function SubjectClient({ slug }: { slug: string }) {
                     }}
                   >
                     {progress.masteredConcepts.includes(activeConcept.id)
-                      ? "⚡ Tower Lit & Mastered ✓"
-                      : "⚡ Finish Concept & Light Tower"}
+                      ? "Tower Lit ✓"
+                      : "Light Tower"}
                   </button>
                 </div>
 
@@ -949,22 +1000,20 @@ export default function SubjectClient({ slug }: { slug: string }) {
                   {activeConcept.summary}
                 </p>
 
-                {/* Key Takeaway & Street Watch-Out Tip */}
+                {/* Key Takeaway & Street Watch-Out Tip (Editorial Left-Rule Callouts, No Nested Boxes) */}
                 {activeConcept.keyFacts?.length > 1 && (
                   <div
                     style={{
-                      padding: "12px 16px",
-                      borderRadius: 16,
-                      backgroundColor: "#ffffff",
-                      border: "1px solid var(--ls-line)",
-                      marginBottom: 10,
-                      fontSize: 12.5,
+                      padding: "4px 0 4px 14px",
+                      borderLeft: "2.5px solid var(--ls-royal)",
+                      marginBottom: 12,
+                      fontSize: 13,
                       color: "var(--ls-ink-secondary)",
-                      lineHeight: 1.45,
+                      lineHeight: 1.5,
                     }}
                   >
-                    <strong style={{ color: "var(--ls-ink)" }}>
-                      📌 Key takeaway:{" "}
+                    <strong style={{ color: "var(--ls-royal)" }}>
+                      Key takeaway:{" "}
                     </strong>
                     {activeConcept.keyFacts[1] || activeConcept.keyFacts[0]}
                   </div>
@@ -973,62 +1022,73 @@ export default function SubjectClient({ slug }: { slug: string }) {
                 {activeConcept.keyFacts?.[2] && (
                   <div
                     style={{
-                      padding: "10px 14px",
-                      borderRadius: 14,
-                      backgroundColor: "var(--ls-yellow-soft)",
-                      color: "var(--ls-yellow-ink)",
-                      fontSize: 12.5,
-                      lineHeight: 1.45,
+                      padding: "4px 0 4px 14px",
+                      borderLeft: "2.5px solid var(--ls-orange)",
+                      color: "var(--ls-ink)",
+                      fontSize: 13,
+                      lineHeight: 1.5,
                     }}
                   >
-                    <strong>💡 Street Tip: </strong>
+                    <strong style={{ color: "var(--ls-orange)" }}>
+                      Street tip:{" "}
+                    </strong>
                     {activeConcept.keyFacts[2]}
                   </div>
                 )}
               </div>
 
               {/* Primary Revision Action + Ask AI Aunty */}
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
                   <Link
                     href={reviseHref}
                     className="ls-btn ls-btn-primary"
-                    style={{ flex: 1, justifyContent: "space-between" }}
+                    style={{ flex: 1, justifyContent: "space-between", minWidth: 200 }}
                   >
                     <span>Revise &ldquo;{activeConcept.title}&rdquo;</span>
-                    <span aria-hidden="true">→</span>
+                    <ArrowRightIcon size={15} />
                   </Link>
 
                   <Link
                     href={`/ai-screen?q=${encodeURIComponent(
                       `Explain ${activeConcept.title}`
                     )}`}
-                    className="ls-btn ls-btn-pink"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      fontSize: 13.5,
+                      fontWeight: 700,
+                      color: "var(--ls-pink-deep)",
+                      textDecoration: "underline",
+                      textUnderlineOffset: 4,
+                    }}
                   >
-                    👩‍🏫 Ask AI Aunty
+                    <ChatIcon size={14} /> Ask AI Aunty
                   </Link>
                 </div>
 
-                {/* Quick Direct Game Launchers for This Concept */}
+                {/* Quick Direct Game Links for This Concept */}
                 <div
                   style={{
-                    paddingTop: 10,
-                    borderTop: "1px solid var(--ls-line)",
+                    paddingTop: 12,
+                    borderTop: "1px solid rgba(7, 80, 170, 0.14)",
                     display: "flex",
                     flexWrap: "wrap",
                     alignItems: "center",
-                    gap: 6,
+                    gap: "6px 12px",
                   }}
                 >
                   <span
                     style={{
                       fontSize: 11,
-                      fontWeight: 700,
+                      fontWeight: 800,
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
                       color: "var(--ls-muted)",
-                      marginRight: 4,
                     }}
                   >
-                    Jump straight into a game:
+                    Direct games:
                   </span>
                   {games.map((g) => (
                     <Link
@@ -1038,12 +1098,12 @@ export default function SubjectClient({ slug }: { slug: string }) {
                         subject.slug,
                         activeConcept.id
                       )}
-                      className="ls-btn ls-btn-ghost ls-btn-sm"
                       style={{
-                        minHeight: 28,
-                        padding: "0 10px",
-                        fontSize: 11,
-                        borderRadius: 999,
+                        fontSize: 12.5,
+                        fontWeight: 700,
+                        color: "var(--ls-royal)",
+                        textDecoration: "underline",
+                        textUnderlineOffset: 3,
                       }}
                     >
                       {g.name}
