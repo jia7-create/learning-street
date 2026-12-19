@@ -917,11 +917,11 @@ button:focus-visible {
   position: relative;
   width: 100%;
   min-height: calc(100dvh - 72px);
-  padding: clamp(12px, 1.8vh, 24px) clamp(16px, 2.5vw, 40px) clamp(12px, 1.8vh, 24px) clamp(24px, 4vw, 64px);
+  padding: clamp(4px, 1vh, 14px) clamp(8px, 1.5vw, 24px) clamp(4px, 1vh, 14px) clamp(20px, 3vw, 48px);
   display: grid;
-  grid-template-columns: minmax(400px, 0.84fr) minmax(0, 1.16fr);
+  grid-template-columns: minmax(440px, 0.86fr) minmax(0, 1.14fr);
   align-items: center;
-  gap: clamp(16px, 2vw, 32px);
+  gap: clamp(12px, 1.8vw, 28px);
   background-color: var(--ls-cream);
   border-bottom: none;
   overflow: hidden;
@@ -932,25 +932,25 @@ button:focus-visible {
   position: relative;
   z-index: 6;
   width: 100%;
-  max-width: 600px;
+  max-width: 660px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(14px, 1.8vh, 20px);
+  gap: clamp(16px, 2vh, 24px);
   padding: 0;
   background: transparent;
   color: var(--ls-royal);
 }
 .ls-hub-intro .ls-hub-title {
   color: var(--ls-royal);
-  font-size: clamp(2.25rem, 3.45vw, 3.6rem);
-  line-height: 1.05;
+  font-size: clamp(2.65rem, 4.05vw, 4.15rem);
+  line-height: 1.04;
 }
 .ls-hub-intro .ls-hub-title-pink { color: var(--ls-ochre); }
 .ls-hub-intro .ls-hub-subtitle {
   color: #35404B;
-  font-size: clamp(15.5px, 1.25vw, 17.5px);
-  max-width: 520px;
+  font-size: clamp(17px, 1.38vw, 19.5px);
+  max-width: 580px;
 }
 .ls-hub-intro a:not(.ls-hub-revise-btn),
 .ls-hub-intro button:not(.ls-hub-revise-btn) {
@@ -961,10 +961,10 @@ button:focus-visible {
   background-color: #0F3E73;
   color: var(--ls-cream);
   border-color: #0F3E73;
-  min-width: 238px;
-  min-height: 58px;
-  padding: 0 28px;
-  font-size: 16.5px;
+  min-width: 264px;
+  min-height: 64px;
+  padding: 0 32px;
+  font-size: 18px;
   font-weight: 800;
   box-shadow: 0 5px 0 #B98B55;
 }
@@ -1203,7 +1203,7 @@ button:focus-visible {
 
 .ls-hub-street-artwork {
   width: 100%;
-  height: clamp(500px, calc(100dvh - 104px), 860px);
+  height: clamp(560px, calc(100dvh - 84px), 940px);
   display: flex;
   align-items: center;
   justify-content: center;
