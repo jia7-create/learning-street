@@ -90,9 +90,9 @@ export default function Welcome() {
         <div
           className="ls-container ls-editorial-split ls-welcome-grid"
           style={{
-            maxWidth: 1440,
+            maxWidth: 1520,
             display: "grid",
-            gridTemplateColumns: "minmax(380px, 0.92fr) minmax(420px, 1.08fr)",
+            gridTemplateColumns: "minmax(380px, 0.86fr) minmax(460px, 1.14fr)",
             gap: "clamp(20px, 3vw, 44px)",
             alignItems: "center",
           }}

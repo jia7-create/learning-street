@@ -106,8 +106,8 @@ export function FigmaHeader({
           title="Learning Street Home"
           aria-label="Learning Street Home"
           style={{
-            width: 38,
-            height: 38,
+            width: 44,
+            height: 44,
             borderRadius: 999,
             border: "1.5px solid rgba(22, 75, 131, 0.26)",
             backgroundColor: "#FDFCF8",
@@ -118,14 +118,14 @@ export function FigmaHeader({
             textDecoration: "none",
           }}
         >
-          <HomeIcon size={17} />
+          <HomeIcon size={20} />
         </Link>
 
         {/* Direct Topic Discovery & 1-Click Revision Search */}
-        <div style={{ position: "relative", flex: "1 1 200px", minWidth: 160, maxWidth: 310 }}>
+        <div style={{ position: "relative", flex: "1 1 220px", minWidth: 180, maxWidth: 380 }}>
           <form onSubmit={onSearchSubmit}>
             <div className={`ls-search-pill ${focused ? "is-focused" : ""}`}>
-              <SearchIcon size={15} strokeWidth={2.2} style={{ color: "var(--ls-muted)", flexShrink: 0, marginLeft: 4 }} />
+              <SearchIcon size={17} strokeWidth={2.2} style={{ color: "var(--ls-muted)", flexShrink: 0, marginLeft: 4 }} />
 
               <input
                 type="search"

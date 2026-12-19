@@ -676,7 +676,7 @@ export default function Hub() {
                   {/* Open Isometric Single-House Illustration (Transparent on Cream) */}
                   <div
                     style={{
-                      height: 165,
+                      height: 215,
                       margin: "12px 0 10px",
                       display: "flex",
                       alignItems: "center",

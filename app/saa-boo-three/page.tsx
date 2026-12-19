@@ -447,7 +447,7 @@ export default function SaaBooThree() {
                     {/* Open Transparent Game Illustration */}
                     <div
                       style={{
-                        height: 152,
+                        height: 196,
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",

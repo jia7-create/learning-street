@@ -107,8 +107,8 @@ export default function Onboarding() {
         className="onboarding-card"
         style={{
           margin: "auto",
-          padding: "28px 32px",
-          maxWidth: 640,
+          padding: "36px 42px",
+          maxWidth: 740,
           width: "100%",
           boxSizing: "border-box",
           border: "1.5px solid var(--ls-royal-line)",
