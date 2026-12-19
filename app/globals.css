@@ -916,7 +916,7 @@ button:focus-visible {
 .ls-hub-hero {
   position: relative;
   width: 100%;
-  min-height: clamp(640px, 92vh, 900px);
+  min-height: clamp(680px, 94vh, 960px);
   background-color: var(--ls-cream);
   border-bottom: none;
   overflow: hidden;
@@ -929,8 +929,8 @@ button:focus-visible {
   left: 0;
   top: 47%;
   transform: translateY(-50%);
-  margin-left: max(clamp(20px, 4vw, 60px), calc((100vw - 1380px) / 2 + clamp(20px, 4vw, 60px)));
-  width: min(46%, 620px);
+  margin-left: clamp(24px, 4.5vw, 72px);
+  width: min(46%, 680px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1192,8 +1192,8 @@ button:focus-visible {
   top: 0;
   bottom: 0;
   right: 0;
-  width: 62%;
-  padding: 6px clamp(4px, 1vw, 14px) 6px 0;
+  width: 65%;
+  padding: 4px clamp(8px, 1.5vw, 24px) 4px 0;
   background: transparent;
   display: flex;
   align-items: center;
