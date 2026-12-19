@@ -5,10 +5,11 @@ import { useRouter } from "next/navigation";
 import { StreetShell } from "@/components/StreetShell";
 import { useLearning } from "@/components/LearningProvider";
 import { EditorialStar, TrophyIcon } from "@/components/StreetIcons";
+import { OrnamentalSectionEdge } from "@/components/IndianPatterns";
 
 export default function ProfilePage() {
   const router = useRouter();
-  const { learner, saveLearner, progress, ready } = useLearning();
+  const { learner, saveLearner, progress, ready, resetAll } = useLearning();
 
   const [activeTab, setActiveTab] = useState<
     "personal" | "security" | "notifications" | "subscription"
@@ -85,15 +86,9 @@ export default function ProfilePage() {
             }}
           >
             <div>
-              <span
-                className="ls-ed-kicker"
-                style={{ color: "rgba(255, 248, 220, 0.9)", marginBottom: 8 }}
-              >
-                <EditorialStar size={11} /> NEIGHBOURHOOD RESIDENT PASS
-              </span>
               <h1
                 className="ls-h1"
-                style={{ color: "var(--ls-cream)", marginTop: 6 }}
+                style={{ color: "var(--ls-cream)", marginTop: 0 }}
               >
                 Street Resident Profile
               </h1>
@@ -143,15 +138,48 @@ export default function ProfilePage() {
           </div>
         </section>
 
+        <OrnamentalSectionEdge
+          fill="var(--ls-royal)"
+          bg="var(--ls-cream)"
+        />
+
         <div
-          className="ls-container ls-editorial-split"
           style={{
-            display: "grid",
-            gridTemplateColumns: "250px 1fr",
-            gap: "clamp(24px, 4vw, 48px)",
-            alignItems: "start",
+            position: "relative",
+            overflow: "hidden",
+            paddingBottom: 24,
           }}
         >
+          {/* Subtle reduced-opacity Study Street illustration watermark */}
+          <img
+            src="/figma/assets/study-street-hero.png"
+            alt=""
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              right: "-4%",
+              top: "-20px",
+              width: "min(680px, 65vw)",
+              height: "auto",
+              opacity: 0.085,
+              mixBlendMode: "multiply",
+              pointerEvents: "none",
+              userSelect: "none",
+              zIndex: 0,
+            }}
+          />
+
+          <div
+            className="ls-container ls-editorial-split"
+            style={{
+              position: "relative",
+              zIndex: 1,
+              display: "grid",
+              gridTemplateColumns: "250px 1fr",
+              gap: "clamp(24px, 4vw, 48px)",
+              alignItems: "start",
+            }}
+          >
           {/* Left Navigation Column (Unboxed, Hairline Separated) */}
           <div
             style={{
@@ -445,7 +473,7 @@ export default function ProfilePage() {
               />
             </div>
 
-            <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "center" }}>
               <button
                 type="button"
                 onClick={() => router.push("/")}
@@ -454,8 +482,19 @@ export default function ProfilePage() {
               >
                 ↪ Sign Out to Welcome Screen
               </button>
+              <button
+                type="button"
+                onClick={() => {
+                  resetAll();
+                  router.push("/");
+                }}
+                className="ls-btn ls-btn-ghost ls-btn-sm"
+              >
+                Reset Revision Progress &amp; Start Fresh
+              </button>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </StreetShell>

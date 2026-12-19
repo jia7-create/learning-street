@@ -7,6 +7,7 @@ import { FigmaAiAuntyArt } from "@/components/FigmaArt";
 import { useLearning } from "@/components/LearningProvider";
 import { getSubjectsForClass } from "@/lib/curriculum";
 import { readStudySession, type SessionRoundRecord } from "@/lib/study-session";
+import { OrnamentalSectionEdge } from "@/components/IndianPatterns";
 import { ArrowRightIcon, ChatIcon, EditorialStar } from "@/components/StreetIcons";
 
 interface ChatMessage {
@@ -284,10 +285,11 @@ export default function AiScreenPage() {
         {/* ============================================================
             1. EDGE-TO-EDGE ROYAL BLUE AI AUNTY NEIGHBOURHOOD MENTOR SPREAD
             ============================================================ */}
-        <section
-          className="ls-band-royal-spread"
-          style={{ padding: "clamp(28px, 4vw, 48px) 0" }}
-        >
+        <div>
+          <section
+            className="ls-band-royal-spread"
+            style={{ padding: "clamp(28px, 4vw, 48px) 0" }}
+          >
           <div
             className="ls-container ls-hero-split"
             style={{
@@ -301,35 +303,26 @@ export default function AiScreenPage() {
             <div style={{ display: "flex", alignItems: "center", gap: 22, flexWrap: "wrap" }}>
               <div
                 style={{
-                  width: 146,
-                  height: 120,
+                  width: 152,
+                  height: 130,
                   borderRadius: "80px 80px 20px 20px",
                   backgroundColor: "var(--ls-cream)",
-                  padding: 8,
+                  padding: "20px 10px 6px",
+                  display: "flex",
+                  alignItems: "flex-end",
+                  justifyContent: "center",
+                  overflow: "hidden",
                   flexShrink: 0,
                 }}
               >
-                <FigmaAiAuntyArt />
+                <FigmaAiAuntyArt style={{ transform: "translateY(4px)" }} />
               </div>
               <div>
-                <span
-                  className="ls-ed-kicker"
-                  style={{ color: "#E6CFCB", marginBottom: 6 }}
-                >
-                  <EditorialStar size={11} /> NEIGHBOURHOOD MENTOR • CLASS{" "}
-                  {classLevel} •{" "}
-                  {board === "ICSE"
-                    ? classLevel >= 11
-                      ? "ISC (CISCE)"
-                      : "ICSE (CISCE)"
-                    : "CBSE (NCERT)"}
-                </span>
-
                 <h1
                   className="ls-h1"
                   style={{
                     color: "var(--ls-cream)",
-                    marginTop: 6,
+                    marginTop: 0,
                     marginBottom: 8,
                   }}
                 >
@@ -440,6 +433,8 @@ export default function AiScreenPage() {
             )}
           </div>
         </section>
+          <OrnamentalSectionEdge variant="scallop-stamp" />
+        </div>
 
         {/* ============================================================
             2. TWO-COLUMN CONVERSATION & UNBOXED DOUBT STARTERS ON CREAM
@@ -611,8 +606,7 @@ export default function AiScreenPage() {
             }}
           >
             <div>
-              <span className="ls-ed-kicker">ONE-CLICK DOUBT STARTERS</span>
-              <h2 className="ls-h2" style={{ marginTop: 4, fontSize: 24 }}>
+              <h2 className="ls-h2" style={{ marginTop: 0, fontSize: 24 }}>
                 What should AI Aunty explain?
               </h2>
             </div>
@@ -690,12 +684,6 @@ export default function AiScreenPage() {
             </div>
 
             <div>
-              <span
-                className="ls-ed-kicker"
-                style={{ fontSize: 10, marginBottom: 10, display: "block" }}
-              >
-                POPULAR TOPICS ON YOUR STREET
-              </span>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 14px" }}>
                 {allConcepts.slice(0, 8).map((c) => (
                   <button

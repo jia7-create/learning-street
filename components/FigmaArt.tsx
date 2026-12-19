@@ -10,30 +10,22 @@ import { SubjectIcon } from "@/components/StreetIcons";
 
 export type HouseVariant = "biology" | "maths" | "english" | "history";
 
-const HOUSE_CROP_CONFIG: Record<
-  HouseVariant,
-  {
-    /** viewBox into the 1200x1697 all-subjects-img-0.png illustration */
-    viewBox: string;
-    tint?: string;
-  }
-> = {
-  // Top blue/red roof house ("CHIM COIN")
+const HOUSE_ASSET_MAP: Record<HouseVariant, { src: string; alt: string }> = {
   biology: {
-    viewBox: "215 110 640 535",
+    src: "/illustrations/biology-house.svg",
+    alt: "Biology House — botanical conservatory and garden lab",
   },
-  // Middle orange roof house ("IKSHA STORE")
   maths: {
-    viewBox: "75 435 615 545",
+    src: "/illustrations/maths-house.svg",
+    alt: "Maths House — geometric workshop with abacus, ruler, and polyhedra",
   },
-  // Bottom blue/yellow house ("ALAMAN")
   english: {
-    viewBox: "560 675 520 475",
+    src: "/illustrations/english-house.svg",
+    alt: "English House — neighbourhood library cottage with bookshelves and reading bench",
   },
-  // Top house with a warm heritage filter for History
   history: {
-    viewBox: "215 110 640 535",
-    tint: "sepia(0.28) saturate(1.25) hue-rotate(-12deg)",
+    src: "/illustrations/history-house.svg",
+    alt: "History House — sandstone Indian heritage haveli museum with compass and globe",
   },
 };
 
@@ -55,150 +47,89 @@ export function FigmaHouseArt({
           ? "history"
           : "biology";
 
-  // Clean single-house viewBox (the standalone house in the Figma illustration)
-  // so only ONE house appears per card, with ONE minimal subject icon on its roof.
-  const singleHouseViewBox = "560 675 510 470";
-  const houseTint =
-    variant === "biology"
-      ? "hue-rotate(25deg) saturate(1.08)"
-      : variant === "maths"
-        ? "hue-rotate(-14deg) saturate(1.12)"
-        : variant === "history"
-          ? "sepia(0.28) saturate(1.2) hue-rotate(-10deg)"
-          : undefined;
+  const asset = HOUSE_ASSET_MAP[variant];
 
   return (
-    <svg
-      viewBox={singleHouseViewBox}
-      className={className}
+    <div
+      className={`ls-house-art-wrap ls-house-variant-${variant} ${className}`.trim()}
       style={{
+        position: "relative",
         width: "100%",
         height: "100%",
-        display: "block",
-        overflow: "hidden",
         ...style,
       }}
-      aria-label={`${subjectId} house illustration`}
     >
-      <defs>
-        <clipPath id={`house-clip-${variant}`}>
-          <rect x="560" y="675" width="510" height="470" rx="24" />
-        </clipPath>
-        <filter id={`drop-${variant}`} x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#0d0e11" floodOpacity="0.14" />
-        </filter>
-      </defs>
+      <img
+        src={asset.src}
+        alt={asset.alt}
+        className="ls-house-art"
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "contain",
+          display: "block",
+        }}
+      />
 
-      <g clipPath={`url(#house-clip-${variant})`}>
-        {/* Single Figma Isometric House */}
-        <image
-          href="/figma/assets/all-subjects-img-0.png"
-          width="1200"
-          height="1697"
-          style={{ filter: houseTint, mixBlendMode: "multiply" }}
-        />
+      {/* Whisper-subtle atmospheric signs of life & warm hover window glow */}
+      <svg
+        viewBox="0 0 240 200"
+        aria-hidden="true"
+        className="ls-house-life-svg"
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          pointerEvents: "none",
+          overflow: "visible",
+        }}
+      >
+        {/* Soft warm interior window glow on hover */}
+        <g className="ls-house-window-glow">
+          <ellipse cx="105" cy="96" rx="18" ry="14" fill="rgba(255, 212, 118, 0.28)" />
+          <ellipse cx="142" cy="96" rx="18" ry="14" fill="rgba(255, 212, 118, 0.24)" />
+        </g>
 
-        {/* ONE Clean Minimal Subject SVG Icon Integrated on the House Roof */}
         {variant === "biology" && (
-          <g transform="translate(725, 690)" filter={`url(#drop-${variant})`}>
-            <circle cx="38" cy="38" r="34" fill="#ecfdf5" stroke="#15803d" strokeWidth="3.5" />
-            <path
-              d="M38 58 V30 M38 34 C38 20 50 14 60 14 C60 26 50 34 38 34 Z M38 42 C38 28 26 22 16 22 C16 34 26 42 38 42 Z"
-              fill="#4ade80"
-              stroke="#14532d"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+          <g>
+            {/* Delicate drifting botanical butterfly above the conservatory */}
+            <g className="ls-house-drift" style={{ animationDelay: "-1.2s" }}>
+              <ellipse cx="158" cy="64" rx="3.1" ry="2.0" fill="#D8B06A" stroke="#3A2A22" strokeWidth="0.85" />
+              <ellipse cx="163" cy="63.5" rx="3.1" ry="2.0" fill="#D8B06A" stroke="#3A2A22" strokeWidth="0.85" />
+            </g>
           </g>
         )}
 
         {variant === "maths" && (
-          <g transform="translate(710, 692)" filter={`url(#drop-${variant})`}>
-            <rect
-              x="0"
-              y="0"
-              width="116"
-              height="52"
-              rx="16"
-              fill="#fff7ed"
-              stroke="#c2410c"
-              strokeWidth="3.5"
-            />
-            {/* Plus (+) */}
-            <path
-              d="M28 16 V36 M18 26 H38"
-              stroke="#ea580c"
-              strokeWidth="5"
-              strokeLinecap="round"
-            />
-            {/* Minus (−) */}
-            <path
-              d="M52 26 H68"
-              stroke="#2563eb"
-              strokeWidth="5"
-              strokeLinecap="round"
-            />
-            {/* Multiply (×) */}
-            <path
-              d="M84 18 L100 34 M100 18 L84 34"
-              stroke="#16a34a"
-              strokeWidth="5"
-              strokeLinecap="round"
-            />
+          <g>
+            {/* Subtle hand-lettered math symbols drifting softly from the workshop */}
+            <text className="ls-house-float-a" x="92" y="54" fontSize="9.5" fontWeight="700" fill="#4C7382" opacity="0.82" style={{ animationDelay: "-0.3s" }}>+ π</text>
+            <text className="ls-house-float-b" x="150" y="50" fontSize="9" fontWeight="700" fill="#B27A42" opacity="0.82" style={{ animationDelay: "-1.8s" }}>△ ÷</text>
           </g>
         )}
 
         {variant === "english" && (
-          <g transform="translate(712, 692)" filter={`url(#drop-${variant})`}>
-            <rect
-              x="0"
-              y="0"
-              width="112"
-              height="52"
-              rx="16"
-              fill="#fdf2f8"
-              stroke="#9d174d"
-              strokeWidth="3.5"
-            />
-            <text
-              x="16"
-              y="40"
-              fontFamily="Georgia, serif"
-              fontSize="40"
-              fontWeight="900"
-              fill="#be185d"
-            >
-              “ ”
-            </text>
-            <text
-              x="68"
-              y="38"
-              fontFamily="'DM Sans', sans-serif"
-              fontSize="30"
-              fontWeight="800"
-              fill="#1d4ed8"
-            >
-              ?!
-            </text>
+          <g>
+            {/* Subtle drifting storybook letters & occasional parchment whisper */}
+            <text className="ls-house-float-a" x="92" y="54" fontSize="9.5" fontWeight="700" fill="#765238" opacity="0.82" style={{ animationDelay: "-0.8s" }}>A b</text>
+            <g className="ls-house-bubble" transform="translate(154, 48)" style={{ animationDelay: "-2.1s" }}>
+              <rect x="-15" y="-8.5" width="30" height="14" rx="7" fill="#FBF5E6" stroke="#3A2A22" strokeWidth="1" />
+              <text x="0" y="1.5" textAnchor="middle" fontSize="7" fontWeight="800" fill="#5A3E2B">Once…</text>
+            </g>
           </g>
         )}
 
         {variant === "history" && (
-          <g transform="translate(725, 690)" filter={`url(#drop-${variant})`}>
-            <circle cx="38" cy="38" r="34" fill="#fffbeb" stroke="#92400e" strokeWidth="3.5" />
-            <polygon
-              points="38,12 44,32 64,38 44,44 38,64 32,44 12,38 32,32"
-              fill="#f59e0b"
-              stroke="#78350f"
-              strokeWidth="2.5"
-              strokeLinejoin="round"
-            />
-            <circle cx="38" cy="38" r="5" fill="#fffbeb" stroke="#78350f" strokeWidth="2.5" />
+          <g>
+            {/* Gentle warm diya / courtyard lamp shimmer */}
+            <g transform="translate(96, 128)">
+              <ellipse className="ls-house-torch" cx="0" cy="0" rx="3.5" ry="4.5" fill="rgba(232, 166, 74, 0.45)" style={{ transformOrigin: "0px 0px", animationDelay: "-1.4s" }} />
+            </g>
           </g>
         )}
-      </g>
-    </svg>
+      </svg>
+    </div>
   );
 }
 
@@ -469,14 +400,35 @@ export function StreetResidentSvg({
  * Stage 2, 3 & 4: Enriched with Living Neighbourhood Environmental Animations,
  * Ambient Human Residents, and the 9-Step Saboothree / Hopscotch Sequence
  */
+export type StreetHotspot = {
+  id: string;
+  href: string;
+  label: string;
+  sub: string;
+  points: string;
+  labelX: number;
+  labelY: number;
+  targetX?: number;
+  targetY?: number;
+  anchor?: "start" | "middle" | "end";
+  accent?: string;
+  cue?: string;
+};
+
 export function FigmaStreetScene({
   className = "",
   style,
   viewBox = "55 55 1090 1560",
+  heroCrop = false,
+  hotspots,
+  onNavigate,
 }: {
   className?: string;
   style?: React.CSSProperties;
   viewBox?: string;
+  heroCrop?: boolean;
+  hotspots?: StreetHotspot[];
+  onNavigate?: (href: string, cue?: string) => void;
 }) {
   const [paused, setPaused] = React.useState(false);
   const [residentGreeting, setResidentGreeting] = React.useState<{
@@ -779,11 +731,11 @@ export function FigmaStreetScene({
         </radialGradient>
       </defs>
 
-      {/* LAYER 1: Original Isometric Learning Street Base Artwork (transparent over Warm Cream) */}
+      {/* LAYER 1: Original Isometric Learning Street Base Artwork (transparent over Warm Ivory) */}
       <image
-        href="/figma/assets/ai-screen-img-0.png"
+        href={heroCrop ? "/figma/assets/study-street-hero.png" : "/figma/assets/ai-screen-img-0.png"}
         width="1200"
-        height="1697"
+        height={heroCrop ? "1272" : "1697"}
         style={{ mixBlendMode: "multiply" }}
       />
 
@@ -1268,6 +1220,74 @@ export function FigmaStreetScene({
           </text>
         </g>
       )}
+      {/* Direct clickable house & AI Aunty illustrations with thin editorial leader lines */}
+      {hotspots?.map((h) => {
+        const anchor = h.anchor || "start";
+        const lineStartX =
+          anchor === "end" ? h.labelX - 6 : anchor === "start" ? h.labelX + 13 : h.labelX;
+        const lineStartY = anchor === "middle" ? h.labelY + 30 : h.labelY + 8;
+        return (
+          <a
+            key={h.id}
+            href={h.href}
+            className="ls-svg-hotspot"
+            aria-label={`${h.label} — ${h.sub}`}
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate(h.href, h.cue);
+              }
+            }}
+          >
+            <title>{`${h.label} (${h.sub})`}</title>
+            <polygon className="ls-svg-hotspot-poly" points={h.points} />
+            {h.targetX !== undefined && h.targetY !== undefined && (
+              <g style={{ pointerEvents: "none" }}>
+                <line
+                  x1={lineStartX}
+                  y1={lineStartY}
+                  x2={h.targetX}
+                  y2={h.targetY}
+                  stroke="#164B83"
+                  strokeOpacity="0.48"
+                  strokeWidth="1.6"
+                  strokeDasharray="3 3"
+                />
+                <circle
+                  cx={h.targetX}
+                  cy={h.targetY}
+                  r="4.2"
+                  fill={h.accent || "#B98B55"}
+                  stroke="#FAF8F2"
+                  strokeWidth="1.5"
+                />
+              </g>
+            )}
+            <g transform={`translate(${h.labelX} ${h.labelY})`} style={{ pointerEvents: "none" }}>
+              {anchor === "start" && (
+                <circle cx="0" cy="-7" r="5" fill={h.accent || "#B98B55"} stroke="#252D35" strokeWidth="1.2" />
+              )}
+              <text
+                className="ls-svg-hotspot-title"
+                x={anchor === "start" ? 13 : 0}
+                y="0"
+                textAnchor={anchor}
+              >
+                {h.label}
+              </text>
+              <text
+                className="ls-svg-hotspot-sub"
+                x={anchor === "start" ? 13 : 0}
+                y="22"
+                textAnchor={anchor}
+              >
+                {h.sub}
+              </text>
+            </g>
+          </a>
+        );
+      })}
+
     </svg>
   );
 }
@@ -1284,7 +1304,7 @@ export function FigmaSnakeLadderArt({
 }) {
   return (
     <svg
-      viewBox="585 435 505 320"
+      viewBox="560 420 530 345"
       className={className}
       style={{ width: "100%", height: "100%", display: "block", ...style }}
       aria-label="Snake and Ladder street board"
@@ -1382,6 +1402,29 @@ export function FigmaSchoolBusArt({
 /**
  * Dedicated Figma visual illustration for each of the 5 Learning Street games
  */
+const GAME_ASSET_MAP: Record<string, { src: string; alt: string }> = {
+  "catch-catch": {
+    src: "/illustrations/game-catch-catch.svg",
+    alt: "Children playing Catch Catch chasing game on Study Street",
+  },
+  "cops-robbers": {
+    src: "/illustrations/game-cops-and-robbers.svg",
+    alt: "Children playing Cops & Robbers around a street corner",
+  },
+  "simon-says": {
+    src: "/illustrations/game-simon-says.svg",
+    alt: "Children listening and acting out Simon Says instructions",
+  },
+  king: {
+    src: "/illustrations/game-king.svg",
+    alt: "Child stepping along stone path toward the King crown throne",
+  },
+  "hide-seek": {
+    src: "/illustrations/game-hide-and-seek.svg",
+    alt: "Children hiding behind trees, walls, and school bus in Hide & Seek",
+  },
+};
+
 export function FigmaGameArt({
   gameSlug,
   className = "",
@@ -1391,104 +1434,31 @@ export function FigmaGameArt({
   className?: string;
   style?: React.CSSProperties;
 }) {
-  if (gameSlug === "catch-catch") {
-    return (
-      <svg
-        viewBox="15 15 360 275"
-        className={className}
-        style={{ width: "100%", height: "100%", display: "block", ...style }}
-        aria-label="Catch Catch isometric runners illustration"
-      >
-        <image
-          href="/figma/assets/desktop-19-img-0.png"
-          width="626"
-          height="469"
-          style={{ mixBlendMode: "multiply" }}
-        />
-      </svg>
-    );
-  }
-
-  if (gameSlug === "cops-robbers") {
-    return (
-      <svg
-        viewBox="30 25 920 455"
-        className={className}
-        style={{ width: "100%", height: "100%", display: "block", ...style }}
-        aria-label="Cops and Robbers street chase illustration"
-      >
-        <image
-          href="/figma/assets/simon-says-2-img-2.png"
-          width="980"
-          height="980"
-          style={{ mixBlendMode: "multiply" }}
-        />
-      </svg>
-    );
-  }
-
-  if (gameSlug === "simon-says") {
-    return (
-      <svg
-        viewBox="45 330 675 315"
-        className={className}
-        style={{ width: "100%", height: "100%", display: "block", ...style }}
-        aria-label="Simon Says street action illustration"
-      >
-        <image
-          href="/figma/assets/simon-says-2-img-1.png"
-          width="762"
-          height="980"
-          style={{ mixBlendMode: "multiply" }}
-        />
-      </svg>
-    );
-  }
-
-  if (gameSlug === "king") {
-    return (
-      <svg
-        viewBox="260 285 355 175"
-        className={className}
-        style={{ width: "100%", height: "100%", display: "block", ...style }}
-        aria-label="King street pedestal and champion illustration"
-      >
-        <image
-          href="/figma/assets/desktop-19-img-0.png"
-          width="626"
-          height="469"
-          style={{ mixBlendMode: "multiply" }}
-        />
-      </svg>
-    );
-  }
-
-  // hide-seek (default)
+  const asset = GAME_ASSET_MAP[gameSlug] || GAME_ASSET_MAP["hide-seek"];
   return (
-    <svg
-      viewBox="140 990 880 510"
-      className={className}
-      style={{ width: "100%", height: "100%", display: "block", ...style }}
-      aria-label="Hide and Seek street hiding spots illustration"
-    >
-      <image
-        href="/figma/assets/ai-screen-img-0.png"
-        width="1200"
-        height="1697"
-        style={{ mixBlendMode: "multiply" }}
-      />
-    </svg>
+    <img
+      src={asset.src}
+      alt={asset.alt}
+      className={`ls-game-art ${className}`.trim()}
+      style={{
+        width: "100%",
+        height: "100%",
+        objectFit: "contain",
+        display: "block",
+        ...style,
+      }}
+    />
   );
 }
 
 /**
- * Individual isometric runner sprite cropped from /figma/assets/desktop-19-img-0.png
+ * Lineless Image-2 flat-gouache Indian editorial schoolchild runner sprites (zero dark comic outlines).
  */
-const RUNNER_VIEWBOXES = [
-  "205 15 95 130", // Runner A: sprinting right (orange vest)
-  "265 150 95 135", // Runner B: sprinting right (blue hair)
-  "85 150 95 135", // Runner C: sprinting left/right stride
-  "365 315 85 140", // Runner D: marathon runner
+const RUNNER_LOOKS = [
+  { skin: "#C6885E", skinShade: "#B3744C", hair: "#1A1B20", top: "#F4EFE4", dots: true, bottom: "#283558", bag: "#E46C4A", braid: false, skirt: false },
+  { skin: "#B67850", skinShade: "#A2653F", hair: "#1A1B20", top: "#E86C4A", dots: false, bottom: "#283558", bag: "#DF9A3E", braid: true, skirt: true },
+  { skin: "#CA8E64", skinShade: "#B67A52", hair: "#1A1B20", top: "#283558", dots: false, bottom: "#DF9A3E", bag: "#5B8056", braid: false, skirt: false },
+  { skin: "#9E6240", skinShade: "#8B5232", hair: "#1A1B20", top: "#F4EFE4", dots: true, bottom: "#E86C4A", bag: "#283558", braid: true, skirt: true },
 ];
 
 export function FigmaRunnerSprite({
@@ -1498,32 +1468,77 @@ export function FigmaRunnerSprite({
   index?: number;
   style?: React.CSSProperties;
 }) {
-  const vb = RUNNER_VIEWBOXES[index % RUNNER_VIEWBOXES.length];
+  const l = RUNNER_LOOKS[index % RUNNER_LOOKS.length];
   return (
     <svg
-      viewBox={vb}
+      viewBox="0 0 80 110"
       style={{ width: "100%", height: "100%", display: "block", ...style }}
       aria-hidden="true"
+      fill="none"
     >
-      <image
-        href="/figma/assets/desktop-19-img-0.png"
-        width="626"
-        height="469"
-      />
+      {/* Subtle motion breeze lines & soft ground shadow */}
+      <path d="M5 56h12M2 68h14" stroke="rgba(40, 53, 88, 0.24)" strokeWidth="1.6" strokeLinecap="round" />
+      <ellipse cx="43" cy="104" rx="20" ry="3.4" fill="rgba(58, 42, 30, 0.18)" />
+
+      {/* Back arm & back leg (lineless flat-gouache shaded skin) */}
+      <path d="M35 45 L21 57 L16 68" stroke={l.skinShade} strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M40 68 L28 84 L16 88" stroke={l.skinShade} strokeWidth="5.8" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx="14.5" cy="89" rx="4.2" ry="2.2" transform="rotate(-18 14.5 89)" fill="#6C432B" />
+
+      {/* Front leg */}
+      <path d="M45 68 L57 82 L61 98" stroke={l.skin} strokeWidth="5.8" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx="63" cy="99.5" rx="4.5" ry="2.2" fill="#6C432B" />
+
+      {/* Lineless shorts or pinstriped pleated skirt */}
+      {l.skirt ? (
+        <g>
+          <path d="M28 62 L51 62 L56 79 L23 79 Z" fill={l.bottom} />
+          <path d="M33 63 L30 78 M39 63 L39 78 M45 63 L48 78" stroke="rgba(244, 239, 228, 0.34)" strokeWidth="0.9" />
+        </g>
+      ) : (
+        <path d="M29 62 L50 62 L54 78 L44 78 L41 71 L36 78 L26 78 Z" fill={l.bottom} />
+      )}
+
+      {/* Bouncing school satchel */}
+      <rect x="17" y="42" width="13" height="20" rx="4" transform="rotate(11 23 52)" fill={l.bag} />
+
+      {/* Lineless cotton kurta / shirt torso */}
+      <path d="M29 38 C32 36 46 36 49 39 L51 64 L27 64 Z" fill={l.top} />
+      {l.dots && (
+        <g fill="#283558" opacity="0.72">
+          <circle cx="34" cy="44" r="1.1" />
+          <circle cx="42" cy="44" r="1.1" />
+          <circle cx="38" cy="50" r="1.1" />
+          <circle cx="45" cy="51" r="1.1" />
+          <circle cx="33" cy="56" r="1.1" />
+          <circle cx="41" cy="57" r="1.1" />
+        </g>
+      )}
+
+      {/* Front reaching arm */}
+      <path d="M47 43 L62 36 L68 40" stroke={l.skin} strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* Jet-black flying braid with coral ribbon */}
+      {l.braid && (
+        <g>
+          <path d="M38 26 C30 29 24 35 21 42 C24 43 29 38 39 30 Z" fill={l.hair} />
+          <circle cx="21.5" cy="41.5" r="2.2" fill="#E86C4A" />
+        </g>
+      )}
+
+      {/* Natural-proportioned lineless head & minimalist Image-2 expression */}
+      <rect x="41.5" y="32" width="5" height="6" rx="2" fill={l.skinShade} />
+      <ellipse cx="45.5" cy="24.5" rx="8.8" ry="9.6" fill={l.skin} />
+      <path d="M36.5 24 C36.5 14 45 12 52 16.5 C54 18 54.8 20.5 54.5 23 C50 18.5 43 18.5 36.5 24 Z" fill={l.hair} />
+      <path d="M47.8 23.8 Q49.8 22.4 51.6 23.8" stroke="#1E1B1C" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M48.2 28.8 Q50.6 30.4 52.6 28.8" stroke="#8C3D32" strokeWidth="1.3" strokeLinecap="round" />
     </svg>
   );
 }
 
 /**
- * Individual isometric scooter/bike/skateboard suspect sprite cropped from /figma/assets/simon-says-2-img-2.png
+ * Lineless Image-2 flat-gouache Indian schoolchild pedalling a street bicycle.
  */
-const SUSPECT_VIEWBOXES = [
-  "525 35 200 220", // Red scooter rider
-  "555 265 165 215", // Skateboarder
-  "535 500 195 220", // Yellow bicycle rider
-  "790 35 160 220", // Kick scooter rider
-];
-
 export function FigmaSuspectSprite({
   index = 0,
   style,
@@ -1531,18 +1546,473 @@ export function FigmaSuspectSprite({
   index?: number;
   style?: React.CSSProperties;
 }) {
-  const vb = SUSPECT_VIEWBOXES[index % SUSPECT_VIEWBOXES.length];
+  const l = RUNNER_LOOKS[(index + 1) % RUNNER_LOOKS.length];
   return (
     <svg
-      viewBox={vb}
+      viewBox="0 0 120 100"
       style={{ width: "100%", height: "100%", display: "block", ...style }}
       aria-hidden="true"
+      fill="none"
     >
-      <image
-        href="/figma/assets/simon-says-2-img-2.png"
-        width="980"
-        height="980"
-      />
+      <ellipse cx="62" cy="95" rx="46" ry="3.5" fill="rgba(58, 42, 30, 0.16)" />
+      {/* Clean flat-gouache street bicycle */}
+      <circle cx="30" cy="74" r="19" stroke="#283558" strokeWidth="3" />
+      <circle cx="94" cy="74" r="19" stroke="#283558" strokeWidth="3" />
+      <circle cx="30" cy="74" r="15.5" stroke="rgba(40, 53, 88, 0.22)" strokeWidth="1" strokeDasharray="3 3" />
+      <circle cx="94" cy="74" r="15.5" stroke="rgba(40, 53, 88, 0.22)" strokeWidth="1" strokeDasharray="3 3" />
+      <path d="M30 74 L54 74 L74 50 L42 50 L30 74 M74 50 L94 74 M74 50 L80 38 L91 38" stroke="#E86C4A" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="36" y="44.5" width="13" height="4" rx="2" fill="#283558" />
+
+      {/* Rider leg, torso, satchel & reaching arm (lineless flat-gouache) */}
+      <path d="M49 52 L57 63 L52 74" stroke={l.skin} strokeWidth="5.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M44 46 L59 46 L62 58 L43 58 Z" fill={l.bottom} />
+      <rect x="34" y="25" width="12" height="19" rx="4" transform="rotate(14 40 34)" fill={l.bag} />
+      <path d="M45 22 C48 20 59 21 61 24 L59 48 L42 47 Z" transform="rotate(10 52 35)" fill={l.top} />
+      <path d="M60 28 L82 37" stroke={l.skin} strokeWidth="4.8" strokeLinecap="round" />
+
+      {/* Natural-proportioned head & minimalist Image-2 expression */}
+      <ellipse cx="63" cy="13.5" rx="8" ry="8.8" fill={l.skin} />
+      <path d="M55 13 C55 4.5 63 3 69.5 7 C71 8.5 71.5 10.5 71 12.5 C67 8.5 60.5 8.5 55 13 Z" fill={l.hair} />
+      <path d="M65 13 Q66.8 11.8 68.5 13" stroke="#1E1B1C" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M65.2 17.4 Q67.2 18.8 69 17.4" stroke="#8C3D32" strokeWidth="1.2" strokeLinecap="round" />
     </svg>
+  );
+}
+
+/**
+ * Storybook-illustrated 3-player Saa-Boo-Three street circle scene.
+ * Uses the exact same hand-inked isometric paving & character sprites as Catch Catch & Simon Says,
+ * with articulated tossing arms, speech bubbles, and group-split hops.
+ */
+export function SaaBooThreeHandsArt({
+  step = 0,
+  flipping = false,
+  chant = null,
+  palms = ["up", "down", "up"],
+  oddIdx = null,
+}: {
+  step?: number;
+  flipping?: boolean;
+  chant?: string | null;
+  palms?: ("up" | "down")[];
+  oddIdx?: number | null;
+}) {
+  // Smooth, coordinated isometric arm toss angles anchored cleanly inside each child's sleeve
+  const getArmAngle = (kidIndex: number) => {
+    // 0: down at side; negative = swing up toward center-right (Kid 0); positive = swing up toward center-left (Kid 1 & 2)
+    if (kidIndex === 0) {
+      if (step === 1) return -86; // "Saa..." lift up
+      if (step === 2) return -22; // "Boo..." beat dip
+      if (step === 3 || step === 4) return -64; // "Three!" extended flat toss into circle
+      return -10; // relaxed idle
+    }
+    if (kidIndex === 1) {
+      if (step === 1) return 68;
+      if (step === 2) return 14;
+      if (step === 3 || step === 4) return 48;
+      return 8;
+    }
+    if (step === 1) return 86;
+    if (step === 2) return 22;
+    if (step === 3 || step === 4) return 64;
+    return 10;
+  };
+
+  const getBodyDip = (kidIndex: number) => {
+    if (step === 1) return -3; // upward anticipation
+    if (step === 2) return 3.5; // beat dip
+    if (step === 3) return -1.5; // toss snap
+    if (step === 4 && oddIdx === kidIndex) return -10; // "You're it!" bounce
+    return 0;
+  };
+
+  const getSplitOffset = (kidIndex: number) => {
+    if (step === 1 || step === 2 || step === 3) {
+      return kidIndex === 0 ? 6 : kidIndex === 2 ? -6 : 0;
+    }
+    if (step === 4) {
+      return palms[kidIndex] === "up" ? -14 : 14;
+    }
+    return 0;
+  };
+
+  const kid0FlipUp = step >= 3 ? palms[0] === "up" : true;
+  const kid1FlipUp = step >= 3 ? palms[1] === "up" : false;
+  const kid2FlipUp = step >= 3 ? palms[2] === "up" : true;
+
+  return (
+    <div
+      role="img"
+      aria-label="Three isometric Indian schoolchildren in flat-gouache watercolour style chanting and tossing hands in Saa-Boo-Three"
+      className={`ls-sbt-scene ${flipping ? "is-chanting" : "is-idle"}`}
+      style={{
+        position: "relative",
+        width: 288,
+        height: 214,
+        userSelect: "none",
+      }}
+    >
+      <svg
+        viewBox="0 0 320 238"
+        style={{ width: "100%", height: "100%", display: "block", overflow: "visible" }}
+      >
+        <defs>
+          {/* Subtle tactile watercolour paper grain + soft wash gradients */}
+          <filter id="sbt-wc-grain" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="11" result="noise" />
+            <feColorMatrix
+              type="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.085 0"
+              in="noise"
+              result="softNoise"
+            />
+            <feComposite in="softNoise" in2="SourceAlpha" operator="in" result="clippedNoise" />
+            <feBlend in="SourceGraphic" in2="clippedNoise" mode="multiply" />
+          </filter>
+
+          <pattern id="sbt-polka" width="7" height="7" patternUnits="userSpaceOnUse">
+            <rect width="7" height="7" fill="#F4EFE3" />
+            <circle cx="2" cy="2" r="0.85" fill="#283558" opacity="0.72" />
+            <circle cx="5.5" cy="5.5" r="0.85" fill="#283558" opacity="0.72" />
+          </pattern>
+
+          <pattern id="sbt-pinstripe" width="5" height="5" patternUnits="userSpaceOnUse">
+            <rect width="5" height="5" fill="#283558" />
+            <line x1="2.5" y1="0" x2="2.5" y2="5" stroke="#4D6192" strokeWidth="1" opacity="0.55" />
+          </pattern>
+
+          <linearGradient id="sbt-tile-top" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#F5EEDC" />
+            <stop offset="65%" stopColor="#EDE1C7" />
+            <stop offset="100%" stopColor="#E4D4B4" />
+          </linearGradient>
+        </defs>
+
+        {/* ============================================================
+            1. LINELESS 3D ISOMETRIC SANDSTONE COURTYARD & CHALK CIRCLE
+            ============================================================ */}
+        <g filter="url(#sbt-wc-grain)">
+          {/* Soft ambient ground shadow under paving */}
+          <polygon points="160,118 292,184 160,236 28,184" fill="rgba(78, 56, 36, 0.08)" />
+
+          {/* 3x3 Carved Isometric Sandstone Slabs (grid u,v in 0..2) */}
+          {[
+            [0, 0], [1, 0], [0, 1],
+            [2, 0], [1, 1], [0, 2],
+            [2, 1], [1, 2], [2, 2],
+          ].map(([u, v]) => {
+            const ox = 160 + (u - v) * 41;
+            const oy = 114 + (u + v) * 20.5;
+            const topPts = `${ox},${oy + 2} ${ox + 38},${oy + 21} ${ox},${oy + 40} ${ox - 38},${oy + 21}`;
+            const leftPts = `${ox - 38},${oy + 21} ${ox},${oy + 40} ${ox},${oy + 46} ${ox - 38},${oy + 27}`;
+            const rightPts = `${ox},${oy + 40} ${ox + 38},${oy + 21} ${ox + 38},${oy + 27} ${ox},${oy + 46}`;
+            const altTint = (u + v) % 2 === 0 ? "url(#sbt-tile-top)" : "#EFE3C9";
+            return (
+              <g key={`${u}-${v}`}>
+                <polygon points={leftPts} fill="#D5C29E" />
+                <polygon points={rightPts} fill="#C2AD87" />
+                <polygon points={topPts} fill={altTint} />
+              </g>
+            );
+          })}
+
+          {/* Subtle watercolour pigment blotches on sandstone */}
+          <ellipse cx="132" cy="166" rx="28" ry="13" fill="rgba(210, 168, 112, 0.14)" />
+          <ellipse cx="195" cy="176" rx="24" ry="11" fill="rgba(182, 140, 96, 0.11)" />
+
+          {/* Hand-chalked Terracotta & Cream Playground Circle */}
+          <ellipse
+            cx="160"
+            cy="174"
+            rx="54"
+            ry="27"
+            fill="none"
+            stroke="rgba(252, 248, 238, 0.78)"
+            strokeWidth="4.5"
+            strokeDasharray="10 4"
+          />
+          <ellipse
+            cx="160"
+            cy="174"
+            rx="49"
+            ry="24.5"
+            fill="none"
+            stroke="#D76A4B"
+            strokeWidth="2.6"
+            strokeDasharray="14 5"
+            opacity="0.88"
+          />
+          {[0, 60, 120, 180, 240, 300].map((deg) => {
+            const rad = (deg * Math.PI) / 180;
+            return (
+              <circle
+                key={deg}
+                cx={160 + Math.cos(rad) * 41}
+                cy={174 + Math.sin(rad) * 20.5}
+                r="2.2"
+                fill="#FDF9EE"
+                opacity="0.85"
+              />
+            );
+          })}
+
+          {/* Tiny Indian courtyard grass sprigs at stone seams */}
+          <path d="M120 198 Q117 190 114 193 M121 198 Q123 189 126 192" stroke="#64865B" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+          <path d="M204 156 Q202 149 199 151 M205 156 Q207 148 210 151" stroke="#64865B" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+        </g>
+
+        {/* ============================================================
+            2. CENTER CHILD — Girl in Coral Kurta & Indigo Hem (Back-Center)
+            ============================================================ */}
+        <g
+          className="ls-sbt-kid ls-sbt-kid-2"
+          style={{
+            transform: `translate(${getSplitOffset(1)}px, ${getBodyDip(1)}px)`,
+            transition: "transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1)",
+          }}
+        >
+          <g filter="url(#sbt-wc-grain)">
+            {/* Ground shadow */}
+            <ellipse cx="160" cy="147" rx="18" ry="5.5" fill="rgba(58, 42, 30, 0.20)" />
+
+            {/* Legs in ivory churidar + chappal sandals */}
+            <path d="M153.5 118 L152.5 143 L156.5 143 L157.5 118 Z" fill="#F2EBD9" />
+            <path d="M162.5 118 L163.5 143 L167.5 143 L166.5 118 Z" fill="#E7DEC9" />
+            {/* Feet + chappal straps */}
+            <ellipse cx="154.5" cy="144.5" rx="4.2" ry="2.2" fill="#8B5636" />
+            <ellipse cx="165.5" cy="144.5" rx="4.2" ry="2.2" fill="#8B5636" />
+            <path d="M152 143.8 Q154.5 142.2 157 143.8 M163 143.8 Q165.5 142.2 168 143.8" stroke="#D89844" strokeWidth="1.1" fill="none" />
+
+            {/* Resting Left Arm (viewer-left) */}
+            <path d="M148 73 L143 96 L145.5 112" stroke="#BE825A" strokeWidth="5" strokeLinecap="round" fill="none" />
+            <ellipse cx="145.5" cy="113.5" rx="2.6" ry="3.2" fill="#BE825A" />
+
+            {/* Coral-Vermilion Kurta with Contrasting Deep Indigo Hem (Image-2 style) */}
+            <path d="M150 67 C150 64.5 170 64.5 170 67 L174.5 118 L145.5 118 Z" fill="#EB6E48" />
+            <path d="M145.8 113.5 L174.2 113.5 L174.8 119.5 L145.2 119.5 Z" fill="#283558" />
+            {/* Subtle ivory kurta neckline slit */}
+            <path d="M157 65.5 L160 73 L163 65.5" fill="none" stroke="#F8F2E6" strokeWidth="1.4" strokeLinecap="round" />
+            {/* Left sleeve */}
+            <path d="M150 66.5 L143 85 L148.5 87 L151.5 72 Z" fill="#E36540" />
+
+            {/* Curly Jet-Black Hair with Coral-Marigold Flowers */}
+            <circle cx="151" cy="49" r="6" fill="#1A1B20" />
+            <circle cx="169" cy="49" r="6" fill="#1A1B20" />
+            <circle cx="149" cy="56" r="5" fill="#1A1B20" />
+            <circle cx="171" cy="56" r="5" fill="#1A1B20" />
+            <circle cx="151.5" cy="45.5" r="2.6" fill="#EB6E48" />
+            <circle cx="168.5" cy="45.5" r="2.6" fill="#EB6E48" />
+            <circle cx="151.5" cy="45.5" r="1.1" fill="#F2B954" />
+            <circle cx="168.5" cy="45.5" r="1.1" fill="#F2B954" />
+
+            {/* Neck & Natural 1:6 Head with Minimalist Editorial Expression */}
+            <rect x="157.8" y="60.5" width="4.4" height="6" rx="1.8" fill="#B47750" />
+            <ellipse cx="160" cy="53" rx="7.6" ry="8.8" fill="#C4885F" />
+            <path d="M152.2 52.5 C152 44.5 156.2 42.5 160 42.5 C163.8 42.5 168 44.5 167.8 52.5 C165.5 48.2 162.8 46.8 160 47.2 C157.2 46.8 154.5 48.2 152.2 52.5 Z" fill="#1A1B20" />
+            {/* Minimalist smiling eyes & warm terracotta smile */}
+            <path d="M155.5 52.6 Q157.1 51.3 158.6 52.6" stroke="#1B191B" strokeWidth="1.25" strokeLinecap="round" fill="none" />
+            <path d="M161.4 52.6 Q162.9 51.3 164.5 52.6" stroke="#1B191B" strokeWidth="1.25" strokeLinecap="round" fill="none" />
+            <path d="M157.6 57.2 Q160 58.9 162.4 57.2" stroke="#8C3D32" strokeWidth="1.2" strokeLinecap="round" fill="none" />
+
+            {/* Articulated Throwing Arm + Coral Sleeve Cuff (pivots smoothly from 170.5, 70) */}
+            <g
+              style={{
+                transformOrigin: "170.5px 70px",
+                transform: `rotate(${getArmAngle(1)}deg)`,
+                transition: "transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) 55ms",
+              }}
+            >
+              <circle cx="170.5" cy="70" r="3" fill="#C4885F" />
+              <path d="M170.5 70 L172 91 L170 107" stroke="#C4885F" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              {/* Coral 3/4 sleeve moving seamlessly at shoulder */}
+              <path d="M167.5 67 L173.5 67 L175.5 85 L168.5 86 Z" fill="#D95D3A" />
+              {/* Sculpted Hand (palm-up bright vs dorsal shaded) */}
+              <g transform={`translate(169.5, 108) scale(1, ${kid1FlipUp ? 1 : 0.92})`}>
+                <path
+                  d="M-3 0 C-3.5 -2 -1 -3.5 1.5 -3 L5.5 -2 C6.8 -1.5 6.8 0 5.5 0.5 L6.2 1.8 C6.8 2.8 5.5 3.6 4.2 3 L-1.5 3.2 C-2.8 3 -3.2 1.5 -3 0 Z"
+                  fill={kid1FlipUp ? "#E3B28C" : "#B0724B"}
+                />
+              </g>
+            </g>
+
+            {step === 4 && oddIdx === 1 && (
+              <g transform="translate(160, 28)">
+                <rect x="-28" y="-10" width="56" height="17" rx="8.5" fill="#EB6E48" />
+                <text x="0" y="1.5" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#FDFCF8">
+                  You&apos;re it!
+                </text>
+              </g>
+            )}
+          </g>
+        </g>
+
+        {/* ============================================================
+            3. LEFT CHILD — Boy in Polka-Dot Ivory Shirt & Indigo Shorts
+            ============================================================ */}
+        <g
+          className="ls-sbt-kid ls-sbt-kid-1"
+          style={{
+            transform: `translate(${getSplitOffset(0)}px, ${getBodyDip(0)}px)`,
+            transition: "transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1)",
+          }}
+        >
+          <g filter="url(#sbt-wc-grain)">
+            <ellipse cx="96" cy="176" rx="18" ry="5.5" fill="rgba(58, 42, 30, 0.22)" />
+
+            {/* Articulated Throwing Arm Behind Torso Rim (swings right into circle from 106, 97) */}
+            <g
+              style={{
+                transformOrigin: "106px 97px",
+                transform: `rotate(${getArmAngle(0)}deg)`,
+                transition: "transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) 0ms",
+              }}
+            >
+              <circle cx="106" cy="97" r="3.2" fill="#B87D55" />
+              <path d="M106 97 L107.5 117 L106.5 133" stroke="#C0845C" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              {/* Sculpted Hand (palm up light ivory-peach vs dorsal warm brown) */}
+              <g transform="translate(106.5, 134)">
+                <path
+                  d="M-3 -0.5 C-3.5 -2.5 -1 -3.8 2 -3.2 L6.8 -2.2 C8 -1.8 7.8 -0.2 6.4 0.4 L7.2 1.8 C7.8 2.8 6.4 3.6 4.8 3 L-1.5 3.2 C-2.8 3 -3.2 1.5 -3 -0.5 Z"
+                  fill={kid0FlipUp ? "#E4B48E" : "#B0734C"}
+                />
+                {kid0FlipUp && (
+                  <path d="M-0.5 0.2 Q2 1.4 4.2 0.2" stroke="#9C603E" strokeWidth="0.9" fill="none" />
+                )}
+              </g>
+            </g>
+
+            {/* Legs + Ivory Socks + Canvas Sneakers */}
+            <path d="M88.5 140 L87.5 166 L92 166 L93 140 Z" fill="#C48961" />
+            <path d="M98.5 140 L100 166 L104.5 166 L103 140 Z" fill="#B57A53" />
+            <rect x="87.2" y="162" width="5" height="7" rx="1" fill="#F2EBD9" />
+            <rect x="99.8" y="162" width="5" height="7" rx="1" fill="#E8DFCA" />
+            <ellipse cx="90.5" cy="171.5" rx="5.4" ry="2.8" fill="#8C7456" />
+            <ellipse cx="104" cy="172.5" rx="5.6" ry="2.8" fill="#7A6449" />
+            <path d="M86 172.5 Q90.5 174 95 172.5 M99 173.5 Q104 175 109 173.5" stroke="#F8F3E8" strokeWidth="1.3" fill="none" />
+
+            {/* Deep Indigo Shorts (Image-2 palette) */}
+            <path d="M85.5 123 L106.5 123 L108.5 142 L97.5 142 L95.5 133 L93.5 142 L83.5 142 Z" fill="#283558" />
+
+            {/* Crisp Polka-Dot Ivory Collared Shirt */}
+            <path d="M85 93 C88 90 104 90 107 93 L108.5 125 L83.5 125 Z" fill="url(#sbt-polka)" />
+            {/* Collar + slight shadow side */}
+            <path d="M91 91.5 L96 97 L101 91.5" fill="none" stroke="#283558" strokeWidth="1.3" opacity="0.55" />
+
+            {/* Outer Left Arm resting naturally */}
+            <path d="M85 94 L79 114 L81.5 132" stroke="#C48961" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            <path d="M84.5 92 L78 108 L84.5 110 L87 96 Z" fill="url(#sbt-polka)" />
+            <ellipse cx="81.5" cy="133.5" rx="2.6" ry="3.2" fill="#C48961" />
+
+            {/* Neck & 3/4 Right-Facing Head */}
+            <rect x="93" y="85.5" width="4.5" height="6" rx="1.8" fill="#B57A53" />
+            <ellipse cx="96" cy="77.5" rx="7.8" ry="8.8" fill="#C48961" />
+            {/* Jet-black tousled crop */}
+            <path d="M87.8 77.5 C86.5 68 93 64.5 99.5 66.5 C104 68 105.5 72.5 103.8 76.5 C100.5 72.5 94 72 87.8 77.5 Z" fill="#1A1B20" />
+            {/* Minimalist Image-2 profile features */}
+            <path d="M97 76.8 Q98.6 75.5 100.2 76.8" stroke="#1B191B" strokeWidth="1.25" strokeLinecap="round" fill="none" />
+            <path d="M97.2 81.5 Q99.6 83 101.6 81.4" stroke="#8C3D32" strokeWidth="1.2" strokeLinecap="round" fill="none" />
+
+            {step === 4 && oddIdx === 0 && (
+              <g transform="translate(96, 54)">
+                <rect x="-28" y="-10" width="56" height="17" rx="8.5" fill="#EB6E48" />
+                <text x="0" y="1.5" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#FDFCF8">
+                  You&apos;re it!
+                </text>
+              </g>
+            )}
+          </g>
+        </g>
+
+        {/* ============================================================
+            4. RIGHT CHILD — Boy in Indigo Pinstripe Shirt & Ochre Shorts
+            ============================================================ */}
+        <g
+          className="ls-sbt-kid ls-sbt-kid-3"
+          style={{
+            transform: `translate(${getSplitOffset(2)}px, ${getBodyDip(2)}px)`,
+            transition: "transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1)",
+          }}
+        >
+          <g filter="url(#sbt-wc-grain)">
+            <ellipse cx="224" cy="176" rx="18" ry="5.5" fill="rgba(58, 42, 30, 0.22)" />
+
+            {/* Articulated Throwing Arm Behind Torso Rim (swings left into circle from 214, 97) */}
+            <g
+              style={{
+                transformOrigin: "214px 97px",
+                transform: `rotate(${getArmAngle(2)}deg)`,
+                transition: "transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) 110ms",
+              }}
+            >
+              <circle cx="214" cy="97" r="3.2" fill="#BE845A" />
+              <path d="M214 97 L212.5 117 L213.5 133" stroke="#C68D62" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              <g transform="translate(213.5, 134) scale(-1, 1)">
+                <path
+                  d="M-3 -0.5 C-3.5 -2.5 -1 -3.8 2 -3.2 L6.8 -2.2 C8 -1.8 7.8 -0.2 6.4 0.4 L7.2 1.8 C7.8 2.8 6.4 3.6 4.8 3 L-1.5 3.2 C-2.8 3 -3.2 1.5 -3 -0.5 Z"
+                  fill={kid2FlipUp ? "#E7B992" : "#B57950"}
+                />
+                {kid2FlipUp && (
+                  <path d="M-0.5 0.2 Q2 1.4 4.2 0.2" stroke="#9C603E" strokeWidth="0.9" fill="none" />
+                )}
+              </g>
+            </g>
+
+            {/* Legs + Brown Sandals */}
+            <path d="M217 140 L215.5 167 L220 167 L221.5 140 Z" fill="#C68D62" />
+            <path d="M227 140 L228.5 167 L233 167 L231.5 140 Z" fill="#B87E55" />
+            <ellipse cx="216.5" cy="171.5" rx="5.2" ry="2.6" fill="#7D5034" />
+            <ellipse cx="230.5" cy="172.5" rx="5.2" ry="2.6" fill="#6D442B" />
+
+            {/* Warm Marigold-Ochre Shorts */}
+            <path d="M213.5 123 L234.5 123 L236.5 142 L226 142 L224 133 L222 142 L211.5 142 Z" fill="#D89844" />
+
+            {/* Pinstriped Deep Indigo-Navy Shirt */}
+            <path d="M213 93 C216 90 232 90 235 93 L236.5 125 L211.5 125 Z" fill="url(#sbt-pinstripe)" />
+
+            {/* Outer Right Arm resting naturally */}
+            <path d="M235 94 L241 114 L238.5 132" stroke="#C68D62" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            <path d="M235.5 92 L242 108 L235.5 110 L233 96 Z" fill="url(#sbt-pinstripe)" />
+            <ellipse cx="238.5" cy="133.5" rx="2.6" ry="3.2" fill="#C68D62" />
+
+            {/* Neck & 3/4 Left-Facing Head */}
+            <rect x="222.5" y="85.5" width="4.5" height="6" rx="1.8" fill="#B87E55" />
+            <ellipse cx="224" cy="77.5" rx="7.8" ry="8.8" fill="#CC9368" />
+            <path d="M232.2 77.5 C233.5 68 227 64.5 220.5 66.5 C216 68 214.5 72.5 216.2 76.5 C219.5 72.5 226 72 232.2 77.5 Z" fill="#1A1B20" />
+            <path d="M219.8 76.8 Q221.4 75.5 223 76.8" stroke="#1B191B" strokeWidth="1.25" strokeLinecap="round" fill="none" />
+            <path d="M218.4 81.4 Q220.4 83 222.8 81.5" stroke="#8C3D32" strokeWidth="1.2" strokeLinecap="round" fill="none" />
+
+            {step === 4 && oddIdx === 2 && (
+              <g transform="translate(224, 54)">
+                <rect x="-28" y="-10" width="56" height="17" rx="8.5" fill="#EB6E48" />
+                <text x="0" y="1.5" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#FDFCF8">
+                  You&apos;re it!
+                </text>
+              </g>
+            )}
+          </g>
+        </g>
+
+        {/* ============================================================
+            5. CHANT SPEECH BUBBLE ("Saa..." -> "Boo..." -> "Three!")
+            ============================================================ */}
+        {step >= 1 && step <= 3 && chant && (
+          <g className="ls-sbt-bubble" transform="translate(160, 20)">
+            <rect x="-40" y="-14" width="80" height="24" rx="12" fill="#283558" />
+            <polygon points="-4,9.5 4,9.5 0,15" fill="#283558" />
+            <text
+              x="0"
+              y="2"
+              textAnchor="middle"
+              fontSize="12"
+              fontWeight="800"
+              fill="#FDFCF8"
+              fontFamily="var(--ls-font-display)"
+            >
+              {chant}
+            </text>
+          </g>
+        )}
+      </svg>
+    </div>
   );
 }

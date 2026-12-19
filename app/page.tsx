@@ -3,9 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import { FigmaStreetScene } from "@/components/FigmaArt";
-import { ArrowRightIcon, EditorialStar } from "@/components/StreetIcons";
+import { ArrowRightIcon } from "@/components/StreetIcons";
+import { useLearning } from "@/components/LearningProvider";
 
 export default function Welcome() {
+  const { learner, ready } = useLearning();
+  const isReturning = Boolean(ready && learner?.name);
+  const firstName = learner?.name?.split(" ")[0] || "";
   return (
     <div
       className="ls-shell"
@@ -16,6 +20,7 @@ export default function Welcome() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
+        overflowX: "clip",
       }}
     >
       {/* Minimal Editorial Masthead */}
@@ -87,7 +92,7 @@ export default function Welcome() {
           style={{
             maxWidth: 1440,
             display: "grid",
-            gridTemplateColumns: "minmax(310px, 0.72fr) minmax(420px, 1.28fr)",
+            gridTemplateColumns: "minmax(380px, 0.92fr) minmax(420px, 1.08fr)",
             gap: "clamp(20px, 3vw, 44px)",
             alignItems: "center",
           }}
@@ -102,30 +107,21 @@ export default function Welcome() {
               zIndex: 2,
             }}
           >
-            <span className="ls-ed-kicker">
-              <EditorialStar size={11} color="#B98B55" /> STUDY STREET • NEIGHBOURHOOD LEARNING
-            </span>
-
             <h1
               className="ls-display"
               style={{
                 color: "var(--ls-royal)",
-                fontSize: "clamp(2.35rem, 3.85vw, 3.65rem)",
-                lineHeight: 1.05,
+                fontSize: "clamp(1.75rem, 2.7vw, 2.7rem)",
+                lineHeight: 1.12,
               }}
             >
-              Make revision feel like{" "}
-              <span
-                style={{
-                  textDecoration: "underline",
-                  textDecorationColor: "var(--ls-ochre)",
-                  textDecorationThickness: "3px",
-                  textUnderlineOffset: "6px",
-                }}
-              >
-                coming back
-              </span>{" "}
-              to the street.
+              <span style={{ display: "block", whiteSpace: "nowrap" }}>
+                Make revision feel like
+              </span>
+              <span style={{ display: "block", whiteSpace: "nowrap" }}>
+                <span style={{ color: "var(--ls-ochre)" }}>coming back</span>{" "}
+                to the street.
+              </span>
             </h1>
 
             <p
@@ -154,68 +150,73 @@ export default function Welcome() {
                 width: "100%",
               }}
             >
-              <Link
-                href="/onboarding"
-                className="ls-btn ls-btn-primary ls-btn-lg"
-                style={{
-                  minWidth: "min(100%, 290px)",
-                  justifyContent: "space-between",
-                }}
-              >
-                <span>Start your journey</span>
-                <ArrowRightIcon size={17} />
-              </Link>
+              {isReturning ? (
+                <>
+                  <Link
+                    href="/hub"
+                    className="ls-btn ls-btn-primary ls-btn-lg"
+                    style={{
+                      minWidth: "min(100%, 290px)",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <span>Return to Study Street, {firstName}</span>
+                    <ArrowRightIcon size={17} />
+                  </Link>
 
-              <Link
-                href="/onboarding"
-                style={{
-                  fontSize: 13.5,
-                  fontWeight: 600,
-                  color: "var(--ls-ink-secondary)",
-                  textDecoration: "underline",
-                  textDecorationColor: "var(--ls-ochre)",
-                  textUnderlineOffset: 4,
-                  padding: "4px 2px",
-                }}
-              >
-                Already have an account? Log in
-              </Link>
+                  <Link
+                    href="/onboarding"
+                    style={{
+                      fontSize: 13.5,
+                      fontWeight: 600,
+                      color: "var(--ls-ink-secondary)",
+                      textDecoration: "none",
+                      padding: "4px 2px",
+                    }}
+                  >
+                    Switch learner or edit class &amp; subjects
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href="/onboarding"
+                    className="ls-btn ls-btn-primary ls-btn-lg"
+                    style={{
+                      minWidth: "min(100%, 290px)",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <span>Start your journey</span>
+                    <ArrowRightIcon size={17} />
+                  </Link>
+
+                  <Link
+                    href="/hub"
+                    style={{
+                      fontSize: 13.5,
+                      fontWeight: 600,
+                      color: "var(--ls-ink-secondary)",
+                      textDecoration: "none",
+                      padding: "4px 2px",
+                    }}
+                  >
+                    Already have an account? Enter Study Street
+                  </Link>
+                </>
+              )}
             </div>
           </div>
 
           {/* Right: Expansive Complete Neighbourhood Street Directly on Warm Ivory */}
-          <div className="ls-welcome-street-wrap">
+          <div
+            className="ls-welcome-street-wrap"
+            style={{ position: "relative", transform: "translateX(26px)" }}
+          >
             <FigmaStreetScene viewBox="65 65 1055 1510" />
           </div>
         </div>
       </main>
-
-      {/* Quiet Editorial Footer Rule */}
-      <footer
-        style={{
-          width: "100%",
-          borderTop: "1px solid var(--ls-line)",
-        }}
-      >
-        <div
-          className="ls-container"
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "space-between",
-            gap: 10,
-            paddingBlock: 12,
-            fontSize: 10.5,
-            fontWeight: 700,
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: "var(--ls-muted)",
-          }}
-        >
-          <span>Study Street • Active Revision Platform</span>
-          <span>Maths • Science • English • Social Science</span>
-        </div>
-      </footer>
     </div>
   );
 }

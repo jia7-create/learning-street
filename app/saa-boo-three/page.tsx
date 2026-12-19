@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { StreetShell } from "@/components/StreetShell";
-import { FigmaGameArt } from "@/components/FigmaArt";
+import { FigmaGameArt, SaaBooThreeHandsArt } from "@/components/FigmaArt";
 import { useLearning } from "@/components/LearningProvider";
 import { getSubject } from "@/lib/curriculum";
 import { games } from "@/lib/games";
@@ -15,6 +15,10 @@ import {
 } from "@/lib/study-session";
 import { ctaMap } from "@/lib/cta-map";
 import { EditorialSectionHeader } from "@/components/EditorialPrimitives";
+import {
+  OrnamentalSectionEdge,
+  StreetGamePrintMark,
+} from "@/components/IndianPatterns";
 import {
   ArrowRightIcon,
   EditorialStar,
@@ -35,6 +39,8 @@ export default function SaaBooThree() {
   const [flipping, setFlipping] = useState(false);
   const [chant, setChant] = useState<string | null>(null);
   const [stepHand, setStepHand] = useState<number>(0);
+  const [palms, setPalms] = useState<("up" | "down")[]>(["up", "down", "up"]);
+  const [oddIdx, setOddIdx] = useState<number | null>(null);
   const [backPath, setBackPath] = useState<string>("/hub");
   const [subjectSlug, setSubjectSlug] = useState<string>("science");
   const [conceptId, setConceptId] = useState<string>("roots");
@@ -102,6 +108,13 @@ export default function SaaBooThree() {
 
   function handleFlip() {
     if (flipping) return;
+    const odd = Math.floor(Math.random() * 3);
+    const majorityUp = Math.random() > 0.5;
+    const nextPalms: ("up" | "down")[] = [0, 1, 2].map((i) =>
+      i === odd ? (majorityUp ? "down" : "up") : majorityUp ? "up" : "down"
+    );
+    setPalms(nextPalms);
+    setOddIdx(null);
     setFlipping(true);
     setStepHand(1);
     setChant("Saa...");
@@ -109,15 +122,22 @@ export default function SaaBooThree() {
     setTimeout(() => {
       setStepHand(2);
       setChant("Boo...");
-    }, 450);
+    }, 460);
 
     setTimeout(() => {
       setStepHand(3);
-      setChant("Three! ✋🤚");
-    }, 900);
+      setChant("Three!");
+    }, 920);
+
+    setTimeout(() => {
+      setStepHand(4);
+      setOddIdx(odd);
+      setChant("Groups split!");
+    }, 1360);
 
     setTimeout(() => {
       setStepHand(0);
+      setOddIdx(null);
       setFlipping(false);
       const session =
         readStudySession() ||
@@ -132,17 +152,8 @@ export default function SaaBooThree() {
         selectedGame: picked,
         studyMode,
       });
-    }, 1350);
+    }, 2100);
   }
-
-  const handSvgSrc =
-    stepHand === 1
-      ? "/figma/hand-1.svg"
-      : stepHand === 2
-        ? "/figma/hand-2.svg"
-        : stepHand === 3
-          ? "/figma/hand-3.svg"
-          : "/figma/hands-all.svg";
 
   const classLevel = learner?.classLevel || Number(learner?.grade) || 6;
   const board = learner?.board || "CBSE";
@@ -153,10 +164,11 @@ export default function SaaBooThree() {
         {/* ============================================================
             STAGE 1 — FULL-BLEED ROYAL BLUE SAA-BOO-THREE HAND TOSS
             ============================================================ */}
-        <section
-          className="ls-band-royal-spread"
-          style={{ padding: "clamp(32px, 4.5vw, 56px) 0" }}
-        >
+        <div>
+          <section
+            className="ls-band-royal-spread"
+            style={{ padding: "clamp(32px, 4.5vw, 56px) 0" }}
+          >
           <div
             className="ls-container ls-hero-split"
             style={{
@@ -230,19 +242,6 @@ export default function SaaBooThree() {
                     Study with friends
                   </button>
                 </div>
-
-                <span
-                  className="ls-ed-kicker"
-                  style={{ color: "rgba(255, 248, 220, 0.9)" }}
-                >
-                  <EditorialStar size={11} /> Class {classLevel} •{" "}
-                  {board === "ICSE"
-                    ? classLevel >= 11
-                      ? "ISC (CISCE)"
-                      : "ICSE (CISCE)"
-                    : "CBSE (NCERT)"}{" "}
-                  • {currentSubject.house} • {currentConcept?.title}
-                </span>
               </div>
 
               <h1
@@ -342,19 +341,12 @@ export default function SaaBooThree() {
                 position: "relative",
               }}
             >
-              <img
-                src={handSvgSrc}
-                alt="Kids flipping hands in Saa-Boo-Three"
-                style={{
-                  height: 155,
-                  maxWidth: 250,
-                  objectFit: "contain",
-                  mixBlendMode: "multiply",
-                  transform: flipping
-                    ? "scale(1.08) rotate(-3deg)"
-                    : "scale(1)",
-                  transition: "transform 0.25s ease",
-                }}
+              <SaaBooThreeHandsArt
+                step={stepHand}
+                flipping={flipping}
+                chant={chant}
+                palms={palms}
+                oddIdx={oddIdx}
               />
               <span
                 style={{
@@ -369,7 +361,9 @@ export default function SaaBooThree() {
               </span>
             </div>
           </div>
-        </section>
+          </section>
+          <OrnamentalSectionEdge variant="scallop-stamp" />
+        </div>
 
         {/* ============================================================
             STAGE 2 — OPEN EDITORIAL STREET GAME INDEX ON WARM CREAM
@@ -388,91 +382,95 @@ export default function SaaBooThree() {
             />
           </div>
 
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              borderTop: "1.5px solid rgba(7, 80, 170, 0.22)",
-            }}
-          >
+          <div className="ls-games-row-5">
             {games.map((g, idx) => {
               const isTossed = tossedGame === g.slug;
               return (
                 <div
                   key={g.slug}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => handleChooseGame(g.slug)}
-                  className="ls-game-index-row"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handleChooseGame(g.slug);
+                    }
+                  }}
+                  className="ls-game-col"
                   style={{
-                    display: "grid",
-                    gridTemplateColumns: "84px 160px 1fr auto",
-                    gap: "clamp(16px, 2.5vw, 32px)",
-                    alignItems: "center",
-                    padding: "22px 12px",
-                    borderBottom: "1px solid rgba(7, 80, 170, 0.16)",
                     backgroundColor: isTossed
-                      ? "rgba(7, 80, 170, 0.06)"
+                      ? "rgba(22, 75, 131, 0.06)"
                       : "transparent",
-                    cursor: "pointer",
-                    transition: "background-color 0.18s var(--ls-ease)",
+                    borderTop: isTossed
+                      ? "3px solid var(--ls-ochre)"
+                      : "3px solid transparent",
                   }}
                 >
-                  {/* Large Editorial Number */}
-                  <span
-                    style={{
-                      fontFamily: "var(--ls-font-display)",
-                      fontSize: 42,
-                      lineHeight: 1,
-                      color: isTossed
-                        ? "var(--ls-royal)"
-                        : "rgba(7, 80, 170, 0.32)",
-                    }}
-                  >
-                    0{idx + 1}
-                  </span>
-
-                  {/* Open Transparent Game Illustration */}
-                  <div
-                    className="ls-game-index-art"
-                    style={{
-                      height: 98,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <FigmaGameArt gameSlug={g.slug} />
-                  </div>
-
-                  {/* Title, Mechanic Eyebrow & Concise Description */}
-                  <div>
-                    <span
+                  <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                    <div
                       style={{
-                        fontSize: 10.5,
-                        fontWeight: 800,
-                        letterSpacing: "0.1em",
-                        textTransform: "uppercase",
-                        color: isTossed
-                          ? "var(--ls-pink-deep)"
-                          : "var(--ls-royal)",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: 8,
                       }}
                     >
-                      {isTossed ? "★ TOSSED FOR YOU • " : ""}
-                      {g.badgeText}
-                    </span>
-                    <h3 className="ls-h2" style={{ margin: "4px 0 6px", fontSize: 24 }}>
-                      {g.name}
-                    </h3>
-                    <p
+                      <span
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          fontFamily: "var(--ls-font-display)",
+                          fontSize: 30,
+                          lineHeight: 1,
+                          color: isTossed
+                            ? "var(--ls-royal)"
+                            : "rgba(22, 75, 131, 0.38)",
+                        }}
+                      >
+                        <span>0{idx + 1}</span>
+                      </span>
+                      <span
+                        style={{
+                          fontSize: 9.5,
+                          fontWeight: 800,
+                          letterSpacing: "0.08em",
+                          textTransform: "uppercase",
+                          color: isTossed ? "var(--ls-ochre-ink)" : "var(--ls-royal)",
+                          textAlign: "right",
+                        }}
+                      >
+                        {isTossed ? "★ TOSSED" : g.badgeText}
+                      </span>
+                    </div>
+
+                    {/* Open Transparent Game Illustration */}
+                    <div
                       style={{
-                        margin: 0,
-                        fontSize: 14,
-                        lineHeight: 1.5,
-                        maxWidth: 580,
-                        color: "var(--ls-ink-secondary)",
+                        height: 152,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
                       }}
                     >
-                      {g.purpose}
-                    </p>
+                      <FigmaGameArt gameSlug={g.slug} />
+                    </div>
+
+                    <div>
+                      <h3 className="ls-h2" style={{ margin: "0 0 6px", fontSize: 19, lineHeight: 1.15 }}>
+                        {g.name}
+                      </h3>
+                      <p
+                        style={{
+                          margin: 0,
+                          fontSize: 12.5,
+                          lineHeight: 1.48,
+                          color: "var(--ls-ink-secondary)",
+                        }}
+                      >
+                        {g.purpose}
+                      </p>
+                    </div>
                   </div>
 
                   {/* Action */}
@@ -484,11 +482,11 @@ export default function SaaBooThree() {
                     }}
                     className={`${
                       isTossed ? "ls-btn ls-btn-primary" : "ls-btn ls-btn-secondary"
-                    } ls-game-index-cta`}
-                    style={{ minWidth: 170, justifyContent: "space-between" }}
+                    } ls-btn-sm`}
+                    style={{ width: "100%", justifyContent: "space-between" }}
                   >
                     <span>Play {g.name}</span>
-                    <ArrowRightIcon size={15} />
+                    <ArrowRightIcon size={14} />
                   </button>
                 </div>
               );

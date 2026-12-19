@@ -10,6 +10,10 @@ import {
   type ProgressSummary,
   STORAGE_KEY,
 } from "@/lib/progress";
+import {
+  computeRealStreakDays,
+  isConceptMastered,
+} from "@/lib/revision-engine";
 
 type LearningContextValue = LearningState & {
   ready: boolean;
@@ -106,15 +110,15 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
     const conceptIdsFromAttempts = Array.from(
       new Set(attempts.map((a) => a.conceptId))
     );
-    const masteredFromAttempts = conceptIdsFromAttempts.filter(
-      (cid) => masteryFor(cid, attempts) >= 50 || attempts.some((a) => a.conceptId === cid && a.correct)
+    const masteredFromAttempts = conceptIdsFromAttempts.filter((cid) =>
+      isConceptMastered(cid, attempts, manualMastered)
     );
     const masteredConcepts = Array.from(
       new Set([...manualMastered, ...masteredFromAttempts])
     );
 
     const xp = correctAnswers * 10 + manualMastered.length * 15 + bonusXp;
-    const streak = attempts.length > 0 || manualMastered.length > 0 ? 3 : 1;
+    const streak = computeRealStreakDays(attempts, manualMastered);
 
     const recentActivity = attempts.slice(0, 6).map((a) => ({
       id: a.id,
@@ -228,7 +232,16 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
       }));
     };
 
-    const reset = () => setState(emptyLearningState);
+    const reset = () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem("learning-street-study-session-v1");
+        localStorage.removeItem("learning-street-stone-session-v1");
+      } catch {
+        // ignore storage errors
+      }
+      setState(emptyLearningState);
+    };
 
     return {
       ...state,

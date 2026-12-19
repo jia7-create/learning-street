@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { StreetShell } from "@/components/StreetShell";
 import { useLearning } from "@/components/LearningProvider";
+import { OrnamentalSectionEdge } from "@/components/IndianPatterns";
 import { ArrowRightIcon, CompassIcon, EditorialStar } from "@/components/StreetIcons";
 
 const RIDDLES = [
@@ -63,63 +64,59 @@ export default function MentalAbilityPage() {
   return (
     <StreetShell fullBleed bg="var(--ls-cream)" backHref="/hub" backLabel="Back to Study Street">
       <div style={{ display: "flex", flexDirection: "column", gap: "clamp(32px, 4.5vw, 52px)" }}>
-        {/* Edge-to-Edge Royal Blue Riddle Header */}
-        <section
-          className="ls-band-royal-spread"
-          style={{ padding: "clamp(28px, 4vw, 48px) 0" }}
-        >
-          <div
-            className="ls-container"
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "flex-end",
-              justifyContent: "space-between",
-              gap: 20,
-            }}
+        <div>
+          <section
+            className="ls-band-royal-spread"
+            style={{ padding: "clamp(28px, 4vw, 48px) 0" }}
           >
-            <div>
-              <span
-                className="ls-ed-kicker"
-                style={{ color: "rgba(255, 248, 220, 0.9)", marginBottom: 8 }}
-              >
-                <EditorialStar size={11} /> MENTAL ABILITY • {current.category}
-              </span>
-              <h1
-                className="ls-display"
-                style={{ color: "var(--ls-cream)", marginTop: 8 }}
-              >
-                Mental <span style={{ color: "#E2D1A7" }}>Ability</span>
-              </h1>
-            </div>
-
-            <div style={{ display: "inline-flex", gap: 10 }}>
-              {RIDDLES.map((r, rIdx) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  onClick={() => {
-                    setIdx(rIdx);
-                    setSelected(null);
-                  }}
-                  style={{
-                    padding: "8px 16px",
-                    borderRadius: 999,
-                    border: "1.5px solid var(--ls-cream)",
-                    backgroundColor:
-                      rIdx === idx ? "var(--ls-cream)" : "transparent",
-                    color: rIdx === idx ? "var(--ls-royal)" : "var(--ls-cream)",
-                    fontSize: 12.5,
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
+            <div
+              className="ls-container"
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "flex-end",
+                justifyContent: "space-between",
+                gap: 20,
+              }}
+            >
+              <div>
+                <h1
+                  className="ls-display"
+                  style={{ color: "var(--ls-cream)", marginTop: 0 }}
                 >
-                  Riddle {rIdx + 1}
-                </button>
-              ))}
+                  Mental <span style={{ color: "#E2D1A7" }}>Ability</span>
+                </h1>
+              </div>
+
+              <div style={{ display: "inline-flex", gap: 10 }}>
+                {RIDDLES.map((r, rIdx) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    onClick={() => {
+                      setIdx(rIdx);
+                      setSelected(null);
+                    }}
+                    style={{
+                      padding: "8px 16px",
+                      borderRadius: 999,
+                      border: "1.5px solid var(--ls-cream)",
+                      backgroundColor:
+                        rIdx === idx ? "var(--ls-cream)" : "transparent",
+                      color: rIdx === idx ? "var(--ls-royal)" : "var(--ls-cream)",
+                      fontSize: 12.5,
+                      fontWeight: 700,
+                      cursor: "pointer",
+                    }}
+                  >
+                    Riddle {rIdx + 1}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+          <OrnamentalSectionEdge variant="scallop-stamp" />
+        </div>
 
         {/* Open Warm Cream Riddle Arena + Street Cow Blended Directly on Cream */}
         <section

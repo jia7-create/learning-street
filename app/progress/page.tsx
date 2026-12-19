@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { StreetShell } from "@/components/StreetShell";
 import {
@@ -10,7 +10,20 @@ import {
 } from "@/components/FigmaArt";
 import { useLearning } from "@/components/LearningProvider";
 import { getSubjectsForClass } from "@/lib/curriculum";
+import {
+  computeRevisionRecommendation,
+  readStoneSession,
+  type StoneSession,
+} from "@/lib/revision-engine";
+import { readStudySession, type StudySession } from "@/lib/study-session";
 import { EditorialSectionHeader } from "@/components/EditorialPrimitives";
+import {
+  GeometricDivider,
+  OrganicBlockStamp,
+  OrnamentalSectionEdge,
+  PixelWeaveBorder,
+  SubjectPrintStamp,
+} from "@/components/IndianPatterns";
 import { ArrowRightIcon, BoltIcon, EditorialStar } from "@/components/StreetIcons";
 
 const HOUSE_SPOT_CLASSES: Record<string, string> = {
@@ -21,7 +34,16 @@ const HOUSE_SPOT_CLASSES: Record<string, string> = {
 };
 
 export default function Progress() {
-  const { learner, progress } = useLearning();
+  const { learner, attempts, progress, ready } = useLearning();
+  const [activeStudySession, setActiveStudySession] =
+    useState<StudySession | null>(null);
+  const [activeStoneSession, setActiveStoneSession] =
+    useState<StoneSession | null>(null);
+
+  useEffect(() => {
+    setActiveStudySession(readStudySession());
+    setActiveStoneSession(readStoneSession());
+  }, [ready, attempts.length]);
   const classLevel = learner?.classLevel || Number(learner?.grade) || 6;
   const board = learner?.board || "CBSE";
   const allSubjects = useMemo(
@@ -55,14 +77,38 @@ export default function Progress() {
       ),
     0
   );
+  const hasHistory =
+    attempts.length > 0 ||
+    progress.masteredConcepts.length > 0 ||
+    progress.totalQuestions > 0;
   const overallMasteryPct =
     totalConcepts > 0 ? Math.round((masteredCount / totalConcepts) * 100) : 0;
   const overallAccuracy =
     progress.totalQuestions > 0
-      ? Math.round((progress.correctAnswers / progress.totalQuestions) * 100)
-      : 100;
+      ? `${Math.round((progress.correctAnswers / progress.totalQuestions) * 100)}%`
+      : "—";
 
-  // SECTION 3 — WHAT NEXT?
+  const recommendation = useMemo(
+    () =>
+      computeRevisionRecommendation({
+        subjects: allSubjects,
+        enrolledIds,
+        attempts,
+        manualMastered: progress.masteredConcepts,
+        studySession: activeStudySession,
+        stoneSession: activeStoneSession,
+      }),
+    [
+      allSubjects,
+      enrolledIds,
+      attempts,
+      progress.masteredConcepts,
+      activeStudySession,
+      activeStoneSession,
+    ]
+  );
+
+  // SECTION 3 — WHAT NEXT? (keeps fallback compatibility)
   const whatNext = useMemo(() => {
     for (const s of enrolledSubjects) {
       for (const ch of s.chapters) {
@@ -82,16 +128,27 @@ export default function Progress() {
     };
   }, [enrolledSubjects, allSubjects, progress.masteredConcepts]);
 
+  if (!ready) {
+    return (
+      <StreetShell fullBleed bg="var(--ls-cream)" backHref="/hub" backLabel="Back to the Street">
+        <div className="ls-container" style={{ padding: "48px 0", fontSize: 15, color: "#666" }}>
+          Loading your street progress…
+        </div>
+      </StreetShell>
+    );
+  }
+
   return (
-    <StreetShell fullBleed bg="var(--ls-cream)" backHref="/hub" backLabel="Back to Study Street">
+    <StreetShell fullBleed bg="var(--ls-cream)" backHref="/hub" backLabel="Back to the Street">
       <div style={{ display: "flex", flexDirection: "column", gap: "clamp(36px, 4.8vw, 56px)" }}>
         {/* ============================================================
             SECTION 1 — FULL-BLEED ROYAL BLUE NEIGHBOURHOOD PROGRESS HERO
             ============================================================ */}
-        <section
-          className="ls-band-royal-spread"
-          style={{ padding: "clamp(32px, 4.2vw, 52px) 0" }}
-        >
+        <div>
+          <section
+            className="ls-band-royal-spread"
+            style={{ padding: "clamp(32px, 4.2vw, 52px) 0" }}
+          >
           <div
             className="ls-container ls-hero-split"
             style={{
@@ -102,29 +159,17 @@ export default function Progress() {
             }}
           >
             <div>
-              <span
-                className="ls-ed-kicker"
-                style={{ color: "rgba(255, 248, 220, 0.9)", marginBottom: 10 }}
-              >
-                <EditorialStar size={11} /> {(learner?.name || "JIA ARUN").toUpperCase()}&apos;S LEARNING
-                PROGRESS • CLASS {classLevel} •{" "}
-                {board === "ICSE"
-                  ? classLevel >= 11
-                    ? "ISC (CISCE)"
-                    : "ICSE (CISCE)"
-                  : "CBSE (NCERT)"}
-              </span>
-
               <h1
                 className="ls-h1"
                 style={{
                   color: "var(--ls-cream)",
-                  marginTop: 8,
+                  marginTop: 0,
                   marginBottom: 10,
                 }}
               >
-                {overallMasteryPct}% Overall Mastery ({masteredCount} of{" "}
-                {totalConcepts} Stones)
+                {hasHistory
+                  ? `${overallMasteryPct}% Overall Mastery (${masteredCount} of ${totalConcepts} Stones)`
+                  : "Your revision journey starts here."}
               </h1>
 
               <p
@@ -136,17 +181,61 @@ export default function Progress() {
                   lineHeight: 1.55,
                 }}
               >
-                <strong style={{ color: "var(--ls-cream)" }}>
-                  What this number means:
-                </strong>{" "}
-                You&apos;ve lit up {masteredCount} of {totalConcepts} Class{" "}
-                {classLevel} {board} hopscotch stones.{" "}
-                {whatNext.allDone
-                  ? "All current stones are complete—play a Hard round to lock in retention!"
-                  : `Your immediate next step is "${whatNext.concept.title}" in ${whatNext.subject.houseName}.`}
+                {hasHistory ? (
+                  <>
+                    <strong style={{ color: "var(--ls-cream)" }}>
+                      What this number means:
+                    </strong>{" "}
+                    You&apos;ve revised {masteredCount} of {totalConcepts} Class{" "}
+                    {classLevel} {board} concept stones. {recommendation.reason}
+                  </>
+                ) : (
+                  <>
+                    Step inside any Subject House to revise your first concept stone.
+                    Your accuracy, XP, and hopscotch stones appear here once you complete your first quick check.
+                  </>
+                )}
               </p>
 
-              {/* 4 Open Editorial Metrics Separated Only by Thin Hairline Rules */}
+              {/* Empty state CTAs OR 4 Open Editorial Metrics */}
+              {!hasHistory ? (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "center" }}>
+                  <Link
+                    href={recommendation.href}
+                    className="ls-btn"
+                    style={{
+                      backgroundColor: "var(--ls-cream)",
+                      color: "var(--ls-royal)",
+                      borderColor: "var(--ls-cream)",
+                    }}
+                  >
+                    <span>Start revising ({recommendation.subject.houseName})</span>
+                    <ArrowRightIcon size={15} />
+                  </Link>
+                  <Link
+                    href="/subjects"
+                    style={{
+                      color: "var(--ls-cream)",
+                      fontSize: 14,
+                      fontWeight: 700,
+                      textDecoration: "none",
+                    }}
+                  >
+                    Choose a subject
+                  </Link>
+                  <Link
+                    href="/hub"
+                    style={{
+                      color: "rgba(246, 244, 236, 0.88)",
+                      fontSize: 14,
+                      fontWeight: 600,
+                      textDecoration: "none",
+                    }}
+                  >
+                    Explore the street
+                  </Link>
+                </div>
+              ) : (
               <div
                 className="ls-metric-4"
                 style={{
@@ -186,13 +275,13 @@ export default function Progress() {
                       marginTop: 4,
                     }}
                   >
-                    {progress.streak} days
+                    {progress.streak} {progress.streak === 1 ? "day" : "days"}
                   </strong>
                 </div>
 
                 <div style={{ padding: "0 14px", borderRight: "1px solid rgba(255, 248, 220, 0.2)" }}>
                   <span className="ls-ed-kicker" style={{ fontSize: 10, color: "rgba(255, 248, 220, 0.72)" }}>
-                    ACCURACY
+                    ACCURACY ({progress.correctAnswers}/{progress.totalQuestions})
                   </span>
                   <strong
                     style={{
@@ -203,7 +292,7 @@ export default function Progress() {
                       marginTop: 4,
                     }}
                   >
-                    {overallAccuracy}%
+                    {overallAccuracy}
                   </strong>
                 </div>
 
@@ -224,27 +313,36 @@ export default function Progress() {
                   </strong>
                 </div>
               </div>
+              )}
             </div>
 
             {/* Right: Snake & Ladder Artwork in Cream Arch */}
             <div style={{ display: "flex", justifyContent: "center" }}>
               <div
                 style={{
-                  width: 260,
-                  height: 205,
-                  borderRadius: "130px 130px 24px 24px",
+                  width: 268,
+                  height: 212,
+                  borderRadius: "134px 134px 26px 26px",
                   backgroundColor: "var(--ls-cream)",
-                  padding: 16,
+                  padding: 0,
+                  overflow: "hidden",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <FigmaSnakeLadderArt />
+                <FigmaSnakeLadderArt
+                  style={{
+                    borderRadius: "134px 134px 26px 26px",
+                    mixBlendMode: "multiply",
+                  }}
+                />
               </div>
             </div>
           </div>
-        </section>
+          </section>
+          <OrnamentalSectionEdge variant="scallop-stamp" />
+        </div>
 
         {/* ============================================================
             BOTTOM SPREAD ON CREAM: SUBJECT PROGRESS + WHAT NEXT
@@ -268,11 +366,11 @@ export default function Progress() {
               />
             </div>
 
+            <PixelWeaveBorder opacity={0.4} style={{ marginBottom: 4 }} />
             <div
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                borderTop: "1.5px solid rgba(7, 80, 170, 0.22)",
               }}
             >
               {enrolledSubjects.map((s, idx) => {
@@ -406,7 +504,7 @@ export default function Progress() {
             </div>
           </div>
 
-          {/* SECTION 3 — OPEN EDITORIAL WHAT NEXT & HISTORY COLUMN */}
+          {/* SECTION 3 — AT-A-GLANCE RADIAL SUBJECT PROGRESS INFOGRAPHIC */}
           <div
             className="ls-editorial-pane-right"
             style={{
@@ -414,70 +512,112 @@ export default function Progress() {
               borderLeft: "1.5px solid rgba(7, 80, 170, 0.22)",
               display: "flex",
               flexDirection: "column",
-              gap: 18,
+              gap: 14,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 10,
+              }}
+            >
+              <div>
+                <span className="ls-ed-kicker" style={{ fontSize: 10, color: "var(--ls-royal)" }}>
+                  AT-A-GLANCE MASTERY
+                </span>
+                <h2 className="ls-h2" style={{ fontSize: 23, marginTop: 2, marginBottom: 0 }}>
+                  All Subjects Radial View
+                </h2>
+              </div>
+              <OrganicBlockStamp size={36} opacity={0.22} />
+            </div>
+
+            <SubjectRadialPetalChart
+              subjects={enrolledSubjects}
+              masteredConcepts={progress.masteredConcepts}
+            />
+          </div>
+        </section>
+
+        {/* ============================================================
+            SECTION 4 — WHAT NEXT & RECENT ACTIVITY (MOVED BELOW)
+            ============================================================ */}
+        <section className="ls-container">
+          <GeometricDivider />
+          <div
+            className="ls-editorial-split"
+            style={{
+              marginTop: 28,
+              display: "grid",
+              gridTemplateColumns:
+                progress.recentActivity.length > 0
+                  ? "minmax(0, 1.1fr) minmax(0, 0.9fr)"
+                  : "minmax(0, 1fr)",
+              gap: "clamp(24px, 4vw, 48px)",
+              alignItems: "start",
             }}
           >
             <div>
-              <span className="ls-ed-kicker">RECOMMENDED NEXT STEP</span>
-              <h2 className="ls-h2" style={{ fontSize: 24, marginTop: 4 }}>
-                What Next?
-              </h2>
-            </div>
-
-            <div>
-              <span className="ls-ed-kicker" style={{ color: "var(--ls-mint-strong)", marginBottom: 6 }}>
-                <EditorialStar size={11} /> CONTINUE LEARNING
+              <span className="ls-ed-kicker" style={{ fontSize: 10, color: "var(--ls-royal)" }}>
+                RECOMMENDED NEXT STEP
               </span>
-
-              <h3 className="ls-h3" style={{ fontSize: 21, marginBottom: 6 }}>
-                {whatNext.subject.name} — {whatNext.concept.title}
-              </h3>
-
-              <p className="ls-body" style={{ fontSize: 13.5, marginBottom: 16 }}>
-                {whatNext.allDone
-                  ? "You have mastered every stone in this house! Play a quick round to keep your streak strong."
-                  : `Next unmastered hopscotch stone in ${whatNext.subject.houseName} (${whatNext.chapter.title}).`}
+              <h2 className="ls-h2" style={{ fontSize: 24, marginTop: 4, marginBottom: 8 }}>
+                What Next? — {recommendation.headline}
+              </h2>
+              <p className="ls-body" style={{ fontSize: 14, marginBottom: 18, maxWidth: 560 }}>
+                {recommendation.reason}
               </p>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                <Link
-                  href={`/saa-boo-three?subject=${whatNext.subject.slug}&concept=${whatNext.concept.id}&from=/progress`}
-                  className="ls-btn ls-btn-primary"
-                  style={{ width: "100%", justifyContent: "space-between" }}
-                >
-                  <span>Continue Revision ({whatNext.concept.title})</span>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16 }}>
+                <Link href={recommendation.href} className="ls-btn ls-btn-primary">
+                  <span>
+                    {recommendation.ctaLabel} — {recommendation.concept.title}
+                  </span>
                   <ArrowRightIcon size={15} />
                 </Link>
 
                 <Link
-                  href={`/subjects/${whatNext.subject.slug}?concept=${whatNext.concept.id}`}
+                  href={recommendation.secondaryHref}
                   style={{
-                    fontSize: 13,
+                    fontSize: 13.5,
                     fontWeight: 700,
                     color: "var(--ls-royal)",
-                    textDecoration: "underline",
-                    paddingTop: 4,
+                    textDecoration: "none",
                   }}
                 >
-                  Open in {whatNext.subject.houseName} →
+                  {recommendation.secondaryLabel} →
                 </Link>
+
+                {whatNext.allDone && (
+                  <Link
+                    href="/hub"
+                    style={{
+                      fontSize: 13,
+                      fontWeight: 600,
+                      color: "var(--ls-ink-secondary)",
+                      textDecoration: "none",
+                    }}
+                  >
+                    Back to the Street
+                  </Link>
+                )}
               </div>
             </div>
 
             {progress.recentActivity.length > 0 && (
               <div
+                className="ls-editorial-pane-right"
                 style={{
-                  paddingTop: 16,
-                  borderTop: "1px solid rgba(7, 80, 170, 0.16)",
+                  paddingLeft: 24,
+                  borderLeft: "1.5px solid rgba(7, 80, 170, 0.22)",
                 }}
               >
-                <span
-                  className="ls-ed-kicker"
-                  style={{ fontSize: 10, marginBottom: 10, display: "block" }}
-                >
-                  RECENT STREET GAME &amp; SESSION HISTORY
+                <span className="ls-ed-kicker" style={{ fontSize: 10, color: "var(--ls-muted)" }}>
+                  RECENT ACTIVITY
                 </span>
-                <div style={{ display: "flex", flexDirection: "column" }}>
+                <div style={{ display: "flex", flexDirection: "column", marginTop: 6 }}>
                   {progress.recentActivity.slice(0, 4).map((act) => (
                     <div
                       key={act.id}
@@ -487,7 +627,7 @@ export default function Progress() {
                         justifyContent: "space-between",
                         padding: "9px 0",
                         borderBottom: "1px solid rgba(7, 80, 170, 0.12)",
-                        fontSize: 12.5,
+                        fontSize: 13,
                         color: "var(--ls-ink)",
                       }}
                     >
@@ -511,5 +651,226 @@ export default function Progress() {
         </section>
       </div>
     </StreetShell>
+  );
+}
+
+const PETAL_COLORS: Record<
+  string,
+  { track: string; fill: string; textDark: string; textLight: string; short: string }
+> = {
+  biology: {
+    track: "#DCE6D8",
+    fill: "#587C52",
+    textDark: "#2D462A",
+    textLight: "#FDFCF8",
+    short: "Biology",
+  },
+  maths: {
+    track: "#EFE0D5",
+    fill: "#C47A53",
+    textDark: "#6E3A20",
+    textLight: "#FDFCF8",
+    short: "Mathematics",
+  },
+  english: {
+    track: "#EFE0DE",
+    fill: "#C57D77",
+    textDark: "#6B3632",
+    textLight: "#FDFCF8",
+    short: "English",
+  },
+  history: {
+    track: "#DCE3EC",
+    fill: "#3B5B84",
+    textDark: "#1E3656",
+    textLight: "#FDFCF8",
+    short: "History",
+  },
+};
+
+function buildRoundedPetalPath(
+  cx: number,
+  cy: number,
+  rInner: number,
+  rOuter: number,
+  startDeg: number,
+  endDeg: number,
+  cornerR: number = 14
+) {
+  const rad = (deg: number) => ((deg - 90) * Math.PI) / 180;
+  const pt = (r: number, deg: number) => {
+    const a = rad(deg);
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  };
+
+  const cr = Math.min(cornerR, (rOuter - rInner) * 0.35);
+  const dAngOuter = (cr / rOuter) * (180 / Math.PI);
+  const dAngInner = (cr / Math.max(rInner, 16)) * (180 / Math.PI);
+
+  const [iStartX, iStartY] = pt(rInner, startDeg + dAngInner);
+  const [iLeftX, iLeftY] = pt(rInner + cr, startDeg);
+  const [oLeftX, oLeftY] = pt(rOuter - cr, startDeg);
+  const [oStartX, oStartY] = pt(rOuter, startDeg + dAngOuter);
+
+  const [oEndX, oEndY] = pt(rOuter, endDeg - dAngOuter);
+  const [oRightX, oRightY] = pt(rOuter - cr, endDeg);
+  const [iRightX, iRightY] = pt(rInner + cr, endDeg);
+  const [iEndX, iEndY] = pt(rInner, endDeg - dAngInner);
+
+  const [cOLX, cOLY] = pt(rOuter, startDeg);
+  const [cORX, cORY] = pt(rOuter, endDeg);
+  const [cIRX, cIRY] = pt(rInner, endDeg);
+  const [cILX, cILY] = pt(rInner, startDeg);
+
+  return [
+    `M ${iLeftX.toFixed(2)} ${iLeftY.toFixed(2)}`,
+    `L ${oLeftX.toFixed(2)} ${oLeftY.toFixed(2)}`,
+    `Q ${cOLX.toFixed(2)} ${cOLY.toFixed(2)} ${oStartX.toFixed(2)} ${oStartY.toFixed(2)}`,
+    `A ${rOuter} ${rOuter} 0 0 1 ${oEndX.toFixed(2)} ${oEndY.toFixed(2)}`,
+    `Q ${cORX.toFixed(2)} ${cORY.toFixed(2)} ${oRightX.toFixed(2)} ${oRightY.toFixed(2)}`,
+    `L ${iRightX.toFixed(2)} ${iRightY.toFixed(2)}`,
+    `Q ${cIRX.toFixed(2)} ${cIRY.toFixed(2)} ${iEndX.toFixed(2)} ${iEndY.toFixed(2)}`,
+    `A ${rInner} ${rInner} 0 0 0 ${iStartX.toFixed(2)} ${iStartY.toFixed(2)}`,
+    `Q ${cILX.toFixed(2)} ${cILY.toFixed(2)} ${iLeftX.toFixed(2)} ${iLeftY.toFixed(2)}`,
+    "Z",
+  ].join(" ");
+}
+
+function SubjectRadialPetalChart({
+  subjects,
+  masteredConcepts,
+}: {
+  subjects: ReturnType<typeof getSubjectsForClass>;
+  masteredConcepts: string[];
+}) {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const cx = 170;
+  const cy = 170;
+  const rInner = 24;
+  const rMax = 148;
+  const n = Math.max(1, subjects.length);
+  const gapDeg = 7;
+  const sectorDeg = 360 / n;
+
+  const activeSubject = subjects.find((s) => s.id === hoveredId) || null;
+  const activeConcepts = activeSubject
+    ? activeSubject.chapters.flatMap((ch) => ch.concepts)
+    : [];
+  const activeDone = activeSubject
+    ? Math.min(
+        activeConcepts.length,
+        activeConcepts.filter((c) => masteredConcepts.includes(c.id)).length
+      )
+    : 0;
+  const activePct =
+    activeConcepts.length > 0
+      ? Math.min(100, Math.round((activeDone / activeConcepts.length) * 100))
+      : 0;
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+      <div style={{ width: "100%", maxWidth: 340 }}>
+        <svg
+          viewBox="0 0 340 340"
+          style={{ width: "100%", height: "auto", display: "block", overflow: "visible" }}
+          role="img"
+          aria-label="Radial segmented mastery infographic across Biology, Mathematics, English, and History"
+        >
+          {subjects.map((s, idx) => {
+            const concepts = s.chapters.flatMap((ch) => ch.concepts);
+            const done = Math.min(
+              concepts.length,
+              concepts.filter((c) => masteredConcepts.includes(c.id)).length
+            );
+            const total = concepts.length;
+            const ratio = total > 0 ? Math.min(1, done / total) : 0;
+            const pct = Math.min(100, Math.round(ratio * 100));
+            const palette = PETAL_COLORS[s.id] || PETAL_COLORS.maths;
+            const isHovered = hoveredId === s.id;
+
+            const startDeg = idx * sectorDeg + gapDeg / 2;
+            const endDeg = (idx + 1) * sectorDeg - gapDeg / 2;
+            const midDeg = (startDeg + endDeg) / 2;
+            const midRad = ((midDeg - 90) * Math.PI) / 180;
+
+            const rFill =
+              done === 0
+                ? 0
+                : rInner + 26 + (rMax - rInner - 26) * Math.max(0.18, ratio);
+
+            const labelR = 92;
+            const lx = cx + labelR * Math.cos(midRad);
+            const ly = cy + labelR * Math.sin(midRad);
+            const useLightText = pct >= 48;
+
+            return (
+              <Link key={s.id} href={`/subjects/${s.slug}`}>
+                <g
+                  onMouseEnter={() => setHoveredId(s.id)}
+                  onMouseLeave={() => setHoveredId(null)}
+                  style={{
+                    cursor: "pointer",
+                    transformOrigin: `${cx}px ${cy}px`,
+                    transform: isHovered ? "scale(1.03)" : "scale(1)",
+                    transition: "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)",
+                  }}
+                >
+                  {/* Lighter tonal outer petal for incomplete capacity */}
+                  <path
+                    d={buildRoundedPetalPath(cx, cy, rInner, rMax, startDeg, endDeg, 16)}
+                    fill={palette.track}
+                    stroke={isHovered ? palette.fill : "rgba(37, 45, 53, 0.08)"}
+                    strokeWidth={isHovered ? 1.8 : 1}
+                  />
+                  {/* Richer muted inner petal scaled by actual mastery */}
+                  {rFill > 0 && (
+                    <path
+                      d={buildRoundedPetalPath(cx, cy, rInner, rFill, startDeg, endDeg, 14)}
+                      fill={palette.fill}
+                      style={{ transition: "all 0.35s ease" }}
+                    />
+                  )}
+                  <text
+                    x={lx}
+                    y={ly - 4}
+                    textAnchor="middle"
+                    fontSize="17"
+                    fontWeight="800"
+                    fill={useLightText ? palette.textLight : palette.textDark}
+                    fontFamily="var(--ls-font-display)"
+                  >
+                    {pct}%
+                  </text>
+                  <text
+                    x={lx}
+                    y={ly + 13}
+                    textAnchor="middle"
+                    fontSize="10.5"
+                    fontWeight="700"
+                    fill={useLightText ? "rgba(253, 252, 248, 0.92)" : palette.textDark}
+                  >
+                    {palette.short}
+                  </text>
+                </g>
+              </Link>
+            );
+          })}
+        </svg>
+      </div>
+
+      <div
+        style={{
+          fontSize: 12.5,
+          fontWeight: 600,
+          color: activeSubject ? "var(--ls-royal)" : "var(--ls-ink-secondary)",
+          textAlign: "center",
+          minHeight: 20,
+        }}
+      >
+        {activeSubject
+          ? `${activeSubject.houseName}: ${activeDone} of ${activeConcepts.length} concepts (${activePct}%) — Click to enter`
+          : "Tap any subject petal to open its house"}
+      </div>
+    </div>
   );
 }

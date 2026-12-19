@@ -1,17 +1,15 @@
 "use client";
 
 import React from "react";
-import { EditorialStar } from "@/components/StreetIcons";
+import { DiamondTextileMotif } from "@/components/IndianPatterns";
 
 /**
- * Editorial section header echoing the Royal Blue & Warm Cream art direction:
- * Small uppercase kicker with 6-point star motif, bold Baloo 2 heading,
- * and an oversized outlined numeral in the right margin.
+ * Editorial section header with bold display heading, small Indian pixel-diamond
+ * ornament beside the oversized outlined section numeral, and warm stitched rule.
  */
 export function EditorialSectionHeader({
   number,
   numeral,
-  kicker,
   title,
   subtitle,
   action,
@@ -19,7 +17,7 @@ export function EditorialSectionHeader({
 }: {
   number?: string;
   numeral?: string;
-  kicker: string;
+  kicker?: string;
   title: React.ReactNode;
   subtitle?: React.ReactNode;
   action?: React.ReactNode;
@@ -29,19 +27,29 @@ export function EditorialSectionHeader({
   return (
     <div className={`ls-ed-header ${onDark ? "is-on-dark" : ""}`}>
       <div className="ls-ed-header-copy">
-        <span className="ls-ed-kicker">
-          <EditorialStar size={12} color={onDark ? "#B98B55" : "#B98B55"} />
-          <span>{kicker}</span>
-        </span>
         <h2 className="ls-ed-title">{title}</h2>
         {subtitle && <p className="ls-ed-subtitle">{subtitle}</p>}
       </div>
 
       <div className="ls-ed-header-right">
         {action && <div className="ls-ed-header-action">{action}</div>}
-        <span className="ls-outlined-num" aria-hidden="true">
-          {displayNumber}
-        </span>
+        <div
+          aria-hidden="true"
+          style={{
+            position: "relative",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 10,
+          }}
+        >
+          <DiamondTextileMotif
+            size={24}
+            opacity={onDark ? 0.72 : 0.68}
+            redColor={onDark ? "#DFBA8D" : "var(--ls-indian-red)"}
+            brownColor={onDark ? "#F6F4EC" : "var(--ls-earth-brown)"}
+          />
+          <span className="ls-outlined-num">{displayNumber}</span>
+        </div>
       </div>
     </div>
   );

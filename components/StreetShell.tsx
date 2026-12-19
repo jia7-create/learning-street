@@ -10,6 +10,7 @@ interface StreetShellProps {
   backLabel?: string;
   hideNav?: boolean;
   fullBleed?: boolean;
+  flushBottom?: boolean;
 }
 
 export function StreetShell({
@@ -19,12 +20,16 @@ export function StreetShell({
   backLabel,
   hideNav = false,
   fullBleed = false,
+  flushBottom = false,
 }: StreetShellProps) {
   return (
     <div className="ls-shell" style={{ backgroundColor: bg }}>
       {!hideNav && <FigmaHeader backHref={backHref} backLabel={backLabel} />}
 
-      <main className={fullBleed ? "ls-main ls-main-bleed" : "ls-main"}>
+      <main
+        className={fullBleed ? "ls-main ls-main-bleed" : "ls-main"}
+        style={flushBottom ? { paddingBottom: 0 } : undefined}
+      >
         {children}
       </main>
     </div>

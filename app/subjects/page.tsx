@@ -10,8 +10,11 @@ import { getSubjectsForClass } from "@/lib/curriculum";
 import {
   ArrowRightIcon,
   BoltIcon,
-  EditorialStar,
 } from "@/components/StreetIcons";
+import {
+  OrnamentalSectionEdge,
+  SubjectPrintStamp,
+} from "@/components/IndianPatterns";
 
 const HOUSE_THEME: Record<
   string,
@@ -58,11 +61,12 @@ export default function Subjects() {
   return (
     <StreetShell fullBleed bg="var(--ls-cream)" backHref="/hub" backLabel="Back to Street">
       <div style={{ display: "flex", flexDirection: "column", gap: "clamp(32px, 4.5vw, 56px)" }}>
-        {/* Full-Bleed Royal Blue Directory Band */}
-        <section
-          className="ls-band-royal-spread"
-          style={{ padding: "clamp(32px, 4vw, 52px) 0" }}
-        >
+        {/* Full-Bleed Royal Blue Directory Band + Organic Block-Print Scallop Transition */}
+        <div>
+          <section
+            className="ls-band-royal-spread"
+            style={{ padding: "clamp(32px, 4vw, 52px) 0" }}
+          >
           <div
             className="ls-container"
             style={{
@@ -75,21 +79,9 @@ export default function Subjects() {
             }}
           >
             <div>
-              <span
-                className="ls-ed-kicker"
-                style={{ color: "rgba(255, 248, 220, 0.9)", marginBottom: 10 }}
-              >
-                <EditorialStar size={12} /> LEARNING STREET NEIGHBOURHOOD • CLASS{" "}
-                {classLevel} •{" "}
-                {board === "ICSE"
-                  ? classLevel >= 11
-                    ? "ISC (CISCE)"
-                    : "ICSE (CISCE)"
-                  : "CBSE (NCERT)"}
-              </span>
               <h1
                 className="ls-h1"
-                style={{ color: "var(--ls-cream)", marginTop: 8 }}
+                style={{ color: "var(--ls-cream)", marginTop: 0 }}
               >
                 Explore Subject Houses
               </h1>
@@ -109,7 +101,9 @@ export default function Subjects() {
               street games.
             </p>
           </div>
-        </section>
+          </section>
+          <OrnamentalSectionEdge variant="scallop-stamp" />
+        </div>
 
         {/* Open 4-Column Architectural Subject Houses Elevation directly on Warm Cream */}
         <section className="ls-container">
@@ -152,13 +146,17 @@ export default function Subjects() {
                   >
                     <span
                       style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 8,
                         fontFamily: "var(--ls-font-display)",
                         fontSize: 22,
-                        color: "rgba(7, 80, 170, 0.38)",
+                        color: "rgba(22, 75, 131, 0.42)",
                         lineHeight: 1,
                       }}
                     >
-                      {theme.number}
+                      <span>{theme.number}</span>
+                      <SubjectPrintStamp subjectId={subj.id} size={19} />
                     </span>
                     <FigmaSubjectMotifBadge subjectId={subj.id} />
                   </div>
@@ -256,7 +254,7 @@ export default function Subjects() {
                         Up next: <strong>{nextUnmastered?.title}</strong>
                       </span>
                       <Link
-                        href={`/saa-boo-three?subject=${subj.slug}&concept=${nextUnmastered?.id}&from=/subjects`}
+                        href={`/subjects/${subj.slug}?concept=${nextUnmastered?.id}&stage=1`}
                         onClick={(e) => e.stopPropagation()}
                         style={{
                           display: "inline-flex",
@@ -264,11 +262,11 @@ export default function Subjects() {
                           gap: 3,
                           fontWeight: 700,
                           color: "var(--ls-royal)",
-                          textDecoration: "underline",
+                          textDecoration: "none",
                           flexShrink: 0,
                         }}
                       >
-                        <BoltIcon size={12} /> Revise
+                        <BoltIcon size={12} /> Revise Stone
                       </Link>
                     </div>
 
@@ -311,7 +309,7 @@ export default function Subjects() {
                             color: "var(--ls-pink-deep)",
                             fontSize: 12.5,
                             fontWeight: 800,
-                            textDecoration: "underline",
+                            textDecoration: "none",
                             cursor: "pointer",
                           }}
                         >

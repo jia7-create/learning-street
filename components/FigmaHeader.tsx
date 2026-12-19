@@ -54,21 +54,26 @@ export function FigmaHeader({
             items.push({
               label: c.title,
               sub: `${s.houseName.replace(/^The\s+/i, "")} (${s.name}) • ${ch.title}`,
-              stoneHref: `/subjects/${s.slug}?concept=${c.id}`,
-              reviseHref: `/saa-boo-three?subject=${s.slug}&concept=${c.id}&from=${pathname || "/hub"}`,
+              stoneHref: `/subjects/${s.slug}?concept=${c.id}&stage=1`,
+              reviseHref: `/subjects/${s.slug}?concept=${c.id}&stage=1`,
             });
           }
         }
       }
     }
     return items.slice(0, 7);
-  }, [searchQuery, subjects, pathname]);
+  }, [searchQuery, subjects]);
 
   const onSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (discoveryItems.length > 0) {
       router.push(discoveryItems[0].reviseHref);
       setFocused(false);
+      return;
+    }
+    // Keep dropdown open so empty search recovery ("Couldn't find that topic?") is shown
+    if (searchQuery.trim().length > 0) {
+      setFocused(true);
       return;
     }
     router.push("/subjects");
@@ -94,32 +99,33 @@ export function FigmaHeader({
 
   return (
     <header className="ls-header">
-      {/* Left: Integrated Figma Search Pill with Home Icon + Back Link + Class/Board Context */}
-      <div className="ls-header-left">
-        {backHref && (
-          <Link
-            href={backHref}
-            className="ls-btn ls-btn-ghost ls-btn-sm"
-            style={{ gap: 4, padding: "0 12px" }}
-          >
-            <span style={{ fontSize: 16, lineHeight: 1 }}>‹</span>{" "}
-            {backLabel || "Back"}
-          </Link>
-        )}
+      {/* Left: Standalone Home Icon Button + Search Pill aligned left */}
+      <div className="ls-header-left" style={{ gap: 10 }}>
+        <Link
+          href={learner ? "/hub" : "/"}
+          title="Learning Street Home"
+          aria-label="Learning Street Home"
+          style={{
+            width: 38,
+            height: 38,
+            borderRadius: 999,
+            border: "1.5px solid rgba(22, 75, 131, 0.26)",
+            backgroundColor: "#FDFCF8",
+            color: "var(--ls-royal)",
+            display: "grid",
+            placeItems: "center",
+            flexShrink: 0,
+            textDecoration: "none",
+          }}
+        >
+          <HomeIcon size={17} />
+        </Link>
 
-        {/* PAIN POINT 2: Direct Topic Discovery & 1-Click Revision Search (Integrated Home Icon inside Search Pill as in Figma) */}
-        <div style={{ position: "relative", width: "100%", maxWidth: 380 }}>
+        {/* Direct Topic Discovery & 1-Click Revision Search */}
+        <div style={{ position: "relative", flex: "1 1 200px", minWidth: 160, maxWidth: 310 }}>
           <form onSubmit={onSearchSubmit}>
             <div className={`ls-search-pill ${focused ? "is-focused" : ""}`}>
-              <Link
-                href={learner ? "/hub" : "/"}
-                title="Learning Street Home"
-                className="ls-search-home-btn"
-              >
-                <HomeIcon size={17} />
-              </Link>
-
-              <SearchIcon size={15} strokeWidth={2.2} style={{ color: "var(--ls-muted)", flexShrink: 0 }} />
+              <SearchIcon size={15} strokeWidth={2.2} style={{ color: "var(--ls-muted)", flexShrink: 0, marginLeft: 4 }} />
 
               <input
                 type="search"
@@ -212,37 +218,89 @@ export function FigmaHeader({
               ))}
             </div>
           )}
-        </div>
 
-        {/* PAIN POINTS 4 & 5: Persistent Class-Level & Board Curriculum Context Pill (Hidden on Home Screen /hub) */}
-        {learner && pathname !== "/hub" && (
-          <div
-            className="ls-context-pill"
-            title="Active Class & Board Syllabus (Remains visible across all revision screens)"
-          >
-            <select
-              aria-label="Select Class Level"
-              value={String(classLevel)}
-              onChange={(e) => handleGradeChange(e.target.value)}
-            >
-              <option value="5">Class 5</option>
-              <option value="6">Class 6</option>
-              <option value="10">Class 10</option>
-              <option value="12">Class 12 (Senior)</option>
-            </select>
-            <span style={{ color: "var(--ls-mint-ink)", opacity: 0.4 }}>•</span>
-            <select
-              aria-label="Select Curriculum Board"
-              value={board.toUpperCase() === "ICSE" ? "ICSE" : "CBSE"}
-              onChange={(e) => handleBoardChange(e.target.value)}
-            >
-              <option value="CBSE">CBSE (NCERT)</option>
-              <option value="ICSE">
-                {classLevel >= 11 ? "ISC / ICSE (CISCE)" : "ICSE (CISCE)"}
-              </option>
-            </select>
-          </div>
-        )}
+          {focused && searchQuery.trim().length > 0 && discoveryItems.length === 0 && (
+            <div className="ls-search-dropdown" role="status" aria-live="polite">
+              <div style={{ padding: "8px 10px 6px" }}>
+                <span
+                  className="ls-eyebrow"
+                  style={{ fontSize: 10, color: "var(--ls-ochre-ink)", display: "block", marginBottom: 4 }}
+                >
+                  NO EXACT TOPIC MATCH FOR &ldquo;{searchQuery.trim()}&rdquo;
+                </span>
+                <strong style={{ display: "block", fontSize: 15, color: "var(--ls-royal)", marginBottom: 4 }}>
+                  Couldn&apos;t find that topic?
+                </strong>
+                <p style={{ margin: "0 0 10px", fontSize: 12.5, color: "var(--ls-ink-secondary)", lineHeight: 1.45 }}>
+                  Try a simpler keyword like &ldquo;Angles&rdquo;, &ldquo;Roots&rdquo;, &ldquo;Tense&rdquo;, or browse a subject house below.
+                </p>
+
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>
+                  {subjects.slice(0, 4).map((s) => {
+                    const firstC = s.chapters[0]?.concepts[0];
+                    if (!firstC) return null;
+                    return (
+                      <Link
+                        key={firstC.id}
+                        href={`/subjects/${s.slug}?concept=${firstC.id}&stage=1`}
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={() => setFocused(false)}
+                        style={{
+                          fontSize: 11.5,
+                          fontWeight: 700,
+                          color: "var(--ls-royal)",
+                          padding: "4px 9px",
+                          borderRadius: 999,
+                          backgroundColor: "rgba(22, 75, 131, 0.08)",
+                          textDecoration: "none",
+                        }}
+                      >
+                        {firstC.title}
+                      </Link>
+                    );
+                  })}
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                    gap: 10,
+                    paddingTop: 8,
+                    borderTop: "1px solid #eef0f4",
+                  }}
+                >
+                  <button
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => setSearchQuery("")}
+                    className="ls-btn ls-btn-secondary ls-btn-sm"
+                    style={{ minHeight: 28, padding: "0 10px", fontSize: 11.5 }}
+                  >
+                    Clear search
+                  </button>
+                  <Link
+                    href="/subjects"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => setFocused(false)}
+                    style={{ fontSize: 12, fontWeight: 700, color: "var(--ls-royal)", textDecoration: "none" }}
+                  >
+                    Browse Subject Houses
+                  </Link>
+                  <Link
+                    href="/hub"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => setFocused(false)}
+                    style={{ fontSize: 12, fontWeight: 700, color: "var(--ls-ink-secondary)", textDecoration: "none" }}
+                  >
+                    Back to the Street
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Right: Top Audio Mixer + Figma Navigation Links, Prominent Pill Buttons & Resident Profile */}
