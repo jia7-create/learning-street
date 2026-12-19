@@ -1647,13 +1647,14 @@ export function SaaBooThreeHandsArt({
       className={`ls-sbt-scene ${flipping ? "is-chanting" : "is-idle"}`}
       style={{
         position: "relative",
-        width: 288,
-        height: 214,
+        width: "100%",
+        maxWidth: 320,
+        aspectRatio: "272 / 216",
         userSelect: "none",
       }}
     >
       <svg
-        viewBox="0 0 320 238"
+        viewBox="24 22 272 216"
         style={{ width: "100%", height: "100%", display: "block", overflow: "visible" }}
       >
         <defs>

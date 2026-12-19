@@ -335,7 +335,7 @@ export default function SaaBooThree() {
                 alignItems: "center",
                 justifyContent: "center",
                 cursor: "pointer",
-                padding: "24px 20px",
+                padding: "18px 20px 16px",
                 borderRadius: "140px 140px 28px 28px",
                 backgroundColor: "var(--ls-cream)",
                 position: "relative",
