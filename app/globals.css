@@ -916,12 +916,12 @@ button:focus-visible {
 .ls-hub-hero {
   position: relative;
   width: 100%;
-  min-height: clamp(760px, 112vh, 1280px);
-  padding: 0 clamp(4px, 1vw, 16px) 0 clamp(16px, 2.5vw, 40px);
+  min-height: clamp(1040px, 155vh, 1800px);
+  padding: 0 0 0 clamp(16px, 2.5vw, 40px);
   display: grid;
-  grid-template-columns: minmax(460px, 0.82fr) minmax(0, 1.18fr);
+  grid-template-columns: minmax(460px, 0.78fr) minmax(0, 1.22fr);
   align-items: center;
-  gap: clamp(8px, 1.2vw, 20px);
+  gap: clamp(8px, 1vw, 16px);
   background-color: var(--ls-cream);
   border-bottom: none;
   overflow: hidden;
@@ -932,25 +932,25 @@ button:focus-visible {
   position: relative;
   z-index: 6;
   width: 100%;
-  max-width: 760px;
+  max-width: 820px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(18px, 2.4vh, 28px);
+  gap: clamp(20px, 2.6vh, 32px);
   padding: 0;
   background: transparent;
   color: var(--ls-royal);
 }
 .ls-hub-intro .ls-hub-title {
   color: var(--ls-royal);
-  font-size: clamp(3.1rem, 4.9vw, 5.2rem);
+  font-size: clamp(3.6rem, 5.8vw, 6.4rem);
   line-height: 1.02;
 }
 .ls-hub-intro .ls-hub-title-pink { color: var(--ls-ochre); }
 .ls-hub-intro .ls-hub-subtitle {
   color: #35404B;
-  font-size: clamp(18.5px, 1.55vw, 22px);
-  max-width: 640px;
+  font-size: clamp(20px, 1.75vw, 25px);
+  max-width: 680px;
 }
 .ls-hub-intro a:not(.ls-hub-revise-btn),
 .ls-hub-intro button:not(.ls-hub-revise-btn) {
@@ -961,10 +961,10 @@ button:focus-visible {
   background-color: #0F3E73;
   color: var(--ls-cream);
   border-color: #0F3E73;
-  min-width: 300px;
-  min-height: 70px;
-  padding: 0 36px;
-  font-size: 20px;
+  min-width: 340px;
+  min-height: 78px;
+  padding: 0 40px;
+  font-size: 22px;
   font-weight: 800;
   box-shadow: 0 5px 0 #B98B55;
 }
@@ -1203,7 +1203,7 @@ button:focus-visible {
 
 .ls-hub-street-artwork {
   width: 100%;
-  height: clamp(740px, 108vh, 1240px);
+  height: clamp(1000px, 150vh, 1750px);
   display: flex;
   align-items: center;
   justify-content: center;
