@@ -916,12 +916,12 @@ button:focus-visible {
 .ls-hub-hero {
   position: relative;
   width: 100%;
-  min-height: calc(100dvh - 72px);
-  padding: clamp(4px, 1vh, 14px) clamp(8px, 1.5vw, 24px) clamp(4px, 1vh, 14px) clamp(20px, 3vw, 48px);
+  min-height: clamp(760px, 112vh, 1280px);
+  padding: 0 clamp(4px, 1vw, 16px) 0 clamp(16px, 2.5vw, 40px);
   display: grid;
-  grid-template-columns: minmax(440px, 0.86fr) minmax(0, 1.14fr);
+  grid-template-columns: minmax(460px, 0.82fr) minmax(0, 1.18fr);
   align-items: center;
-  gap: clamp(12px, 1.8vw, 28px);
+  gap: clamp(8px, 1.2vw, 20px);
   background-color: var(--ls-cream);
   border-bottom: none;
   overflow: hidden;
@@ -932,25 +932,25 @@ button:focus-visible {
   position: relative;
   z-index: 6;
   width: 100%;
-  max-width: 660px;
+  max-width: 760px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(16px, 2vh, 24px);
+  gap: clamp(18px, 2.4vh, 28px);
   padding: 0;
   background: transparent;
   color: var(--ls-royal);
 }
 .ls-hub-intro .ls-hub-title {
   color: var(--ls-royal);
-  font-size: clamp(2.65rem, 4.05vw, 4.15rem);
-  line-height: 1.04;
+  font-size: clamp(3.1rem, 4.9vw, 5.2rem);
+  line-height: 1.02;
 }
 .ls-hub-intro .ls-hub-title-pink { color: var(--ls-ochre); }
 .ls-hub-intro .ls-hub-subtitle {
   color: #35404B;
-  font-size: clamp(17px, 1.38vw, 19.5px);
-  max-width: 580px;
+  font-size: clamp(18.5px, 1.55vw, 22px);
+  max-width: 640px;
 }
 .ls-hub-intro a:not(.ls-hub-revise-btn),
 .ls-hub-intro button:not(.ls-hub-revise-btn) {
@@ -961,10 +961,10 @@ button:focus-visible {
   background-color: #0F3E73;
   color: var(--ls-cream);
   border-color: #0F3E73;
-  min-width: 264px;
-  min-height: 64px;
-  padding: 0 32px;
-  font-size: 18px;
+  min-width: 300px;
+  min-height: 70px;
+  padding: 0 36px;
+  font-size: 20px;
   font-weight: 800;
   box-shadow: 0 5px 0 #B98B55;
 }
@@ -1203,7 +1203,7 @@ button:focus-visible {
 
 .ls-hub-street-artwork {
   width: 100%;
-  height: clamp(560px, calc(100dvh - 84px), 940px);
+  height: clamp(740px, 108vh, 1240px);
   display: flex;
   align-items: center;
   justify-content: center;
