@@ -568,7 +568,7 @@ export default function Hub() {
             <div className="ls-hub-street-artwork" style={{ position: "relative", zIndex: 1 }}>
               <FigmaStreetScene
                 heroCrop
-                viewBox="60 75 1040 1190"
+                viewBox="40 45 1100 1235"
                 hotspots={streetHotspots}
                 onNavigate={handleStreetNavigate}
               />

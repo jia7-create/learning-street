@@ -714,8 +714,9 @@ export function FigmaStreetScene({
   return (
     <svg
       viewBox={viewBox}
+      preserveAspectRatio="xMidYMid meet"
       className={`ls-living-svg ${paused ? "ls-scene-paused" : ""} ${className}`}
-      style={{ width: "100%", height: "100%", display: "block", ...style }}
+      style={{ width: "100%", height: "100%", maxHeight: "100%", display: "block", ...style }}
       aria-label="Learning Street living isometric Indian neighbourhood"
     >
       <defs>

@@ -916,7 +916,7 @@ button:focus-visible {
 .ls-hub-hero {
   position: relative;
   width: 100%;
-  min-height: clamp(640px, 92vh, 900px);
+  min-height: clamp(620px, 86vh, 860px);
   background-color: var(--ls-cream);
   border-bottom: none;
   overflow: hidden;
@@ -1192,21 +1192,24 @@ button:focus-visible {
   top: 0;
   bottom: 0;
   right: 0;
-  width: 62%;
-  padding: 6px clamp(4px, 1vw, 14px) 6px 0;
+  width: 58%;
+  padding: clamp(20px, 3vh, 36px) clamp(20px, 3vw, 48px) clamp(20px, 3vh, 36px) 0;
   background: transparent;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   overflow: visible;
 }
 
 .ls-hub-street-artwork {
   width: 100%;
   height: 100%;
+  max-width: 780px;
+  max-height: 100%;
+  aspect-ratio: 1100 / 1235;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
 }
 
 /* Typographic Street Map Annotations Over the Isometric Street (No Sticker Boxes) */
@@ -1939,10 +1942,17 @@ button:focus-visible {
   .ls-hub-street-stage {
     position: relative;
     width: 100%;
-    min-height: 520px;
-    padding: 12px;
+    min-height: auto;
+    padding: clamp(16px, 3vw, 28px) clamp(20px, 4vw, 40px) clamp(24px, 4vw, 36px);
+    justify-content: center;
   }
-  .ls-hub-street-artwork { height: 500px; }
+  .ls-hub-street-artwork {
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    aspect-ratio: 1100 / 1235;
+    margin: 0 auto;
+  }
   .ls-neighbourhood-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2053,11 +2063,15 @@ button:focus-visible {
     height: 460px;
   }
   .ls-hub-street-stage {
-    min-height: 350px;
-    padding: 10px 8px;
+    min-height: auto;
+    padding: 12px 12px 24px;
   }
   .ls-hub-street-artwork {
-    height: 330px;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    aspect-ratio: 1100 / 1235;
+    margin: 0 auto;
   }
   .ls-house-hotspot {
     padding: 3px 6px 3px 5px;
