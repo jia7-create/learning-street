@@ -912,11 +912,16 @@ button:focus-visible {
   width: 100%;
 }
 
-/* Full-Bleed Asymmetric Editorial Hero: Solid Royal Blue Left + Open Warm Cream Street Right */
+/* Full-Bleed Asymmetric Editorial Hero: Stable Two-Column CSS Grid */
 .ls-hub-hero {
   position: relative;
   width: 100%;
-  min-height: clamp(680px, 94vh, 960px);
+  min-height: calc(100dvh - 72px);
+  padding: clamp(12px, 1.8vh, 24px) clamp(16px, 2.5vw, 40px) clamp(12px, 1.8vh, 24px) clamp(24px, 4vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(400px, 0.84fr) minmax(0, 1.16fr);
+  align-items: center;
+  gap: clamp(16px, 2vw, 32px);
   background-color: var(--ls-cream);
   border-bottom: none;
   overflow: hidden;
@@ -924,24 +929,21 @@ button:focus-visible {
 
 /* Text lives directly on the street canvas: one continuous composition */
 .ls-hub-intro {
-  position: absolute;
+  position: relative;
   z-index: 6;
-  left: 0;
-  top: 47%;
-  transform: translateY(-50%);
-  margin-left: clamp(24px, 4.5vw, 72px);
-  width: min(46%, 680px);
+  width: 100%;
+  max-width: 600px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
+  gap: clamp(14px, 1.8vh, 20px);
   padding: 0;
   background: transparent;
   color: var(--ls-royal);
 }
 .ls-hub-intro .ls-hub-title {
   color: var(--ls-royal);
-  font-size: clamp(2.55rem, 3.85vw, 3.75rem);
+  font-size: clamp(2.25rem, 3.45vw, 3.6rem);
   line-height: 1.05;
 }
 .ls-hub-intro .ls-hub-title-pink { color: var(--ls-ochre); }
@@ -1188,25 +1190,23 @@ button:focus-visible {
 
 /* Open Isometric Neighbourhood Canvas Directly on Warm Cream (Zero Container Box) */
 .ls-hub-street-stage {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: 65%;
-  padding: 4px clamp(8px, 1.5vw, 24px) 4px 0;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
   background: transparent;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   overflow: visible;
 }
 
 .ls-hub-street-artwork {
   width: 100%;
-  height: 100%;
+  height: clamp(500px, calc(100dvh - 104px), 860px);
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
 }
 
 /* Typographic Street Map Annotations Over the Isometric Street (No Sticker Boxes) */
@@ -1912,8 +1912,9 @@ button:focus-visible {
 @media (max-width: 1180px) {
   .ls-hub-hero {
     min-height: auto;
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: 1fr;
+    padding: clamp(28px, 4vw, 44px) clamp(20px, 4vw, 48px) clamp(24px, 4vw, 36px);
+    gap: 20px;
   }
   .ls-hub-hero::before {
     inset: 0 0 auto 0;
@@ -1923,12 +1924,9 @@ button:focus-visible {
     mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
   }
   .ls-hub-intro {
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: none;
+    max-width: 100%;
     width: 100%;
-    padding: clamp(28px, 4vw, 44px) clamp(20px, 4vw, 48px) 0;
+    padding: 0;
   }
   .ls-hub-footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1937,12 +1935,18 @@ button:focus-visible {
     display: none;
   }
   .ls-hub-street-stage {
-    position: relative;
     width: 100%;
-    min-height: 520px;
-    padding: 12px;
+    height: auto;
+    min-height: auto;
+    padding: 0;
   }
-  .ls-hub-street-artwork { height: 500px; }
+  .ls-hub-street-artwork {
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    aspect-ratio: 1040 / 1190;
+    margin: 0 auto;
+  }
   .ls-neighbourhood-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2052,12 +2056,19 @@ button:focus-visible {
   .ls-welcome-street-wrap {
     height: 460px;
   }
+  .ls-hub-hero {
+    padding: 20px 16px 24px;
+  }
   .ls-hub-street-stage {
-    min-height: 350px;
-    padding: 10px 8px;
+    min-height: auto;
+    padding: 0;
   }
   .ls-hub-street-artwork {
-    height: 330px;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    aspect-ratio: 1040 / 1190;
+    margin: 0 auto;
   }
   .ls-house-hotspot {
     padding: 3px 6px 3px 5px;
