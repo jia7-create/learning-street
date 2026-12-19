@@ -912,11 +912,18 @@ button:focus-visible {
   width: 100%;
 }
 
-/* Full-Bleed Asymmetric Editorial Hero: Solid Royal Blue Left + Open Warm Cream Street Right */
+/* Full-Bleed Asymmetric Editorial Hero: Fits Above the Fold With Balanced Two-Column Grid */
 .ls-hub-hero {
   position: relative;
   width: 100%;
-  min-height: clamp(620px, 86vh, 860px);
+  height: calc(100dvh - 70px);
+  min-height: 540px;
+  max-height: 820px;
+  padding-inline: max(clamp(20px, 4vw, 60px), calc((100vw - 1380px) / 2 + clamp(20px, 4vw, 60px)));
+  display: grid;
+  grid-template-columns: minmax(360px, 44%) minmax(0, 56%);
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 40px);
   background-color: var(--ls-cream);
   border-bottom: none;
   overflow: hidden;
@@ -924,24 +931,21 @@ button:focus-visible {
 
 /* Text lives directly on the street canvas: one continuous composition */
 .ls-hub-intro {
-  position: absolute;
+  position: relative;
   z-index: 6;
-  left: 0;
-  top: 47%;
-  transform: translateY(-50%);
-  margin-left: max(clamp(20px, 4vw, 60px), calc((100vw - 1380px) / 2 + clamp(20px, 4vw, 60px)));
-  width: min(46%, 620px);
+  width: 100%;
+  max-width: 560px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
+  gap: clamp(14px, 1.8vh, 20px);
   padding: 0;
   background: transparent;
   color: var(--ls-royal);
 }
 .ls-hub-intro .ls-hub-title {
   color: var(--ls-royal);
-  font-size: clamp(2.55rem, 3.85vw, 3.75rem);
+  font-size: clamp(2.35rem, 3.65vw, 3.65rem);
   line-height: 1.05;
 }
 .ls-hub-intro .ls-hub-title-pink { color: var(--ls-ochre); }
@@ -1188,25 +1192,24 @@ button:focus-visible {
 
 /* Open Isometric Neighbourhood Canvas Directly on Warm Cream (Zero Container Box) */
 .ls-hub-street-stage {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: 58%;
-  padding: clamp(20px, 3vh, 36px) clamp(20px, 3vw, 48px) clamp(20px, 3vh, 36px) 0;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  padding: clamp(12px, 2vh, 24px) 0;
   background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .ls-hub-street-artwork {
   width: 100%;
   height: 100%;
-  max-width: 780px;
-  max-height: 100%;
-  aspect-ratio: 1100 / 1235;
+  max-width: 740px;
+  max-height: calc(100dvh - 110px);
+  aspect-ratio: 1110 / 1245;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1914,9 +1917,12 @@ button:focus-visible {
 
 @media (max-width: 1180px) {
   .ls-hub-hero {
+    height: auto;
     min-height: auto;
+    max-height: none;
     display: flex;
     flex-direction: column;
+    padding-inline: clamp(20px, 4vw, 48px);
   }
   .ls-hub-hero::before {
     inset: 0 0 auto 0;
@@ -1927,11 +1933,9 @@ button:focus-visible {
   }
   .ls-hub-intro {
     position: relative;
-    left: auto;
-    top: auto;
-    transform: none;
+    max-width: 100%;
     width: 100%;
-    padding: clamp(28px, 4vw, 44px) clamp(20px, 4vw, 48px) 0;
+    padding: clamp(28px, 4vw, 44px) 0 0;
   }
   .ls-hub-footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1942,15 +1946,17 @@ button:focus-visible {
   .ls-hub-street-stage {
     position: relative;
     width: 100%;
+    height: auto;
     min-height: auto;
-    padding: clamp(16px, 3vw, 28px) clamp(20px, 4vw, 40px) clamp(24px, 4vw, 36px);
+    padding: clamp(16px, 3vw, 28px) 0 clamp(24px, 4vw, 36px);
     justify-content: center;
   }
   .ls-hub-street-artwork {
     width: 100%;
-    max-width: 640px;
+    max-width: 620px;
     height: auto;
-    aspect-ratio: 1100 / 1235;
+    max-height: none;
+    aspect-ratio: 1110 / 1245;
     margin: 0 auto;
   }
   .ls-neighbourhood-strip {
@@ -2062,15 +2068,18 @@ button:focus-visible {
   .ls-welcome-street-wrap {
     height: 460px;
   }
+  .ls-hub-hero {
+    padding-inline: 16px;
+  }
   .ls-hub-street-stage {
     min-height: auto;
-    padding: 12px 12px 24px;
+    padding: 12px 0 24px;
   }
   .ls-hub-street-artwork {
     width: 100%;
-    max-width: 440px;
+    max-width: 420px;
     height: auto;
-    aspect-ratio: 1100 / 1235;
+    aspect-ratio: 1110 / 1245;
     margin: 0 auto;
   }
   .ls-house-hotspot {
