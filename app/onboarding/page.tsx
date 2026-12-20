@@ -104,7 +104,7 @@ export default function Onboarding() {
       </div>
 
       <section
-        className="onboarding-card"
+        className="onboarding-card ls-page-zoom"
         style={{
           margin: "auto",
           padding: "36px 42px",

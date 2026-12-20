@@ -483,10 +483,26 @@ export default function SaaBooThree() {
                     className={`${
                       isTossed ? "ls-btn ls-btn-primary" : "ls-btn ls-btn-secondary"
                     } ls-btn-sm`}
-                    style={{ width: "100%", justifyContent: "space-between" }}
+                    style={{
+                      width: "100%",
+                      justifyContent: "space-between",
+                      padding: "0 12px",
+                      gap: 6,
+                      fontSize: 11.5,
+                      minWidth: 0,
+                      overflow: "hidden",
+                    }}
                   >
-                    <span>Play {g.name}</span>
-                    <ArrowRightIcon size={14} />
+                    <span
+                      style={{
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      Play {g.name}
+                    </span>
+                    <ArrowRightIcon size={13} style={{ flexShrink: 0 }} />
                   </button>
                 </div>
               );

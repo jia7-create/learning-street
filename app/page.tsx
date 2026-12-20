@@ -99,6 +99,7 @@ export default function Welcome() {
         >
           {/* Left: Clean Headline, Concise Copy & Prominent Primary CTA */}
           <div
+            className="ls-page-zoom"
             style={{
               display: "flex",
               flexDirection: "column",
