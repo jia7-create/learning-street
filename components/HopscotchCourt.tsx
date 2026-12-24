@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId, useState } from "react";
+import React, { useId } from "react";
 import Link from "next/link";
 import type { ConceptStoneView } from "@/lib/curriculum";
 import type { ConceptProgressDetail } from "@/lib/revision-engine";
@@ -195,7 +195,6 @@ function StreetHopscotchStone({
   theme,
   compact = false,
   isApex = false,
-  onHover,
   onClick,
 }: {
   stone: ConceptStoneView;
@@ -208,7 +207,6 @@ function StreetHopscotchStone({
   theme: SubjectAccentTheme;
   compact?: boolean;
   isApex?: boolean;
-  onHover: (stone: ConceptStoneView | null, stateLabel?: string) => void;
   onClick: () => void;
 }) {
   const irr = isApex
@@ -250,10 +248,7 @@ function StreetHopscotchStone({
     <button
       type="button"
       onClick={onClick}
-      onMouseEnter={() => onHover(stone, statusLabel)}
-      onMouseLeave={() => onHover(null)}
-      onFocus={() => onHover(stone, statusLabel)}
-      onBlur={() => onHover(null)}
+      title={`Stone ${index + 1}: ${stone.title} (${statusLabel})`}
       aria-pressed={selected}
       aria-label={`Stone ${index + 1}: ${stone.title} (${statusLabel})`}
       className={`ls-hop-stone-btn ${isCompleted ? "is-completed" : ""} ${
@@ -523,12 +518,6 @@ export function StreetHopscotchCourt({
 }) {
   const uid = useId().replace(/:/g, "");
   const theme = getSubjectAccentTheme(subjectId);
-  const [hoveredInfo, setHoveredInfo] = useState<{
-    stone: ConceptStoneView;
-    label: string;
-  } | null>(null);
-
-  const activeStone = stones[selectedStoneIdx] || stones[0];
 
   const resolveVisualState = (stone: ConceptStoneView, idx: number): VisualStoneState => {
     const detail = conceptStatusMap.get(stone.id);
@@ -543,92 +532,6 @@ export function StreetHopscotchCourt({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-      {/* Clear 3-State Visual Key + Live Hover Concept Readout */}
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "8px 14px",
-          minHeight: 28,
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            gap: "6px 14px",
-            fontSize: 11.5,
-            fontWeight: 700,
-            color: "var(--ls-ink-secondary)",
-          }}
-        >
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <i
-              aria-hidden="true"
-              style={{
-                width: 12,
-                height: 12,
-                borderRadius: 4,
-                background: theme.stoneCompleted,
-                border: `1.5px solid ${theme.stoneEdge}`,
-                display: "inline-block",
-              }}
-            />
-            Completed
-          </span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <i
-              aria-hidden="true"
-              style={{
-                width: 12,
-                height: 12,
-                borderRadius: 4,
-                background: theme.tintBg,
-                border: "2px solid #1E2D4D",
-                display: "inline-block",
-              }}
-            />
-            Current / Next
-          </span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <i
-              aria-hidden="true"
-              style={{
-                width: 12,
-                height: 12,
-                borderRadius: 4,
-                background: "#EDE3CE",
-                border: "1.4px dashed #8C7458",
-                display: "inline-block",
-              }}
-            />
-            Upcoming
-          </span>
-        </div>
-
-        {/* Hover / Active Concept Chalk Readout */}
-        <span
-          aria-live="polite"
-          style={{
-            fontSize: 12,
-            fontWeight: 700,
-            color: hoveredInfo ? theme.ink : "var(--ls-royal)",
-            backgroundColor: hoveredInfo ? theme.tintBg : "rgba(238, 230, 212, 0.55)",
-            padding: "4px 11px",
-            borderRadius: 999,
-            border: `1px solid ${hoveredInfo ? theme.stoneCompleted : "rgba(116, 93, 66, 0.25)"}`,
-            transition: "all 0.16s ease",
-          }}
-        >
-          {hoveredInfo
-            ? `Stone ${hoveredInfo.stone.stoneNumber}: ${hoveredInfo.stone.title} — ${hoveredInfo.label}`
-            : `Standing on Stone ${selectedStoneIdx + 1}: ${activeStone?.title}`}
-        </span>
-      </div>
-
       {/* Open Hopscotch Court (No Outer Box or Background — Tiles, Girl & Plant Directly on Page) */}
       <div
         data-ls-scroll-section
@@ -813,11 +716,6 @@ export function StreetHopscotchCourt({
                             isHopping={isHopping && selectedStoneIdx === idx}
                             theme={theme}
                             compact
-                            onHover={(st, lbl) =>
-                              setHoveredInfo(
-                                st && lbl ? { stone: st, label: lbl } : null
-                              )
-                            }
                             onClick={() => onSelectStone(idx)}
                           />
                         ) : null
@@ -852,9 +750,6 @@ export function StreetHopscotchCourt({
                       isHopping={isHopping && selectedStoneIdx === idx}
                       theme={theme}
                       isApex={isApex}
-                      onHover={(s, lbl) =>
-                        setHoveredInfo(s && lbl ? { stone: s, label: lbl } : null)
-                      }
                       onClick={() => onSelectStone(idx)}
                     />
                   </div>

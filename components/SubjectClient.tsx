@@ -10,15 +10,15 @@ import { getConceptStatusDetail } from "@/lib/revision-engine";
 import { ConceptStoneExperience } from "@/components/ConceptStoneExperience";
 import { StreetHopscotchCourt } from "@/components/HopscotchCourt";
 import { getSubjectAccentTheme } from "@/components/StreetIllustrations";
-import { games } from "@/lib/games";
-import { ctaMap } from "@/lib/cta-map";
 import { EditorialSectionHeader } from "@/components/EditorialPrimitives";
 import {
+  GeometricDivider,
   OrnamentalSectionEdge,
   SubjectPrintStamp,
 } from "@/components/IndianPatterns";
 import {
   ArrowRightIcon,
+  BoltIcon,
   ChatIcon,
   FootstepsIcon,
 } from "@/components/StreetIcons";
@@ -346,190 +346,435 @@ export default function SubjectClient({ slug }: { slug: string }) {
         </div>
 
         {/* ============================================================
-            2. STREET HOPSCOTCH PROGRESS HEADER & MATERIALS TOGGLE
+            2. OPEN CONNECTED POWERLINE / CELL-TOWER PROGRESSION ON CREAM
             ============================================================ */}
         <section className="ls-container">
-          <EditorialSectionHeader
-            numeral="01"
-            kicker="Street Hopscotch Progress"
-            title={`${masteryPct}% ${subject.name} revised`}
-            action={
-              <div style={{ display: "flex", gap: 18 }}>
-                <button
-                  type="button"
-                  onClick={() => setProgressTab("revised")}
-                  style={{
-                    padding: "4px 2px",
-                    border: "none",
-                    borderBottom:
-                      progressTab === "revised"
-                        ? `2.5px solid ${accentTheme.stoneCompleted}`
-                        : "2.5px solid transparent",
-                    background: "transparent",
-                    color:
-                      progressTab === "revised"
-                        ? "var(--ls-royal)"
-                        : "var(--ls-muted)",
-                    fontSize: 14,
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
-                >
-                  Hopscotch Court
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setProgressTab("materials")}
-                  style={{
-                    padding: "4px 2px",
-                    border: "none",
-                    borderBottom:
-                      progressTab === "materials"
-                        ? `2.5px solid ${accentTheme.stoneCompleted}`
-                        : "2.5px solid transparent",
-                    background: "transparent",
-                    color:
-                      progressTab === "materials"
-                        ? "var(--ls-royal)"
-                        : "var(--ls-muted)",
-                    fontSize: 14,
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
-                >
-                  Your Materials
-                </button>
-              </div>
-            }
-          />
-
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 12,
-              marginTop: 14,
-            }}
-          >
-            <span
-              style={{
-                fontSize: 13.5,
-                fontWeight: 600,
-                color: "var(--ls-ink)",
-              }}
-            >
-              {remainingCount}{" "}
-              {remainingCount === 1 ? "concept stone" : "concept stones"}{" "}
-              remaining
-              <span
-                style={{
-                  marginLeft: 10,
-                  fontSize: 12.5,
-                  color: "var(--ls-muted)",
-                  fontWeight: 500,
-                }}
-              >
-                ({masteredCount} of {allConcepts.length} stones completed — hop
-                onto any stone below to revise!)
-              </span>
-            </span>
-
-            {subject.chapters.length > 1 && (
-              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                {subject.chapters.map((ch, idx) => (
+          <div style={{ padding: "8px 0 12px" }}>
+            <EditorialSectionHeader
+              numeral="01"
+              kicker="Concept Powerline"
+              title={`${masteryPct}% ${subject.name} revised`}
+              action={
+                <div style={{ display: "flex", gap: 18 }}>
                   <button
-                    key={ch.id}
                     type="button"
-                    onClick={() => {
-                      setSelectedChapterIdx(idx);
-                      setSelectedStoneIdx(0);
-                    }}
-                    className={`ls-btn ls-btn-sm ${
-                      idx === selectedChapterIdx
-                        ? "ls-btn-primary"
-                        : "ls-btn-ghost"
-                    }`}
-                  >
-                    Ch {ch.number}: {ch.title}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {progressTab === "materials" && (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
-                borderTop: "1px solid rgba(7, 80, 170, 0.14)",
-                marginTop: 16,
-              }}
-            >
-              {stones.map((st, idx) => {
-                const isDone =
-                  progress.masteredConcepts.includes(st.id) ||
-                  conceptStatusMap.get(st.id)?.status === "revised";
-                return (
-                  <div
-                    key={st.id}
-                    onClick={() => {
-                      handleSelectStone(idx);
-                      setProgressTab("revised");
-                    }}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        handleSelectStone(idx);
-                        setProgressTab("revised");
-                      }
-                    }}
+                    onClick={() => setProgressTab("revised")}
                     style={{
-                      padding: "16px 14px",
-                      borderBottom: "1px solid rgba(7, 80, 170, 0.14)",
+                      padding: "4px 2px",
+                      border: "none",
+                      borderBottom:
+                        progressTab === "revised"
+                          ? `2.5px solid ${accentTheme.stoneCompleted}`
+                          : "2.5px solid transparent",
+                      background: "transparent",
+                      color:
+                        progressTab === "revised"
+                          ? "var(--ls-royal)"
+                          : "var(--ls-muted)",
+                      fontSize: 14,
+                      fontWeight: 700,
                       cursor: "pointer",
                     }}
                   >
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        fontSize: 11,
-                        fontWeight: 800,
-                        color: isDone ? accentTheme.ink : "var(--ls-muted)",
-                        marginBottom: 4,
+                    Powerline View
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setProgressTab("materials")}
+                    style={{
+                      padding: "4px 2px",
+                      border: "none",
+                      borderBottom:
+                        progressTab === "materials"
+                          ? `2.5px solid ${accentTheme.stoneCompleted}`
+                          : "2.5px solid transparent",
+                      background: "transparent",
+                      color:
+                        progressTab === "materials"
+                          ? "var(--ls-royal)"
+                          : "var(--ls-muted)",
+                      fontSize: 14,
+                      fontWeight: 700,
+                      cursor: "pointer",
+                    }}
+                  >
+                    Your Materials
+                  </button>
+                </div>
+              }
+            />
+
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 12,
+                marginTop: 14,
+                marginBottom: 16,
+              }}
+            >
+              <span
+                style={{
+                  fontSize: 13.5,
+                  fontWeight: 600,
+                  color: "var(--ls-ink)",
+                }}
+              >
+                {remainingCount}{" "}
+                {remainingCount === 1 ? "concept" : "concepts"} remaining
+                <span
+                  style={{
+                    marginLeft: 10,
+                    fontSize: 12.5,
+                    color: "var(--ls-muted)",
+                    fontWeight: 500,
+                  }}
+                >
+                  ({masteredCount} of {allConcepts.length} towers lit — click any
+                  tower or complete a concept to light the powerline!)
+                </span>
+              </span>
+
+              {subject.chapters.length > 1 && (
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                  {subject.chapters.map((ch, idx) => (
+                    <button
+                      key={ch.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedChapterIdx(idx);
+                        setSelectedStoneIdx(0);
                       }}
+                      className={`ls-btn ls-btn-sm ${
+                        idx === selectedChapterIdx
+                          ? "ls-btn-primary"
+                          : "ls-btn-ghost"
+                      }`}
                     >
-                      <span>STONE {idx + 1}</span>
-                      <span>{isDone ? "✓ COMPLETED" : "UPCOMING"}</span>
-                    </div>
-                    <strong
-                      style={{
-                        display: "block",
-                        fontSize: 14,
-                        color: "var(--ls-royal)",
-                      }}
-                    >
-                      {st.title}
-                    </strong>
-                    <p
-                      style={{
-                        margin: "4px 0 0",
-                        fontSize: 12.5,
-                        color: "var(--ls-ink-secondary)",
-                        lineHeight: 1.45,
-                      }}
-                    >
-                      {st.summary}
-                    </p>
-                  </div>
-                );
-              })}
+                      Ch {ch.number}: {ch.title}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
+
+            {progressTab === "revised" ? (
+              /* Horizontal Connected Cell-Phone / Powerline Towers Row */
+              <div
+                className="ls-powerline-grid"
+                style={{
+                  position: "relative",
+                  display: "grid",
+                  gridTemplateColumns: `repeat(${stones.length}, minmax(0, 1fr))`,
+                  gap: 8,
+                  alignItems: "start",
+                  paddingTop: 6,
+                }}
+              >
+                {stones.map((st, idx) => {
+                  const isLit =
+                    progress.masteredConcepts.includes(st.id) ||
+                    conceptStatusMap.get(st.id)?.status === "revised";
+                  const isSelected = selectedStoneIdx === idx;
+                  const prevLit =
+                    idx > 0 &&
+                    (progress.masteredConcepts.includes(stones[idx - 1].id) ||
+                      conceptStatusMap.get(stones[idx - 1].id)?.status ===
+                        "revised");
+                  const segmentEnergized = prevLit && isLit;
+                  const segmentPartial = prevLit || isLit;
+
+                  return (
+                    <div
+                      key={st.id}
+                      onClick={() => handleSelectStone(idx)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ")
+                          handleSelectStone(idx);
+                      }}
+                      style={{
+                        position: "relative",
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        textAlign: "center",
+                        cursor: "pointer",
+                        padding: "4px 6px",
+                      }}
+                      title={`${st.title} — ${
+                        isLit
+                          ? "Tower Lit (Mastered!)"
+                          : "Click to select this concept"
+                      }`}
+                    >
+                      {/* Double Horizontal Powerline Wires Connecting from Previous Tower to This Tower */}
+                      {idx > 0 && (
+                        <svg
+                          viewBox="0 0 100 20"
+                          preserveAspectRatio="none"
+                          style={{
+                            position: "absolute",
+                            top: 16,
+                            left: "-50%",
+                            width: "100%",
+                            height: 16,
+                            zIndex: 1,
+                            pointerEvents: "none",
+                          }}
+                        >
+                          {/* Upper Power Cable */}
+                          <line
+                            x1="8"
+                            y1="4"
+                            x2="92"
+                            y2="4"
+                            stroke={
+                              segmentEnergized
+                                ? "#16a34a"
+                                : segmentPartial
+                                  ? "#0f1014"
+                                  : "#cbd5e1"
+                            }
+                            strokeWidth={segmentEnergized ? "2.4" : "1.6"}
+                          />
+                          {/* Lower Power Cable */}
+                          <line
+                            x1="8"
+                            y1="11"
+                            x2="92"
+                            y2="11"
+                            stroke={
+                              segmentEnergized
+                                ? "#16a34a"
+                                : segmentPartial
+                                  ? "#0f1014"
+                                  : "#cbd5e1"
+                            }
+                            strokeWidth={segmentEnergized ? "2.2" : "1.5"}
+                          />
+                          {/* Animated Signal Pulse Along Lit Wires */}
+                          {segmentEnergized && (
+                            <line
+                              x1="8"
+                              y1="4"
+                              x2="92"
+                              y2="4"
+                              stroke="#facc15"
+                              strokeWidth="2.5"
+                              className="ls-powerline-wire-lit"
+                            />
+                          )}
+                        </svg>
+                      )}
+
+                      {/* Cell-Phone / Powerline Lattice Tower SVG */}
+                      <div
+                        style={{
+                          position: "relative",
+                          zIndex: 2,
+                          width: 44,
+                          height: 46,
+                          borderRadius: 12,
+                          backgroundColor: isLit
+                            ? "#dcfce7"
+                            : isSelected
+                              ? "var(--ls-blue)"
+                              : "#ffffff",
+                          border: isSelected
+                            ? "2px solid var(--ls-ink)"
+                            : isLit
+                              ? "1.5px solid #16a34a"
+                              : "1px solid #e2e8f0",
+                          boxShadow: isLit
+                            ? "0 0 16px rgba(22, 163, 74, 0.28)"
+                            : "none",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          marginBottom: 8,
+                          transition: "all 0.2s ease",
+                        }}
+                      >
+                        <svg
+                          width="32"
+                          height="36"
+                          viewBox="0 0 36 40"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          {/* Glowing Signal Waves & Top Beacon When Concept Is Finished */}
+                          {isLit && (
+                            <>
+                              <circle
+                                cx="18"
+                                cy="5"
+                                r="4.5"
+                                fill="#22c55e"
+                                className="ls-tower-beacon-pulse"
+                              />
+                              <path
+                                d="M9 9 C6 6, 6 3, 9 1 M27 9 C30 6, 30 3, 27 1"
+                                stroke="#16a34a"
+                                strokeWidth="1.6"
+                                strokeLinecap="round"
+                              />
+                            </>
+                          )}
+                          {/* Tower Apex & Cross-Arms */}
+                          <path
+                            d="M18 4 L12 36 M18 4 L24 36"
+                            stroke={isLit ? "#15803d" : "#111214"}
+                            strokeWidth="2.1"
+                            strokeLinecap="round"
+                          />
+                          {/* Upper & Lower Crossbars (Matching Figma Tower Icon) */}
+                          <path
+                            d="M6 15 L18 10 L30 15 Z"
+                            stroke={isLit ? "#15803d" : "#111214"}
+                            strokeWidth="1.9"
+                            strokeLinejoin="round"
+                            fill={isLit ? "#bbf7d0" : "none"}
+                          />
+                          <path
+                            d="M8 22 L18 17 L28 22 Z"
+                            stroke={isLit ? "#15803d" : "#111214"}
+                            strokeWidth="1.8"
+                            strokeLinejoin="round"
+                          />
+                          {/* Lattice X Bracing */}
+                          <path
+                            d="M14 23 L22 31 M22 23 L14 31 M10 36 H26"
+                            stroke={isLit ? "#15803d" : "#111214"}
+                            strokeWidth="1.7"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      </div>
+
+                      {/* Concept Name Under Each Tower */}
+                      <span
+                        style={{
+                          fontSize: 12.5,
+                          fontWeight: isSelected || isLit ? 800 : 600,
+                          color: isLit
+                            ? "#14532d"
+                            : isSelected
+                              ? "var(--ls-ink)"
+                              : "var(--ls-ink-secondary)",
+                          lineHeight: 1.25,
+                          maxWidth: 135,
+                        }}
+                      >
+                        {st.title}
+                      </span>
+
+                      <span
+                        style={{
+                          marginTop: 2,
+                          fontSize: 10,
+                          fontWeight: 700,
+                          color: isLit
+                            ? "var(--ls-mint-strong)"
+                            : "var(--ls-muted)",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 3,
+                        }}
+                      >
+                        {isLit ? (
+                          <>
+                            <BoltIcon size={10} /> Tower Lit
+                          </>
+                        ) : isSelected ? (
+                          "● Standing Here"
+                        ) : (
+                          `Stone ${idx + 1}`
+                        )}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+                  borderTop: "1px solid rgba(7, 80, 170, 0.14)",
+                  marginTop: 12,
+                }}
+              >
+                {stones.map((st, idx) => {
+                  const isDone =
+                    progress.masteredConcepts.includes(st.id) ||
+                    conceptStatusMap.get(st.id)?.status === "revised";
+                  return (
+                    <div
+                      key={st.id}
+                      onClick={() => {
+                        handleSelectStone(idx);
+                        setProgressTab("revised");
+                      }}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          handleSelectStone(idx);
+                          setProgressTab("revised");
+                        }
+                      }}
+                      style={{
+                        padding: "16px 14px",
+                        borderBottom: "1px solid rgba(7, 80, 170, 0.14)",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          fontSize: 11,
+                          fontWeight: 800,
+                          color: isDone ? accentTheme.ink : "var(--ls-muted)",
+                          marginBottom: 4,
+                        }}
+                      >
+                        <span>STONE {idx + 1}</span>
+                        <span>{isDone ? "✓ LIT" : "TO REVISE"}</span>
+                      </div>
+                      <strong
+                        style={{
+                          display: "block",
+                          fontSize: 14,
+                          color: "var(--ls-royal)",
+                        }}
+                      >
+                        {st.title}
+                      </strong>
+                      <p
+                        style={{
+                          margin: "4px 0 0",
+                          fontSize: 12.5,
+                          color: "var(--ls-ink-secondary)",
+                          lineHeight: 1.45,
+                        }}
+                      >
+                        {st.summary}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            <div style={{ marginTop: 22 }}>
+              <GeometricDivider />
+            </div>
+          </div>
         </section>
 
         {/* ============================================================
@@ -780,70 +1025,6 @@ export default function SubjectClient({ slug }: { slug: string }) {
                     }
                   }}
                 />
-              </div>
-
-              {/* Optional Direct Street Game Practice Links & Back Navigation */}
-              <div
-                style={{
-                  paddingTop: 12,
-                  borderTop: "1px solid rgba(22, 75, 131, 0.14)",
-                  display: "flex",
-                  flexWrap: "wrap",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "8px 12px",
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    alignItems: "center",
-                    gap: "6px 12px",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontSize: 11,
-                      fontWeight: 800,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      color: "var(--ls-muted)",
-                    }}
-                  >
-                    Street games:
-                  </span>
-                  {games.map((g) => (
-                    <Link
-                      key={g.slug}
-                      href={ctaMap.gameIntro(
-                        g.slug,
-                        subject.slug,
-                        activeConcept.id
-                      )}
-                      style={{
-                        fontSize: 12.5,
-                        fontWeight: 700,
-                        color: "var(--ls-royal)",
-                        textDecoration: "none",
-                      }}
-                    >
-                      {g.name}
-                    </Link>
-                  ))}
-                </div>
-
-                <Link
-                  href="/hub"
-                  style={{
-                    fontSize: 12.5,
-                    fontWeight: 700,
-                    color: "var(--ls-ink-secondary)",
-                    textDecoration: "none",
-                  }}
-                >
-                  Back to the Street
-                </Link>
               </div>
             </div>
           )}
