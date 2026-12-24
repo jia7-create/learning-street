@@ -11,6 +11,7 @@ import {
   saveStoneSession,
 } from "@/lib/revision-engine";
 import { ArrowRightIcon, ChatIcon, EditorialStar } from "./StreetIcons";
+import { getSubjectAccentTheme } from "./StreetIllustrations";
 
 type StageNum = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -367,18 +368,54 @@ function InteractiveMathsVisual({ conceptId }: { conceptId: string }) {
   );
 }
 
+const PLANT_PART_CONCEPT_IDS = new Set([
+  "roots",
+  "tap-fibrous",
+  "stem",
+  "leaves",
+  "venation",
+  "flowers",
+  "herbs-shrubs-trees",
+  "transpiration",
+]);
+
 function InteractiveSubjectVisual({
   subjectId,
+  subjectName,
   concept,
+  curriculumConcept,
   onExplore,
 }: {
   subjectId: string;
+  subjectName: string;
   concept: ConceptStoneView;
+  curriculumConcept: Concept;
   onExplore: () => void;
 }) {
-  const [selectedPart, setSelectedPart] = useState<string>("main");
+  const [selectedPart, setSelectedPart] = useState<string>("principle");
+  const [activeKeywordIdx, setActiveKeywordIdx] = useState<number>(0);
+  const theme = getSubjectAccentTheme(subjectId);
 
-  if (subjectId === "maths") {
+  // Reset selected lens whenever the active concept changes
+  useEffect(() => {
+    setSelectedPart("principle");
+    setActiveKeywordIdx(0);
+  }, [concept.id]);
+
+  const cid = concept.id.toLowerCase();
+  const isGeometryOrFractionMaths =
+    subjectId === "maths" &&
+    !cid.startsWith("m12") &&
+    !cid.startsWith("m10") &&
+    (cid.includes("perimeter") ||
+      cid.includes("area") ||
+      cid.includes("fraction") ||
+      cid.includes("decimal") ||
+      cid.includes("half") ||
+      cid.includes("angle") ||
+      cid.includes("triangle"));
+
+  if (isGeometryOrFractionMaths) {
     return (
       <div onPointerDown={onExplore}>
         <InteractiveMathsVisual conceptId={concept.id} />
@@ -386,7 +423,7 @@ function InteractiveSubjectVisual({
     );
   }
 
-  if (subjectId === "biology") {
+  if (subjectId === "biology" && PLANT_PART_CONCEPT_IDS.has(concept.id)) {
     const parts = [
       { id: "flower", label: "Flower", detail: "Develops fruits & seeds after pollination." },
       { id: "leaves", label: "Leaf & Venation", detail: "Makes food with sunlight; shows reticulate or parallel veins." },
@@ -420,7 +457,7 @@ function InteractiveSubjectVisual({
         <div
           style={{
             padding: "8px 12px",
-            borderLeft: "2.5px solid #A8B9A0",
+            borderLeft: `2.5px solid ${theme.stoneCompleted}`,
             fontSize: 13,
             color: "var(--ls-ink)",
           }}
@@ -431,77 +468,136 @@ function InteractiveSubjectVisual({
     );
   }
 
-  if (subjectId === "english") {
-    const choices = [
-      { id: "because", phrase: "Maya carried an umbrella because it was drizzling on the street.", note: "'because' connects a reason or cause." },
-      { id: "but", phrase: "Maya carried an umbrella, but the morning sky cleared quickly.", note: "'but' contrasts two opposing ideas." },
-      { id: "on", phrase: "The chalk pebble landed cleanly on the fourth hopscotch square.", note: "'on' marks contact with a flat surface." },
-    ];
-    const active = choices.find((c) => c.id === selectedPart) || choices[0];
-    return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        <span style={{ fontSize: 11.5, fontWeight: 700, color: "var(--ls-ink-secondary)" }}>
-          Switch the highlighted word to see how grammar changes street meaning:
-        </span>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          {choices.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => {
-                setSelectedPart(c.id);
-                onExplore();
-              }}
-              className={
-                active.id === c.id ? "ls-btn ls-btn-primary ls-btn-sm" : "ls-btn ls-btn-ghost ls-btn-sm"
-              }
-              style={{ minHeight: 30, padding: "0 12px", fontSize: 12 }}
-            >
-              {c.id}
-            </button>
-          ))}
-        </div>
-        <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600, color: "var(--ls-royal)" }}>
-          &ldquo;{active.phrase}&rdquo;
-        </p>
-        <span style={{ fontSize: 12.5, color: "var(--ls-ink-secondary)" }}>{active.note}</span>
-      </div>
-    );
-  }
-
-  // History / Social Science Compass & Source Dial
-  const markers = [
-    { id: "N", label: "North • Manuscripts", note: "Handwritten on palm leaf & birch bark; fragile clues of early stories." },
-    { id: "E", label: "East • Harappa", note: "Grid streets, raised citadel & covered brick street drains." },
-    { id: "S", label: "South • Ashoka's Dhamma", note: "Kalinga War inspired peace pillars written in everyday Prakrit." },
-    { id: "W", label: "West • Gram Sabha", note: "All village adults 18+ review local water, road & drainage work." },
+  // Universal Curriculum-Grounded Interactive Explorer for ALL Subjects, Classes (5–12) & Boards!
+  const lenses = [
+    {
+      id: "principle",
+      label: "Core Idea",
+      heading: `${subjectName} • Core Principle`,
+      body: curriculumConcept.explanation,
+    },
+    {
+      id: "clues",
+      label: `Key Clues (${curriculumConcept.keywords.length})`,
+      heading: "Syllabus Keywords & Signals",
+      body: curriculumConcept.question.explanation,
+    },
+    {
+      id: "worked",
+      label: "Worked Example",
+      heading: curriculumConcept.question.prompt,
+      body: `Answer: ${curriculumConcept.question.answer} — ${curriculumConcept.question.explanation}`,
+    },
+    {
+      id: "trap",
+      label: "Common Trap",
+      heading: "Watch Out for This Mix-Up",
+      body: curriculumConcept.misconception,
+    },
   ];
-  const active = markers.find((m) => m.id === selectedPart) || markers[0];
+
+  const activeLens = lenses.find((l) => l.id === selectedPart) || lenses[0];
+  const keywords = curriculumConcept.keywords || [];
+  const activeKeyword = keywords[activeKeywordIdx] || keywords[0];
+
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <span style={{ fontSize: 11.5, fontWeight: 700, color: "var(--ls-ink-secondary)" }}>
-        Turn the neighbourhood compass to inspect key evidence:
+        Inspect {concept.title} across four interactive revision lenses:
       </span>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        {markers.map((m) => (
-          <button
-            key={m.id}
-            type="button"
-            onClick={() => {
-              setSelectedPart(m.id);
-              onExplore();
-            }}
-            className={
-              active.id === m.id ? "ls-btn ls-btn-primary ls-btn-sm" : "ls-btn ls-btn-ghost ls-btn-sm"
-            }
-            style={{ minHeight: 30, padding: "0 12px", fontSize: 12 }}
-          >
-            {m.label}
-          </button>
-        ))}
+
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
+        {lenses.map((lens) => {
+          const isActive = activeLens.id === lens.id;
+          return (
+            <button
+              key={lens.id}
+              type="button"
+              onClick={() => {
+                setSelectedPart(lens.id);
+                onExplore();
+              }}
+              style={{
+                minHeight: 30,
+                padding: "4px 12px",
+                borderRadius: 999,
+                border: isActive
+                  ? `1.6px solid ${theme.stoneEdge}`
+                  : "1.2px dashed rgba(116, 93, 66, 0.45)",
+                backgroundColor: isActive ? theme.tintBg : "transparent",
+                color: isActive ? theme.ink : "var(--ls-ink-secondary)",
+                fontSize: 12,
+                fontWeight: 800,
+                cursor: "pointer",
+              }}
+            >
+              {lens.label}
+            </button>
+          );
+        })}
       </div>
-      <div style={{ paddingLeft: 12, borderLeft: "2.5px solid #B98B55", fontSize: 13 }}>
-        <strong>{active.label}:</strong> {active.note}
+
+      <div
+        style={{
+          padding: "10px 14px",
+          borderRadius: 12,
+          backgroundColor: theme.tintBg,
+          borderLeft: `3px solid ${theme.stoneCompleted}`,
+          display: "flex",
+          flexDirection: "column",
+          gap: 6,
+        }}
+      >
+        <strong style={{ fontSize: 12.5, color: theme.ink }}>
+          {activeLens.heading}
+        </strong>
+        <p style={{ margin: 0, fontSize: 13.2, lineHeight: 1.52, color: "var(--ls-ink)" }}>
+          {activeLens.body}
+        </p>
+
+        {activeLens.id === "clues" && keywords.length > 0 && (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 4 }}>
+            {keywords.map((kw, idx) => (
+              <button
+                key={kw}
+                type="button"
+                onClick={() => {
+                  setActiveKeywordIdx(idx);
+                  onExplore();
+                }}
+                style={{
+                  padding: "3px 10px",
+                  borderRadius: 999,
+                  border:
+                    idx === activeKeywordIdx
+                      ? `1.4px solid ${theme.stoneEdge}`
+                      : `1px solid ${theme.stoneCompleted}`,
+                  backgroundColor:
+                    idx === activeKeywordIdx ? theme.stoneCompleted : "#FDFBF5",
+                  color: idx === activeKeywordIdx ? "#FCF9F2" : theme.ink,
+                  fontSize: 11.5,
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                #{kw}
+              </button>
+            ))}
+            {activeKeyword && (
+              <span
+                style={{
+                  width: "100%",
+                  fontSize: 11.5,
+                  color: "var(--ls-ink-secondary)",
+                  marginTop: 2,
+                }}
+              >
+                Spot <strong>&ldquo;{activeKeyword}&rdquo;</strong> in street game clues to lock onto{" "}
+                <strong>{concept.title}</strong>.
+              </span>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -859,7 +955,9 @@ export function ConceptStoneExperience({
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <InteractiveSubjectVisual
             subjectId={subjectView.id}
+            subjectName={subjectView.name}
             concept={conceptView}
+            curriculumConcept={curriculumConcept}
             onExplore={() => setExploredVisual(true)}
           />
 

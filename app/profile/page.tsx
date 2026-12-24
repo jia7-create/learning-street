@@ -4,8 +4,16 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { StreetShell } from "@/components/StreetShell";
 import { useLearning } from "@/components/LearningProvider";
-import { EditorialStar, TrophyIcon } from "@/components/StreetIcons";
+import { EditorialStar, SubjectIcon, TrophyIcon } from "@/components/StreetIcons";
 import { OrnamentalSectionEdge } from "@/components/IndianPatterns";
+import { getSubjectAccentTheme } from "@/components/StreetIllustrations";
+
+const PROFILE_SUBJECT_COURSES = [
+  { id: "biology", name: "Science", house: "The Biology House" },
+  { id: "maths", name: "Mathematics", house: "The Maths House" },
+  { id: "english", name: "English", house: "The English House" },
+  { id: "history", name: "Social Science", house: "The History House" },
+];
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -20,6 +28,11 @@ export default function ProfilePage() {
   const [bio, setBio] = useState("");
   const [grade, setGrade] = useState("6");
   const [board, setBoard] = useState("CBSE");
+  const [enrolledIds, setEnrolledIds] = useState<string[]>([
+    "biology",
+    "maths",
+    "english",
+  ]);
   const [publicMastery, setPublicMastery] = useState(true);
   const [savedNotice, setSavedNotice] = useState(false);
 
@@ -40,6 +53,9 @@ export default function ProfilePage() {
       );
       setGrade(learner.grade || "6");
       setBoard(learner.board || "CBSE");
+      if (learner.enrolledSubjects?.length) {
+        setEnrolledIds(learner.enrolledSubjects);
+      }
       setPublicMastery(learner.publicMastery ?? true);
     }
   }, [ready, learner]);
@@ -47,16 +63,35 @@ export default function ProfilePage() {
   const level = Math.max(1, Math.floor(progress.xp / 30) + 1);
   const badgesCount = Math.max(1, progress.masteredConcepts.length);
 
+  function toggleCourseId(courseId: string) {
+    setEnrolledIds((prev) => {
+      if (prev.includes(courseId)) {
+        return prev.length > 1 ? prev.filter((id) => id !== courseId) : prev;
+      }
+      return [...prev, courseId];
+    });
+  }
+
   function handleSaveProfile(e: React.FormEvent) {
     e.preventDefault();
-    if (!learner) return;
+    const chosenNames = PROFILE_SUBJECT_COURSES.filter((c) =>
+      enrolledIds.includes(c.id)
+    ).map((c) => c.name);
 
     saveLearner({
-      ...learner,
-      name: fullName.trim() || learner.name,
+      ...(learner || {
+        name: "Jia Arun",
+        grade: "6",
+        board: "CBSE",
+        subjects: chosenNames,
+        language: "English",
+      }),
+      name: fullName.trim() || learner?.name || "Jia Arun",
       grade,
       classLevel: Number(grade),
       board,
+      subjects: chosenNames,
+      enrolledSubjects: enrolledIds,
       username: username.trim(),
       email: email.trim(),
       bio: bio.trim(),
@@ -70,78 +105,81 @@ export default function ProfilePage() {
   return (
     <StreetShell fullBleed bg="var(--ls-cream)" backHref="/hub" backLabel="Back to Study Street">
       <div style={{ display: "flex", flexDirection: "column", gap: "clamp(28px, 4vw, 44px)" }}>
-        {/* Edge-to-Edge Royal Blue Resident Pass Header */}
-        <section
-          className="ls-band-royal-spread"
-          style={{ padding: "clamp(28px, 4vw, 48px) 0" }}
-        >
-          <div
-            className="ls-container"
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 20,
-            }}
+        {/* Edge-to-Edge Royal Blue Resident Pass Header + Connected Animated Geometric Edge */}
+        <div data-ls-scroll-section className="ls-motion-hero-recede">
+          <section
+            className="ls-band-royal-spread"
+            style={{ padding: "clamp(28px, 4vw, 48px) 0" }}
           >
-            <div>
-              <h1
-                className="ls-h1"
-                style={{ color: "var(--ls-cream)", marginTop: 0 }}
-              >
-                Street Resident Profile
-              </h1>
-              <p
-                style={{
-                  margin: "8px 0 0",
-                  fontSize: 14.5,
-                  color: "rgba(255, 248, 220, 0.88)",
-                }}
-              >
-                Manage your personal information, active class &amp; board
-                syllabus, and house settings on Learning Street.
-              </p>
-            </div>
+            <div
+              className="ls-container"
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 20,
+              }}
+            >
+              <div>
+                <h1
+                  className="ls-h1"
+                  style={{ color: "var(--ls-cream)", marginTop: 0 }}
+                >
+                  Street Resident Profile
+                </h1>
+                <p
+                  style={{
+                    margin: "8px 0 0",
+                    fontSize: 14.5,
+                    color: "rgba(255, 248, 220, 0.88)",
+                  }}
+                >
+                  Manage your personal information, active class &amp; board
+                  syllabus, and house settings on Learning Street.
+                </p>
+              </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
-              <div
-                style={{
-                  textAlign: "right",
-                  color: "var(--ls-cream)",
-                  fontSize: 13,
-                }}
-              >
-                <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 800 }}>
-                  <TrophyIcon size={14} /> LVL {level}
+              <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+                <div
+                  style={{
+                    textAlign: "right",
+                    color: "var(--ls-cream)",
+                    fontSize: 13,
+                  }}
+                >
+                  <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 800 }}>
+                    <TrophyIcon size={14} /> LVL {level}
+                  </div>
+                  <div style={{ opacity: 0.85, fontWeight: 700, marginTop: 2 }}>
+                    {badgesCount} Stones Lit
+                  </div>
                 </div>
-                <div style={{ opacity: 0.85, fontWeight: 700, marginTop: 2 }}>
-                  {badgesCount} Stones Lit
+                <div
+                  style={{
+                    width: 68,
+                    height: 68,
+                    borderRadius: "50%",
+                    backgroundColor: "var(--ls-cream)",
+                    color: "var(--ls-royal)",
+                    display: "grid",
+                    placeItems: "center",
+                    fontFamily: "var(--ls-font-display)",
+                    fontSize: 30,
+                  }}
+                >
+                  {(fullName || "J").charAt(0).toUpperCase()}
                 </div>
               </div>
-              <div
-                style={{
-                  width: 68,
-                  height: 68,
-                  borderRadius: "50%",
-                  backgroundColor: "var(--ls-cream)",
-                  color: "var(--ls-royal)",
-                  display: "grid",
-                  placeItems: "center",
-                  fontFamily: "var(--ls-font-display)",
-                  fontSize: 30,
-                }}
-              >
-                {(fullName || "J").charAt(0).toUpperCase()}
-              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <OrnamentalSectionEdge
-          fill="var(--ls-royal)"
-          bg="var(--ls-cream)"
-        />
+          <OrnamentalSectionEdge
+            variant="scallop-stamp"
+            fill="var(--ls-royal)"
+            bg="var(--ls-cream)"
+          />
+        </div>
 
         <div
           style={{
@@ -170,7 +208,8 @@ export default function ProfilePage() {
           />
 
           <div
-            className="ls-container ls-editorial-split"
+            data-ls-scroll-section
+            className="ls-container ls-editorial-split ls-motion-section-takeover"
             style={{
               position: "relative",
               zIndex: 1,
@@ -358,8 +397,10 @@ export default function ProfilePage() {
                       >
                         <option value="5">Class 5 (Junior Foundations)</option>
                         <option value="6">Class 6 (Middle School)</option>
+                        <option value="7">Class 7 (Middle School)</option>
+                        <option value="8">Class 8 (Secondary Foundations)</option>
+                        <option value="9">Class 9 (Secondary Board Prep)</option>
                         <option value="10">Class 10 (Secondary Board)</option>
-                        <option value="12">Class 12 (Senior Secondary)</option>
                       </select>
                     </label>
 
@@ -373,7 +414,7 @@ export default function ProfilePage() {
                           marginBottom: 6,
                         }}
                       >
-                        Board / Curriculum Syllabus
+                        Board / Course Syllabus
                       </span>
                       <select
                         value={board}
@@ -382,8 +423,77 @@ export default function ProfilePage() {
                       >
                         <option value="CBSE">CBSE (NCERT Aligned)</option>
                         <option value="ICSE">ICSE / ISC (CISCE Aligned)</option>
+                        <option value="State Board">State Board</option>
+                        <option value="IGCSE">IGCSE (Cambridge)</option>
+                        <option value="IB">IB (MYP / Diploma)</option>
                       </select>
                     </label>
+
+                    {/* Active Subject Houses / Courses Picker */}
+                    <div style={{ gridColumn: "1 / -1" }}>
+                      <span
+                        style={{
+                          display: "block",
+                          fontSize: 12.5,
+                          fontWeight: 700,
+                          color: "var(--ls-ink)",
+                          marginBottom: 8,
+                        }}
+                      >
+                        Active Subject Houses &amp; Courses ({enrolledIds.length} selected)
+                      </span>
+                      <div
+                        style={{
+                          display: "grid",
+                          gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))",
+                          gap: 8,
+                        }}
+                      >
+                        {PROFILE_SUBJECT_COURSES.map((course) => {
+                          const active = enrolledIds.includes(course.id);
+                          const theme = getSubjectAccentTheme(course.id);
+                          return (
+                            <button
+                              key={course.id}
+                              type="button"
+                              onClick={() => toggleCourseId(course.id)}
+                              aria-pressed={active}
+                              style={{
+                                padding: "9px 12px",
+                                borderRadius: 12,
+                                border: active
+                                  ? `1.8px solid ${theme.stoneEdge}`
+                                  : "1px dashed rgba(116, 93, 66, 0.38)",
+                                backgroundColor: active ? theme.tintBg : "transparent",
+                                color: active ? theme.ink : "var(--ls-ink-secondary)",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "space-between",
+                                gap: 8,
+                                cursor: "pointer",
+                                textAlign: "left",
+                              }}
+                            >
+                              <span
+                                style={{
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  gap: 7,
+                                  fontSize: 12.5,
+                                  fontWeight: 800,
+                                }}
+                              >
+                                <SubjectIcon subject={course.id} size={14} />
+                                <span>{course.name}</span>
+                              </span>
+                              <span style={{ fontSize: 12, fontWeight: 800 }}>
+                                {active ? "✓" : "+"}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   </div>
 
                   <label style={{ display: "block", marginBottom: 18 }}>

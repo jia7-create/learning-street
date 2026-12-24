@@ -21,16 +21,8 @@ import {
 } from "@/components/IndianPatterns";
 import {
   ArrowRightIcon,
-  EditorialStar,
   HandIcon,
 } from "@/components/StreetIcons";
-
-const SUBJECT_SWITCH_OPTIONS = [
-  { slug: "science", label: "Biology House" },
-  { slug: "mathematics", label: "Maths House" },
-  { slug: "english", label: "English House" },
-  { slug: "social-science", label: "History House" },
-];
 
 export default function SaaBooThree() {
   const router = useRouter();
@@ -76,14 +68,6 @@ export default function SaaBooThree() {
   const currentConcept =
     currentSubject.concepts.find((c) => c.id === conceptId) ||
     currentSubject.concepts[0];
-
-  function handleSwitchSubject(newSlug: string) {
-    const nextSubj =
-      getSubject(newSlug, learner?.grade, learner?.board) || currentSubject;
-    const firstConcept = nextSubj.concepts[0]?.id || "roots";
-    setSubjectSlug(nextSubj.slug);
-    setConceptId(firstConcept);
-  }
 
   function handleChooseGame(gameSlug: string) {
     const session =
@@ -155,8 +139,13 @@ export default function SaaBooThree() {
     }, 2100);
   }
 
-  const classLevel = learner?.classLevel || Number(learner?.grade) || 6;
-  const board = learner?.board || "CBSE";
+  // Keep conceptId synced to a valid Hopscotch stone whenever subject, class, or board changes
+  useEffect(() => {
+    if (!currentSubject.concepts.length) return;
+    if (!currentSubject.concepts.some((c) => c.id === conceptId)) {
+      setConceptId(currentSubject.concepts[0].id);
+    }
+  }, [currentSubject, conceptId]);
 
   return (
     <StreetShell fullBleed bg="var(--ls-cream)" backHref={backPath} backLabel="Back to Street">
@@ -164,7 +153,7 @@ export default function SaaBooThree() {
         {/* ============================================================
             STAGE 1 — FULL-BLEED ROYAL BLUE SAA-BOO-THREE HAND TOSS
             ============================================================ */}
-        <div>
+        <div data-ls-scroll-section className="ls-motion-hero-recede">
           <section
             className="ls-band-royal-spread"
             style={{ padding: "clamp(32px, 4.5vw, 56px) 0" }}
@@ -322,6 +311,7 @@ export default function SaaBooThree() {
 
             {/* Right: Integrated Cream Hand-Toss Stage */}
             <div
+              data-ls-reveal="art"
               onClick={handleFlip}
               role="button"
               tabIndex={0}
@@ -368,7 +358,10 @@ export default function SaaBooThree() {
         {/* ============================================================
             STAGE 2 — OPEN EDITORIAL STREET GAME INDEX ON WARM CREAM
             ============================================================ */}
-        <section className="ls-container">
+        <section
+          data-ls-scroll-section
+          className="ls-container ls-motion-section-takeover"
+        >
           <div style={{ marginBottom: 20 }}>
             <EditorialSectionHeader
               numeral="02"

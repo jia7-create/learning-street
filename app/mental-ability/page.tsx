@@ -64,7 +64,7 @@ export default function MentalAbilityPage() {
   return (
     <StreetShell fullBleed bg="var(--ls-cream)" backHref="/hub" backLabel="Back to Study Street">
       <div style={{ display: "flex", flexDirection: "column", gap: "clamp(32px, 4.5vw, 52px)" }}>
-        <div>
+        <div data-ls-scroll-section className="ls-motion-hero-recede">
           <section
             className="ls-band-royal-spread"
             style={{ padding: "clamp(28px, 4vw, 48px) 0" }}

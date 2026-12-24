@@ -73,7 +73,7 @@ export default function Welcome() {
             className="ls-ed-kicker"
             style={{ color: "var(--ls-muted)", fontSize: 10.5 }}
           >
-            Classes 5–12 • CBSE &amp; ICSE
+            Up to 10th Grade • CBSE, ICSE &amp; More
           </span>
         </div>
       </header>
@@ -109,6 +109,7 @@ export default function Welcome() {
             }}
           >
             <h1
+              data-ls-reveal="heading"
               className="ls-display"
               style={{
                 color: "var(--ls-royal)",
@@ -126,6 +127,7 @@ export default function Welcome() {
             </h1>
 
             <p
+              data-ls-reveal="body"
               className="ls-body"
               style={{
                 fontSize: "clamp(15px, 1.15vw, 16.5px)",
@@ -214,7 +216,9 @@ export default function Welcome() {
             className="ls-welcome-street-wrap"
             style={{ position: "relative", transform: "translateX(26px)" }}
           >
-            <FigmaStreetScene viewBox="65 65 1055 1510" />
+            <div data-ls-reveal="art" style={{ width: "100%", height: "100%" }}>
+              <FigmaStreetScene viewBox="65 65 1055 1510" />
+            </div>
           </div>
         </div>
       </main>

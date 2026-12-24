@@ -168,13 +168,15 @@ export default function Onboarding() {
               >
                 <option value="5">Class 5 (Junior Foundations)</option>
                 <option value="6">Class 6 (Middle School Concepts)</option>
+                <option value="7">Class 7 (Middle School Concepts)</option>
+                <option value="8">Class 8 (Secondary Foundations)</option>
+                <option value="9">Class 9 (Secondary Board Prep)</option>
                 <option value="10">Class 10 (Board Exam Level)</option>
-                <option value="12">Class 12 (Senior Secondary Level)</option>
               </select>
             </label>
 
             <label className="field-label" style={{ gap: 5 }}>
-              Board / Syllabus
+              Board / Course Syllabus
               <select
                 value={board}
                 onChange={(e) => setBoard(e.target.value)}
@@ -182,6 +184,9 @@ export default function Onboarding() {
               >
                 <option value="CBSE">CBSE (NCERT Aligned)</option>
                 <option value="ICSE">ICSE / ISC (CISCE Aligned)</option>
+                <option value="State Board">State Board</option>
+                <option value="IGCSE">IGCSE (Cambridge)</option>
+                <option value="IB">IB (MYP / Diploma)</option>
               </select>
             </label>
           </div>

@@ -645,16 +645,29 @@ export const subjectCatalog: CurriculumSubject[] = [
 ];
 
 function normalizeCatalogSlug(slug: string): string {
-  const s = (slug || "").toLowerCase();
-  if (s === "biology" || s === "bio") return "science";
-  if (s === "maths" || s === "math") return "mathematics";
-  if (s === "history" || s === "social") return "social-science";
+  const s = (slug || "").toLowerCase().trim();
+  if (s === "biology" || s === "bio" || s === "evs" || s === "physics" || s === "chemistry") return "science";
+  if (s === "maths" || s === "math" || s === "cs" || s === "computer-science") return "mathematics";
+  if (s === "history" || s === "social" || s === "civics" || s === "economics" || s === "geography") return "social-science";
   return s;
 }
 
 export function isIcseBoard(board?: string): boolean {
   const b = (board || "").trim().toUpperCase();
   return b === "ICSE" || b === "ISC" || b.includes("ICSE") || b.includes("CISCE");
+}
+
+export function formatBoardCourseLabel(board?: string, gradeNum = 6): string {
+  const b = (board || "CBSE").trim().toUpperCase();
+  if (b === "ICSE" || b === "ISC" || b.includes("CISCE")) {
+    return gradeNum >= 11 ? "ISC (CISCE)" : "ICSE (CISCE)";
+  }
+  if (b.includes("IGCSE") || b.includes("CAMBRIDGE")) return "IGCSE (Cambridge)";
+  if (b === "IB" || b.includes("INTERNATIONAL BACCALAUREATE")) {
+    return gradeNum >= 11 ? "IB Diploma" : "IB MYP";
+  }
+  if (b.includes("STATE")) return "State Board";
+  return "CBSE (NCERT)";
 }
 
 export function getSubject(slug: string, grade?: string, board?: string): CurriculumSubject | undefined {
@@ -910,34 +923,63 @@ export function getSubject(slug: string, grade?: string, board?: string): Curric
     }
   }
 
-  // CBSE Class 5
-  if (isClass5) {
-    if (canon === "science") return { ...base, concepts: scienceConceptsClass5CBSE, topic: "Seeds & Green Leaves", chapter: "Super Senses & Seeds (NCERT EVS)" };
-    if (canon === "mathematics") return { ...base, concepts: mathsConceptsClass5CBSE, topic: "Numbers & Shapes", chapter: "Halves, Angles & Patterns (NCERT Math-Magic)" };
-    if (canon === "english") return { ...base, concepts: englishConceptsClass5CBSE, topic: "Grammar & Stories", chapter: "Words & Rhymes (NCERT Marigold)" };
+  // Elective & Specialised Subject Houses (Physics, Chemistry, Computer Science, Economics & Geography)
+  // Scale chapter, topic & board tags dynamically across Classes 5–12 and all boards/courses!
+  const boardCourseLabel = formatBoardCourseLabel(board, gradeNum);
+  if (canon === "physics" || canon === "chemistry" || canon === "computer-science" || canon === "economics") {
+    const levelLabel = isSenior12
+      ? "Senior Secondary"
+      : isSecondary10
+        ? "Board Foundation"
+        : isClass5
+          ? "Junior Foundation"
+          : "Middle School";
+    return {
+      ...base,
+      topic: `${base.topic} (${levelLabel} · Class ${gradeNum})`,
+      chapter: `${base.chapter} (Class ${gradeNum} ${boardCourseLabel})`,
+      source: base.source
+        ? {
+            ...base.source,
+            label: `${boardCourseLabel} · Class ${gradeNum} ${base.name}`,
+            board: board || "CBSE",
+            grade: String(gradeNum)
+          }
+        : undefined
+    };
   }
 
-  // Default: CBSE Class 6
+  // CBSE Class 5
+  if (isClass5) {
+    if (canon === "science") return { ...base, concepts: scienceConceptsClass5CBSE, topic: "Seeds & Green Leaves", chapter: `Super Senses & Seeds (${boardCourseLabel})` };
+    if (canon === "mathematics") return { ...base, concepts: mathsConceptsClass5CBSE, topic: "Numbers & Shapes", chapter: `Halves, Angles & Patterns (${boardCourseLabel})` };
+    if (canon === "english") return { ...base, concepts: englishConceptsClass5CBSE, topic: "Grammar & Stories", chapter: `Words & Rhymes (${boardCourseLabel})` };
+  }
+
+  // Default: Class 6 / Middle School (CBSE / State Board / IGCSE / IB)
   return {
     ...base,
     chapter:
       canon === "science"
-        ? "Getting to Know Plants (NCERT CBSE)"
+        ? `Getting to Know Plants (${boardCourseLabel})`
         : canon === "mathematics"
-          ? "Knowing Our Numbers, Fractions & Mensuration (NCERT CBSE)"
+          ? `Knowing Our Numbers, Fractions & Mensuration (${boardCourseLabel})`
           : canon === "english"
-            ? "Sentences, Parts of Speech & Honeysuckle Grammar (NCERT CBSE)"
-            : "What, Where, How and When? & Panchayati Raj (NCERT CBSE)"
+            ? `Sentences, Parts of Speech & Grammar (${boardCourseLabel})`
+            : `What, Where, How and When? & Panchayati Raj (${boardCourseLabel})`
   };
 }
 
 export function subjectForName(name: string, grade?: string, board?: string): CurriculumSubject | undefined {
-  const sub = subjectCatalog.find(s => s.name.toLowerCase() === name.toLowerCase());
+  const target = (name || "").trim().toLowerCase();
+  const sub =
+    subjectCatalog.find(s => s.name.toLowerCase() === target || s.slug === target) ||
+    subjectCatalog.find(s => s.slug === normalizeCatalogSlug(target));
   return sub ? getSubject(sub.slug, grade, board) : undefined;
 }
 
 export function hasGroundedContent(learner: { board: string; grade: string } | null, subject: CurriculumSubject): boolean {
-  return subject.concepts && subject.concepts.length > 0;
+  return Boolean(subject.concepts && subject.concepts.length > 0);
 }
 
 export interface ConceptStoneView {
@@ -986,7 +1028,7 @@ const SUBJECT_UI_META_CBSE: Record<
     id: "biology",
     houseName: "The Biology House",
     signpostLabel: "BIOLOGY HOUSE = SCIENCE (PLANTS, CELLS & GENETICS)",
-    tagline: "NCERT Science & Biology: Living plants, cells, genetics & ecosystems",
+    tagline: "Science & Biology: Living plants, cells, genetics & ecosystems",
     color: "#D8E0AE",
     accentColor: "#606F1B"
   },
@@ -994,7 +1036,7 @@ const SUBJECT_UI_META_CBSE: Record<
     id: "maths",
     houseName: "The Maths House",
     signpostLabel: "MATHS HOUSE = NUMBERS, ALGEBRA, GEOMETRY & CALCULUS",
-    tagline: "NCERT Mathematics: Numbers, algebra, geometry & calculus",
+    tagline: "Mathematics: Numbers, algebra, geometry & calculus",
     color: "#FFE0C2",
     accentColor: "#BA5E08"
   },
@@ -1002,17 +1044,49 @@ const SUBJECT_UI_META_CBSE: Record<
     id: "english",
     houseName: "The English House",
     signpostLabel: "ENGLISH HOUSE = GRAMMAR, VOCABULARY, PROSE & POETICS",
-    tagline: "NCERT English: Grammar, clauses, poetic devices & comprehension",
-    color: "#D5E3F0",
-    accentColor: "#285888"
+    tagline: "English: Grammar, clauses, poetic devices & comprehension",
+    color: "#F3D9DE",
+    accentColor: "#8E4352"
   },
   "social-science": {
     id: "history",
     houseName: "The History House",
     signpostLabel: "HISTORY HOUSE = CIVILISATIONS, POLITY & CIVICS",
-    tagline: "NCERT Social Science: Ancient cities, epigraphy, constitution & civics",
+    tagline: "Social Science: Ancient cities, epigraphy, constitution & civics",
     color: "#F3DFC8",
     accentColor: "#8A4B18"
+  },
+  physics: {
+    id: "physics",
+    houseName: "The Physics House",
+    signpostLabel: "PHYSICS HOUSE = MOTION, FORCES, OPTICS & CIRCUITS",
+    tagline: "Physics: Motion, Newton's laws, energy, optics & electric circuits",
+    color: "#D7E3F0",
+    accentColor: "#375675"
+  },
+  chemistry: {
+    id: "chemistry",
+    houseName: "The Chemistry House",
+    signpostLabel: "CHEMISTRY HOUSE = MATTER, ATOMS, BONDS & REACTIONS",
+    tagline: "Chemistry: States of matter, atomic models, bonding, pH & reactions",
+    color: "#E2DBE8",
+    accentColor: "#614A70"
+  },
+  "computer-science": {
+    id: "computer-science",
+    houseName: "The Computing House",
+    signpostLabel: "COMPUTING HOUSE = ALGORITHMS, LOGIC, DATA & NETWORKS",
+    tagline: "Computer Science: Binary logic, loops, complexity, SQL & networking",
+    color: "#D5E8E7",
+    accentColor: "#2D6363"
+  },
+  economics: {
+    id: "economics",
+    houseName: "The Economics House",
+    signpostLabel: "ECONOMICS HOUSE = MARKETS, SECTORS, MONEY & RESOURCES",
+    tagline: "Economics & Geography: Scarcity, GDP sectors, RBI credit & monsoons",
+    color: "#EFE0C9",
+    accentColor: "#8B5E2B"
   }
 };
 
@@ -1041,8 +1115,8 @@ const SUBJECT_UI_META_ICSE: Record<
     houseName: "The English House",
     signpostLabel: "ENGLISH HOUSE = CISCE LANGUAGE & LITERATURE (VOICE, CLAUSES & DRAMA)",
     tagline: "CISCE English: Active/passive voice, transformation, clauses & literature",
-    color: "#D5E3F0",
-    accentColor: "#285888"
+    color: "#F3D9DE",
+    accentColor: "#8E4352"
   },
   "social-science": {
     id: "history",
@@ -1051,6 +1125,38 @@ const SUBJECT_UI_META_ICSE: Record<
     tagline: "CISCE History & Civics: Civilisations, Vedic Sabha, world history & judiciary",
     color: "#F3DFC8",
     accentColor: "#8A4B18"
+  },
+  physics: {
+    id: "physics",
+    houseName: "The Physics House",
+    signpostLabel: "PHYSICS HOUSE = CISCE PHYSICS (MECHANICS, LIGHT & ELECTRICITY)",
+    tagline: "CISCE Physics: Kinematics, laws of motion, refraction & circuits",
+    color: "#D7E3F0",
+    accentColor: "#375675"
+  },
+  chemistry: {
+    id: "chemistry",
+    houseName: "The Chemistry House",
+    signpostLabel: "CHEMISTRY HOUSE = CISCE CHEMISTRY (VALENCY, ACIDS & STOICHIOMETRY)",
+    tagline: "CISCE Chemistry: Atomic structure, chemical bonding, salts & reactions",
+    color: "#E2DBE8",
+    accentColor: "#614A70"
+  },
+  "computer-science": {
+    id: "computer-science",
+    houseName: "The Computing House",
+    signpostLabel: "COMPUTING HOUSE = CISCE COMPUTER APPLICATIONS & ALGORITHMS",
+    tagline: "CISCE Computing: Boolean algebra, iteration, search & data systems",
+    color: "#D5E8E7",
+    accentColor: "#2D6363"
+  },
+  economics: {
+    id: "economics",
+    houseName: "The Economics House",
+    signpostLabel: "ECONOMICS HOUSE = CISCE ECONOMICS & COMMERCIAL GEOGRAPHY",
+    tagline: "CISCE Economics & Geography: Sectors, banking, monsoons & soil resources",
+    color: "#EFE0C9",
+    accentColor: "#8B5E2B"
   }
 };
 
@@ -1058,23 +1164,49 @@ export function getSubjectsForClass(classLevel: number | string = 6, board: stri
   const gradeStr = String(classLevel || 6);
   const gradeNum = Number(classLevel || 6);
   const icse = isIcseBoard(board);
-  const boardLabel = icse ? (gradeNum >= 11 ? "ISC (CISCE)" : "ICSE (CISCE)") : "CBSE (NCERT)";
+  const boardLabel = formatBoardCourseLabel(board, gradeNum);
   const metaMap = icse ? SUBJECT_UI_META_ICSE : SUBJECT_UI_META_CBSE;
 
   return subjectCatalog.map(raw => {
     const adapted = getSubject(raw.slug, gradeStr, board) || raw;
     const meta = metaMap[raw.slug] || metaMap.science;
-    const stoneViews: ConceptStoneView[] = adapted.concepts.slice(0, 6).map((c, idx) => ({
-      id: c.id,
-      stoneNumber: idx + 1,
-      title: c.title,
-      summary: c.explanation,
-      keyFacts: [
-        c.explanation,
-        c.question.explanation,
-        `Watch out for the common mix-up: ${c.misconception}`
-      ]
-    }));
+
+    // Chunk concepts into authentic 6-stone Hopscotch chapters so courses with >6 concepts
+    // (or variable stone counts) preserve every single concept across Chapter 1, Chapter 2, etc.
+    const chapters: ChapterView[] = [];
+    const totalConcepts = adapted.concepts.length;
+    const chunkSize = 6;
+    for (let start = 0; start < totalConcepts; start += chunkSize) {
+      const chunkIdx = Math.floor(start / chunkSize);
+      const slice = adapted.concepts.slice(start, start + chunkSize);
+      const stoneViews: ConceptStoneView[] = slice.map((c, idx) => ({
+        id: c.id,
+        stoneNumber: idx + 1,
+        title: c.title,
+        summary: c.explanation,
+        keyFacts: [
+          c.explanation,
+          c.question.explanation,
+          `Watch out for the common mix-up: ${c.misconception}`
+        ]
+      }));
+
+      const baseTitle = adapted.chapter || adapted.topic || "Core Chapter";
+      const chapterTitle =
+        chunkIdx === 0
+          ? baseTitle
+          : adapted.chapters && adapted.chapters[chunkIdx]
+            ? `${adapted.chapters[chunkIdx]} (${boardLabel})`
+            : `${baseTitle} — Court ${chunkIdx + 1}`;
+
+      chapters.push({
+        id: `${meta.id}-ch-${chunkIdx + 1}`,
+        number: chunkIdx + 1,
+        title: chapterTitle,
+        subtitle: `${stoneViews.length} Hopscotch Concept Stone${stoneViews.length === 1 ? "" : "s"} • Class ${gradeStr} ${boardLabel}`,
+        concepts: stoneViews
+      });
+    }
 
     return {
       id: meta.id,
@@ -1087,28 +1219,24 @@ export function getSubjectsForClass(classLevel: number | string = 6, board: stri
       description: adapted.description,
       color: meta.color,
       accentColor: meta.accentColor,
-      chapters: [
-        {
-          id: `${meta.id}-ch-1`,
-          number: 1,
-          title: adapted.chapter || adapted.topic || "Core Chapter",
-          subtitle: `${stoneViews.length} Hopscotch Concept Stones • Class ${gradeStr} ${boardLabel}`,
-          concepts: stoneViews
-        }
-      ]
+      chapters
     };
   });
 }
 
 export function getSubjectById(classLevel: number | string, idOrSlug: string, board: string = "CBSE"): SubjectHouseView | undefined {
   const list = getSubjectsForClass(classLevel, board);
-  const target = (idOrSlug || "").toLowerCase();
+  const target = (idOrSlug || "").trim().toLowerCase();
+  const canon = normalizeCatalogSlug(target);
   return list.find(
     s =>
       s.id === target ||
       s.slug === target ||
+      s.slug === canon ||
       (target === "mathematics" && s.id === "maths") ||
       (target === "science" && s.id === "biology") ||
-      (target === "social-science" && s.id === "history")
+      (target === "social-science" && s.id === "history") ||
+      ((target === "cs" || target === "computing") && s.id === "computer-science") ||
+      (target === "geography" && s.id === "economics")
   );
 }

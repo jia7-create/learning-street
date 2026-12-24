@@ -6,7 +6,9 @@ import { useRouter } from "next/navigation";
 import { StreetShell } from "@/components/StreetShell";
 import { FigmaGameArt } from "@/components/FigmaArt";
 import { useLearning } from "@/components/LearningProvider";
-import { getSubject } from "@/lib/curriculum";
+import { formatBoardCourseLabel, getSubject } from "@/lib/curriculum";
+import { getSubjectAccentTheme } from "@/components/StreetIllustrations";
+import { OrnamentalSectionEdge } from "@/components/IndianPatterns";
 import { ctaMap } from "@/lib/cta-map";
 import {
   DIFFICULTY_SESSIONS,
@@ -144,11 +146,12 @@ export default function GameIntroClient({
       backLabel="Back to Saa-Boo-Three"
     >
       <div style={{ display: "flex", flexDirection: "column", gap: "clamp(32px, 4.2vw, 48px)" }}>
-        {/* Full-Bleed Royal Blue Game Briefing Hero */}
-        <section
-          className="ls-band-royal-spread"
-          style={{ padding: "clamp(32px, 4vw, 52px) 0" }}
-        >
+        {/* Full-Bleed Royal Blue Game Briefing Hero + Animated Geometric Edge */}
+        <div data-ls-scroll-section className="ls-motion-hero-recede">
+          <section
+            className="ls-band-royal-spread"
+            style={{ padding: "clamp(32px, 4vw, 52px) 0" }}
+          >
           <div
             className="ls-container ls-hero-split"
             style={{
@@ -173,12 +176,8 @@ export default function GameIntroClient({
                   style={{ color: "rgba(255, 248, 220, 0.92)" }}
                 >
                   <EditorialStar size={11} /> Class {classLevel} •{" "}
-                  {board === "ICSE"
-                    ? classLevel >= 11
-                      ? "ISC (CISCE)"
-                      : "ICSE (CISCE)"
-                    : "CBSE (NCERT)"}{" "}
-                  • {currentSubject.house} • {currentConcept?.title}
+                  {formatBoardCourseLabel(board, Number(classLevel))} •{" "}
+                  {currentSubject.house} • {currentConcept?.title}
                 </span>
 
                 <span
@@ -232,6 +231,7 @@ export default function GameIntroClient({
             {/* Game Showcase in Organic Cream Arch */}
             <div style={{ display: "flex", justifyContent: "center" }}>
               <div
+                data-ls-reveal="art"
                 style={{
                   width: 260,
                   height: 205,
@@ -241,17 +241,21 @@ export default function GameIntroClient({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
+                  borderBottom: `4px solid ${getSubjectAccentTheme(currentSubject.slug).stoneCompleted}`,
                 }}
               >
                 <FigmaGameArt gameSlug={config.slug} />
               </div>
             </div>
           </div>
-        </section>
+          </section>
+          <OrnamentalSectionEdge variant="scallop-stamp" />
+        </div>
 
         {/* Open Warm Cream Workspace: Difficulty Pace + Concept Recap */}
         <section
-          className="ls-container ls-editorial-split"
+          data-ls-scroll-section
+          className="ls-container ls-editorial-split ls-motion-section-takeover"
           style={{
             display: "grid",
             gridTemplateColumns: "minmax(0, 1.25fr) minmax(240px, 0.75fr)",

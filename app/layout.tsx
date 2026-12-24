@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { LearningProvider } from "@/components/LearningProvider";
 import BackButton from "@/components/BackButton";
+import { ScrollMotionRuntime } from "@/components/ScrollMotion";
 
 export const metadata: Metadata = {
   title: "Learning Street — Revision is a game on Study Street",
@@ -16,6 +17,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <LearningProvider>
+          <ScrollMotionRuntime />
           {children}
           <BackButton />
         </LearningProvider>

@@ -4,10 +4,14 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { StreetShell } from "@/components/StreetShell";
 import {
-  FigmaSnakeLadderArt,
   FigmaHouseArt,
   FigmaSubjectMotifBadge,
 } from "@/components/FigmaArt";
+import {
+  MiniSubjectHopscotchStrip,
+  ProgressHeroHopscotchArt,
+} from "@/components/HopscotchCourt";
+import { getSubjectAccentTheme } from "@/components/StreetIllustrations";
 import { useLearning } from "@/components/LearningProvider";
 import { getSubjectsForClass } from "@/lib/curriculum";
 import {
@@ -144,7 +148,7 @@ export default function Progress() {
         {/* ============================================================
             SECTION 1 — FULL-BLEED ROYAL BLUE NEIGHBOURHOOD PROGRESS HERO
             ============================================================ */}
-        <div>
+        <div data-ls-scroll-section className="ls-motion-hero-recede">
           <section
             className="ls-band-royal-spread"
             style={{ padding: "clamp(32px, 4.2vw, 52px) 0" }}
@@ -316,27 +320,23 @@ export default function Progress() {
               )}
             </div>
 
-            {/* Right: Snake & Ladder Artwork in Cream Arch */}
+            {/* Right: Signature Neighbourhood Hopscotch Artwork in Cream Arch */}
             <div style={{ display: "flex", justifyContent: "center" }}>
               <div
+                data-ls-reveal="art"
                 style={{
                   width: 268,
                   height: 212,
                   borderRadius: "134px 134px 26px 26px",
                   backgroundColor: "var(--ls-cream)",
-                  padding: 0,
+                  padding: "10px 12px 6px",
                   overflow: "hidden",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <FigmaSnakeLadderArt
-                  style={{
-                    borderRadius: "134px 134px 26px 26px",
-                    mixBlendMode: "multiply",
-                  }}
-                />
+                <ProgressHeroHopscotchArt />
               </div>
             </div>
           </div>
@@ -348,7 +348,8 @@ export default function Progress() {
             BOTTOM SPREAD ON CREAM: SUBJECT PROGRESS + WHAT NEXT
             ============================================================ */}
         <section
-          className="ls-container ls-editorial-split"
+          data-ls-scroll-section
+          className="ls-container ls-editorial-split ls-motion-section-takeover"
           style={{
             display: "grid",
             gridTemplateColumns: "minmax(0, 1.32fr) minmax(0, 0.68fr)",
@@ -406,12 +407,16 @@ export default function Progress() {
                     >
                       <span
                         style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 6,
                           fontFamily: "var(--ls-font-display)",
                           fontSize: 20,
                           color: "rgba(7, 80, 170, 0.35)",
                         }}
                       >
-                        0{idx + 1}
+                        <span>{String(idx + 1).padStart(2, "0")}</span>
+                        <SubjectPrintStamp subjectId={s.id} size={17} />
                       </span>
                       <FigmaSubjectMotifBadge subjectId={s.id} />
                     </div>
@@ -440,27 +445,24 @@ export default function Progress() {
                         <strong className="ls-h3" style={{ fontSize: 19 }}>
                           {s.houseName}
                         </strong>
-                        <span style={{ fontSize: 12, fontWeight: 800, color: "var(--ls-royal)" }}>
+                        <span
+                          style={{
+                            fontSize: 12,
+                            fontWeight: 800,
+                            color: getSubjectAccentTheme(s.id).ink,
+                          }}
+                        >
                           {pct}%
                         </span>
                       </div>
 
-                      <div
-                        style={{
-                          height: 3,
-                          backgroundColor: "rgba(7, 80, 170, 0.14)",
-                          overflow: "hidden",
-                          marginBottom: 10,
-                        }}
-                      >
-                        <div
-                          style={{
-                            width: `${Math.max(pct, 4)}%`,
-                            height: "100%",
-                            backgroundColor: "var(--ls-royal)",
-                          }}
-                        />
-                      </div>
+                      <MiniSubjectHopscotchStrip
+                        subjectId={s.id}
+                        subjectSlug={s.slug}
+                        concepts={concepts}
+                        masteredConcepts={progress.masteredConcepts}
+                        nextConceptId={nextConcept?.id}
+                      />
 
                       <span
                         style={{
@@ -471,7 +473,7 @@ export default function Progress() {
                           lineHeight: 1.45,
                         }}
                       >
-                        {done} of {concepts.length} stones lit •{" "}
+                        {done} of {concepts.length} hopscotch stones completed •{" "}
                         <strong style={{ color: "var(--ls-ink)" }}>
                           Up next: {nextConcept?.title}
                         </strong>
@@ -506,6 +508,7 @@ export default function Progress() {
 
           {/* SECTION 3 — AT-A-GLANCE RADIAL SUBJECT PROGRESS INFOGRAPHIC */}
           <div
+            data-ls-reveal="art"
             className="ls-editorial-pane-right"
             style={{
               paddingLeft: 24,
@@ -544,7 +547,7 @@ export default function Progress() {
         {/* ============================================================
             SECTION 4 — WHAT NEXT & RECENT ACTIVITY (MOVED BELOW)
             ============================================================ */}
-        <section className="ls-container">
+        <section data-ls-reveal="rise" className="ls-container">
           <GeometricDivider />
           <div
             className="ls-editorial-split"
@@ -654,39 +657,28 @@ export default function Progress() {
   );
 }
 
-const PETAL_COLORS: Record<
-  string,
-  { track: string; fill: string; textDark: string; textLight: string; short: string }
-> = {
-  biology: {
-    track: "#DCE6D8",
-    fill: "#587C52",
-    textDark: "#2D462A",
+function getPetalPalette(subjectId: string, subjectName: string) {
+  const theme = getSubjectAccentTheme(subjectId);
+  const shortLabel =
+    subjectId === "computer-science"
+      ? "Computing"
+      : subjectId === "economics"
+        ? "Economics"
+        : subjectId === "maths"
+          ? "Maths"
+          : subjectId === "biology"
+            ? "Biology"
+            : subjectId === "history"
+              ? "History"
+              : subjectName;
+  return {
+    track: theme.tintBg,
+    fill: theme.stoneCompleted,
+    textDark: theme.ink,
     textLight: "#FDFCF8",
-    short: "Biology",
-  },
-  maths: {
-    track: "#EFE0D5",
-    fill: "#C47A53",
-    textDark: "#6E3A20",
-    textLight: "#FDFCF8",
-    short: "Mathematics",
-  },
-  english: {
-    track: "#EFE0DE",
-    fill: "#C57D77",
-    textDark: "#6B3632",
-    textLight: "#FDFCF8",
-    short: "English",
-  },
-  history: {
-    track: "#DCE3EC",
-    fill: "#3B5B84",
-    textDark: "#1E3656",
-    textLight: "#FDFCF8",
-    short: "History",
-  },
-};
+    short: shortLabel,
+  };
+}
 
 function buildRoundedPetalPath(
   cx: number,
@@ -749,7 +741,7 @@ function SubjectRadialPetalChart({
   const rInner = 24;
   const rMax = 148;
   const n = Math.max(1, subjects.length);
-  const gapDeg = 7;
+  const gapDeg = n >= 6 ? 5 : 7;
   const sectorDeg = 360 / n;
 
   const activeSubject = subjects.find((s) => s.id === hoveredId) || null;
@@ -785,7 +777,7 @@ function SubjectRadialPetalChart({
             const total = concepts.length;
             const ratio = total > 0 ? Math.min(1, done / total) : 0;
             const pct = Math.min(100, Math.round(ratio * 100));
-            const palette = PETAL_COLORS[s.id] || PETAL_COLORS.maths;
+            const palette = getPetalPalette(s.id, s.name);
             const isHovered = hoveredId === s.id;
 
             const startDeg = idx * sectorDeg + gapDeg / 2;

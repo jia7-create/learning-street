@@ -285,7 +285,7 @@ export default function AiScreenPage() {
         {/* ============================================================
             1. EDGE-TO-EDGE ROYAL BLUE AI AUNTY NEIGHBOURHOOD MENTOR SPREAD
             ============================================================ */}
-        <div>
+        <div data-ls-scroll-section className="ls-motion-hero-recede">
           <section
             className="ls-band-royal-spread"
             style={{ padding: "clamp(28px, 4vw, 48px) 0" }}
@@ -302,6 +302,7 @@ export default function AiScreenPage() {
           >
             <div style={{ display: "flex", alignItems: "center", gap: 22, flexWrap: "wrap" }}>
               <div
+                data-ls-reveal="art"
                 style={{
                   width: 152,
                   height: 130,
@@ -440,7 +441,8 @@ export default function AiScreenPage() {
             2. TWO-COLUMN CONVERSATION & UNBOXED DOUBT STARTERS ON CREAM
             ============================================================ */}
         <section
-          className="ls-container ls-editorial-split"
+          data-ls-scroll-section
+          className="ls-container ls-editorial-split ls-motion-section-takeover"
           style={{
             display: "grid",
             gridTemplateColumns: "1.35fr 0.65fr",

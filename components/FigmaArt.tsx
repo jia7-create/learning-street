@@ -8,7 +8,15 @@ import { SubjectIcon } from "@/components/StreetIcons";
  * without importing the giant 4680x5880 wireframe canvases or baked-in wireframe text.
  */
 
-export type HouseVariant = "biology" | "maths" | "english" | "history";
+export type HouseVariant =
+  | "biology"
+  | "maths"
+  | "english"
+  | "history"
+  | "physics"
+  | "chemistry"
+  | "computer-science"
+  | "economics";
 
 const HOUSE_ASSET_MAP: Record<HouseVariant, { src: string; alt: string }> = {
   biology: {
@@ -27,7 +35,35 @@ const HOUSE_ASSET_MAP: Record<HouseVariant, { src: string; alt: string }> = {
     src: "/illustrations/history-house.svg",
     alt: "History House — sandstone Indian heritage haveli museum with compass and globe",
   },
+  physics: {
+    src: "/illustrations/maths-house.svg",
+    alt: "Physics House — neighbourhood optics, mechanics, and electricity workshop",
+  },
+  chemistry: {
+    src: "/illustrations/biology-house.svg",
+    alt: "Chemistry House — neighbourhood reactions and elements courtyard lab",
+  },
+  "computer-science": {
+    src: "/illustrations/english-house.svg",
+    alt: "Computer Science House — neighbourhood logic, algorithms, and coding studio",
+  },
+  economics: {
+    src: "/illustrations/history-house.svg",
+    alt: "Economics & Geography House — neighbourhood bazaar, maps, and trade haveli",
+  },
 };
+
+function resolveHouseVariant(subjectId: string): HouseVariant {
+  const s = (subjectId || "").toLowerCase();
+  if (s === "maths" || s === "mathematics") return "maths";
+  if (s === "english") return "english";
+  if (s === "history" || s === "social-science") return "history";
+  if (s === "physics") return "physics";
+  if (s === "chemistry") return "chemistry";
+  if (s === "computer-science" || s === "cs") return "computer-science";
+  if (s === "economics" || s === "geography") return "economics";
+  return "biology";
+}
 
 export function FigmaHouseArt({
   subjectId,
@@ -38,14 +74,7 @@ export function FigmaHouseArt({
   className?: string;
   style?: React.CSSProperties;
 }) {
-  const variant: HouseVariant =
-    subjectId === "maths" || subjectId === "mathematics"
-      ? "maths"
-      : subjectId === "english"
-        ? "english"
-        : subjectId === "history" || subjectId === "social-science"
-          ? "history"
-          : "biology";
+  const variant = resolveHouseVariant(subjectId);
 
   const asset = HOUSE_ASSET_MAP[variant];
 
@@ -128,6 +157,33 @@ export function FigmaHouseArt({
             </g>
           </g>
         )}
+
+        {variant === "physics" && (
+          <g>
+            <text className="ls-house-float-a" x="90" y="54" fontSize="9.5" fontWeight="700" fill="#364E68" opacity="0.85" style={{ animationDelay: "-0.5s" }}>F=ma</text>
+            <text className="ls-house-float-b" x="150" y="50" fontSize="9" fontWeight="700" fill="#8C4328" opacity="0.85" style={{ animationDelay: "-1.9s" }}>λ Ω</text>
+          </g>
+        )}
+
+        {variant === "chemistry" && (
+          <g>
+            <text className="ls-house-float-a" x="92" y="54" fontSize="9" fontWeight="700" fill="#683F4C" opacity="0.85" style={{ animationDelay: "-0.7s" }}>H₂O</text>
+            <circle className="ls-house-float-b" cx="156" cy="52" r="3" fill="rgba(155, 105, 120, 0.55)" style={{ animationDelay: "-1.6s" }} />
+          </g>
+        )}
+
+        {variant === "computer-science" && (
+          <g>
+            <text className="ls-house-float-a" x="90" y="54" fontSize="9" fontWeight="800" fill="#2D5250" opacity="0.86" style={{ animationDelay: "-0.4s" }}>{`{ }`}</text>
+            <text className="ls-house-float-b" x="150" y="50" fontSize="9" fontWeight="800" fill="#364E68" opacity="0.84" style={{ animationDelay: "-1.7s" }}>01</text>
+          </g>
+        )}
+
+        {variant === "economics" && (
+          <g>
+            <text className="ls-house-float-a" x="92" y="54" fontSize="9.5" fontWeight="800" fill="#5D5126" opacity="0.85" style={{ animationDelay: "-0.6s" }}>₹ %</text>
+          </g>
+        )}
       </svg>
     </div>
   );
@@ -135,21 +191,13 @@ export function FigmaHouseArt({
 
 /**
  * Compact thematic motif badge to display above or alongside each Subject House card
- * (Addition/math symbols for Maths, Plant sprout for Biology, Punctuation for English, Compass/Scroll for History)
  */
 export function FigmaSubjectMotifBadge({
   subjectId,
 }: {
   subjectId: string;
 }) {
-  const variant: HouseVariant =
-    subjectId === "maths" || subjectId === "mathematics"
-      ? "maths"
-      : subjectId === "english"
-        ? "english"
-        : subjectId === "history" || subjectId === "social-science"
-          ? "history"
-          : "biology";
+  const variant = resolveHouseVariant(subjectId);
 
   if (variant === "maths") {
     return (
@@ -159,7 +207,7 @@ export function FigmaSubjectMotifBadge({
           display: "inline-flex",
           alignItems: "center",
           gap: 6,
-          color: "var(--ls-royal)",
+          color: "#8C4328",
           fontSize: 12,
           fontWeight: 700,
           letterSpacing: "0.06em",
@@ -179,7 +227,7 @@ export function FigmaSubjectMotifBadge({
           display: "inline-flex",
           alignItems: "center",
           gap: 6,
-          color: "var(--ls-pink-deep)",
+          color: "#82464A",
           fontSize: 12,
           fontWeight: 700,
           letterSpacing: "0.04em",
@@ -199,7 +247,7 @@ export function FigmaSubjectMotifBadge({
           display: "inline-flex",
           alignItems: "center",
           gap: 6,
-          color: "var(--ls-yellow-ink)",
+          color: "#875F1B",
           fontSize: 12,
           fontWeight: 700,
           letterSpacing: "0.04em",
@@ -211,6 +259,86 @@ export function FigmaSubjectMotifBadge({
     );
   }
 
+  if (variant === "physics") {
+    return (
+      <span
+        title="Physics House: Motion, Optics & Electricity"
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 6,
+          color: "#364E68",
+          fontSize: 12,
+          fontWeight: 700,
+          letterSpacing: "0.04em",
+        }}
+      >
+        <SubjectIcon subject="physics" size={14} />
+        <span>Forces &amp; Light</span>
+      </span>
+    );
+  }
+
+  if (variant === "chemistry") {
+    return (
+      <span
+        title="Chemistry House: Matter, Elements & Reactions"
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 6,
+          color: "#683F4C",
+          fontSize: 12,
+          fontWeight: 700,
+          letterSpacing: "0.04em",
+        }}
+      >
+        <SubjectIcon subject="chemistry" size={14} />
+        <span>Atoms &amp; Bonds</span>
+      </span>
+    );
+  }
+
+  if (variant === "computer-science") {
+    return (
+      <span
+        title="Computer Science House: Logic, Algorithms & Code"
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 6,
+          color: "#2D5250",
+          fontSize: 12,
+          fontWeight: 700,
+          letterSpacing: "0.04em",
+        }}
+      >
+        <SubjectIcon subject="computer-science" size={14} />
+        <span>Logic &amp; Code</span>
+      </span>
+    );
+  }
+
+  if (variant === "economics") {
+    return (
+      <span
+        title="Economics & Geography House: Markets, Resources & Maps"
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 6,
+          color: "#5D5126",
+          fontSize: 12,
+          fontWeight: 700,
+          letterSpacing: "0.04em",
+        }}
+      >
+        <SubjectIcon subject="economics" size={14} />
+        <span>Trade &amp; Earth</span>
+      </span>
+    );
+  }
+
   return (
     <span
       title="Biology House: Living Plants, Leaves & Cells"
@@ -218,7 +346,7 @@ export function FigmaSubjectMotifBadge({
         display: "inline-flex",
         alignItems: "center",
         gap: 6,
-        color: "var(--ls-mint-ink)",
+        color: "#44623E",
         fontSize: 12,
         fontWeight: 700,
         letterSpacing: "0.04em",
@@ -733,62 +861,69 @@ export function FigmaStreetScene({
       </defs>
 
       {/* LAYER 1: Original Isometric Learning Street Base Artwork (transparent over Warm Ivory) */}
-      <image
-        href={heroCrop ? "/figma/assets/study-street-hero.png" : "/figma/assets/ai-screen-img-0.png"}
-        width="1200"
-        height={heroCrop ? "1272" : "1697"}
-        style={{ mixBlendMode: "multiply" }}
-      />
+      <g className="ls-parallax-houses">
+        <image
+          href={heroCrop ? "/figma/assets/study-street-hero.png" : "/figma/assets/ai-screen-img-0.png"}
+          width="1200"
+          height={heroCrop ? "1272" : "1697"}
+          style={{ mixBlendMode: "multiply" }}
+        />
+      </g>
 
       {/* =================================================================
-          LAYER 2 (STAGE 2): ENVIRONMENTAL ANIMATIONS
+          LAYER 2 (STAGE 2): ENVIRONMENTAL ANIMATIONS WITH DEPTH PARALLAX
           ================================================================= */}
 
-      {/* 2A. Drifting Sky Clouds */}
-      <g className="ls-env-cloud" style={{ animationDelay: "-18s" }} opacity="0.78">
-        <ellipse cx="140" cy="115" rx="68" ry="20" fill="#ffffff" />
-        <ellipse cx="172" cy="102" rx="42" ry="18" fill="#ffffff" />
-        <ellipse cx="110" cy="120" rx="36" ry="14" fill="#ffffff" />
-      </g>
-      <g
-        className="ls-env-cloud ls-env-cloud-slow"
-        style={{ animationDelay: "-75s" }}
-        opacity="0.68"
-      >
-        <ellipse cx="220" cy="195" rx="82" ry="22" fill="#ffffff" />
-        <ellipse cx="258" cy="180" rx="48" ry="20" fill="#ffffff" />
-      </g>
-      <g
-        className="ls-env-cloud ls-env-cloud-fast"
-        style={{ animationDelay: "-42s" }}
-        opacity="0.72"
-      >
-        <ellipse cx="90" cy="270" rx="54" ry="15" fill="#ffffff" />
-        <ellipse cx="118" cy="260" rx="32" ry="14" fill="#ffffff" />
-      </g>
-
-      {/* 2B. Swaying Tree Canopies & Rustling Potted Plants */}
-      {/* Top-Left Neem/Banyan Tree Foliage Overlay (x: 215..365, y: 265..430) */}
-      <g className="ls-env-tree" style={{ animationDelay: "-0.8s" }}>
-        <circle cx="285" cy="335" r="46" fill="#7cb342" opacity="0.38" />
-        <circle cx="248" cy="360" r="34" fill="#8bc34a" opacity="0.42" />
-        <circle cx="322" cy="355" r="36" fill="#689f38" opacity="0.35" />
-        <circle cx="275" cy="302" r="28" fill="#9ccc65" opacity="0.45" />
+      {/* 2A. Drifting Sky Clouds (Far Sky Parallax) */}
+      <g className="ls-parallax-sky">
+        <g className="ls-env-cloud" style={{ animationDelay: "-18s" }} opacity="0.78">
+          <ellipse cx="140" cy="115" rx="68" ry="20" fill="#ffffff" />
+          <ellipse cx="172" cy="102" rx="42" ry="18" fill="#ffffff" />
+          <ellipse cx="110" cy="120" rx="36" ry="14" fill="#ffffff" />
+        </g>
+        <g
+          className="ls-env-cloud ls-env-cloud-slow"
+          style={{ animationDelay: "-75s" }}
+          opacity="0.68"
+        >
+          <ellipse cx="220" cy="195" rx="82" ry="22" fill="#ffffff" />
+          <ellipse cx="258" cy="180" rx="48" ry="20" fill="#ffffff" />
+        </g>
+        <g
+          className="ls-env-cloud ls-env-cloud-fast"
+          style={{ animationDelay: "-42s" }}
+          opacity="0.72"
+        >
+          <ellipse cx="90" cy="270" rx="54" ry="15" fill="#ffffff" />
+          <ellipse cx="118" cy="260" rx="32" ry="14" fill="#ffffff" />
+        </g>
       </g>
 
-      {/* Bottom-Right Courtyard Mango Tree Foliage Overlay (x: 885..1065, y: 720..955) */}
-      <g
-        className="ls-env-tree"
-        style={{ animationDuration: "6.4s", animationDelay: "-2.6s" }}
-      >
-        <circle cx="968" cy="815" r="56" fill="#689f38" opacity="0.36" />
-        <circle cx="922" cy="785" r="40" fill="#8bc34a" opacity="0.4" />
-        <circle cx="1012" cy="842" r="44" fill="#7cb342" opacity="0.38" />
-        <circle cx="955" cy="755" r="34" fill="#9ccc65" opacity="0.44" />
+      {/* 2B. Swaying Tree Canopies (Mid-Background Canopy Parallax) */}
+      <g className="ls-parallax-trees">
+        {/* Top-Left Neem/Banyan Tree Foliage Overlay (x: 215..365, y: 265..430) */}
+        <g className="ls-env-tree" style={{ animationDelay: "-0.8s" }}>
+          <circle cx="285" cy="335" r="46" fill="#7cb342" opacity="0.38" />
+          <circle cx="248" cy="360" r="34" fill="#8bc34a" opacity="0.42" />
+          <circle cx="322" cy="355" r="36" fill="#689f38" opacity="0.35" />
+          <circle cx="275" cy="302" r="28" fill="#9ccc65" opacity="0.45" />
+        </g>
+
+        {/* Bottom-Right Courtyard Mango Tree Foliage Overlay (x: 885..1065, y: 720..955) */}
+        <g
+          className="ls-env-tree"
+          style={{ animationDuration: "6.4s", animationDelay: "-2.6s" }}
+        >
+          <circle cx="968" cy="815" r="56" fill="#689f38" opacity="0.36" />
+          <circle cx="922" cy="785" r="40" fill="#8bc34a" opacity="0.4" />
+          <circle cx="1012" cy="842" r="44" fill="#7cb342" opacity="0.38" />
+          <circle cx="955" cy="755" r="34" fill="#9ccc65" opacity="0.44" />
+        </g>
       </g>
 
-      {/* Swaying Potted Plants Outside Shopfronts & Doorways */}
-      <g className="ls-env-plant" style={{ animationDelay: "-0.4s" }}>
+      {/* Swaying Potted Plants, Windows, Curtains, Streetlamps & Chai Steam (Locked to Houses Layer) */}
+      <g className="ls-parallax-houses">
+        <g className="ls-env-plant" style={{ animationDelay: "-0.4s" }}>
         <ellipse cx="718" cy="1084" rx="14" ry="9" fill="#43a047" opacity="0.7" />
         <path
           d="M718 1092 Q708 1074 700 1078 M718 1092 Q728 1072 735 1077 M718 1092 Q718 1070 718 1066"
@@ -929,8 +1064,10 @@ export function FigmaStreetScene({
           style={{ animationDelay: `-${delay}s` }}
         />
       ))}
+      </g>
 
       {/* 2E. Flocking Birds Gliding Across the Neighbourhood Sky */}
+      <g className="ls-parallax-sky">
       {[
         { delay: 0, yOffset: 110, dur: "30s" },
         { delay: 11, yOffset: 165, dur: "36s" },
@@ -965,12 +1102,14 @@ export function FigmaStreetScene({
           </g>
         </g>
       ))}
+      </g>
 
       {/* =================================================================
-          LAYER 3 (STAGE 3): AMBIENT NEIGHBOURHOOD RESIDENTS
+          LAYER 3 (STAGE 3): AMBIENT NEIGHBOURHOOD RESIDENTS (Mid-Foreground Parallax)
           (Two Aunties Chatting, Uncle Watering Plants, Child Running,
            Passing Bicycle Rider, and Waving Doorway Neighbour)
           ================================================================= */}
+      <g className="ls-parallax-residents">
 
       {/* 3A. Two Aunties Chatting Outside the Veranda (x: 495..538, y: 525..538) */}
       <g
@@ -1221,7 +1360,10 @@ export function FigmaStreetScene({
           </text>
         </g>
       )}
-      {/* Direct clickable house & AI Aunty illustrations with thin editorial leader lines */}
+      </g>
+
+      {/* Direct clickable house & AI Aunty illustrations with thin editorial leader lines (aligned 1:1 with Houses layer) */}
+      <g className="ls-parallax-houses">
       {hotspots?.map((h) => {
         const anchor = h.anchor || "start";
         const lineStartX =
@@ -1288,6 +1430,7 @@ export function FigmaStreetScene({
           </a>
         );
       })}
+      </g>
 
     </svg>
   );

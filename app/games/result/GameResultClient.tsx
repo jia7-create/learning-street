@@ -6,7 +6,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { StreetShell } from "@/components/StreetShell";
 import { FigmaGameArt, FigmaAiAuntyArt } from "@/components/FigmaArt";
 import { useLearning } from "@/components/LearningProvider";
-import { getSubject } from "@/lib/curriculum";
+import { formatBoardCourseLabel, getSubject } from "@/lib/curriculum";
 import {
   readStudySession,
   saveStudySession,
@@ -15,6 +15,11 @@ import {
 import { games, getDifficultyConfig } from "@/lib/games";
 import { ctaMap } from "@/lib/cta-map";
 import { ArrowRightIcon, ChatIcon, EditorialStar } from "@/components/StreetIcons";
+import {
+  getSubjectAccentTheme,
+  StreetFeedbackIllustration,
+} from "@/components/StreetIllustrations";
+import { OrnamentalSectionEdge } from "@/components/IndianPatterns";
 
 export default function GameResultClient({
   game,
@@ -187,12 +192,13 @@ export default function GameResultClient({
     >
       <div style={{ display: "flex", flexDirection: "column", gap: "clamp(32px, 4.5vw, 52px)" }}>
         {/* ============================================================
-            TOP REVISION SUMMARY SPREAD (FULL-BLEED ROYAL BLUE)
+            TOP REVISION SUMMARY SPREAD (FULL-BLEED ROYAL BLUE + ANIMATED EDGE)
             ============================================================ */}
-        <section
-          className="ls-band-royal-spread"
-          style={{ padding: "clamp(32px, 4.2vw, 52px) 0" }}
-        >
+        <div data-ls-scroll-section className="ls-motion-hero-recede">
+          <section
+            className="ls-band-royal-spread"
+            style={{ padding: "clamp(32px, 4.2vw, 52px) 0" }}
+          >
           <div
             className="ls-container ls-hero-split"
             style={{
@@ -208,21 +214,28 @@ export default function GameResultClient({
                 style={{ color: "rgba(255, 248, 220, 0.9)", marginBottom: 10 }}
               >
                 <EditorialStar size={11} /> GAME COMPLETE • CLASS {classLevel} •{" "}
-                {board === "ICSE"
-                  ? classLevel >= 11
-                    ? "ISC (CISCE)"
-                    : "ICSE (CISCE)"
-                  : "CBSE (NCERT)"}{" "}
-                • {gameConfig.name} • {subject.house}
+                {formatBoardCourseLabel(board, Number(classLevel))} •{" "}
+                {gameConfig.name} • {subject.house}
               </span>
 
-              <h1
-                className="ls-h1"
-                style={{ color: "var(--ls-cream)", marginTop: 8, marginBottom: 10 }}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 14,
+                  marginTop: 8,
+                  marginBottom: 10,
+                }}
               >
-                {accuracyPct}% Session Accuracy ({correctCount} / {attemptedCount}{" "}
-                Correct)
-              </h1>
+                <StreetFeedbackIllustration kind="game-complete" size={50} />
+                <h1
+                  className="ls-h1"
+                  style={{ color: "var(--ls-cream)", margin: 0 }}
+                >
+                  {accuracyPct}% Session Accuracy ({correctCount} /{" "}
+                  {attemptedCount} Correct)
+                </h1>
+              </div>
 
               <p
                 style={{
@@ -323,6 +336,7 @@ export default function GameResultClient({
 
             <div style={{ display: "flex", justifyContent: "center" }}>
               <div
+                data-ls-reveal="art"
                 style={{
                   width: 245,
                   height: 195,
@@ -332,19 +346,23 @@ export default function GameResultClient({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
+                  borderBottom: `4px solid ${getSubjectAccentTheme(subject.slug).stoneCompleted}`,
                 }}
               >
                 <FigmaGameArt gameSlug={gameConfig.slug} />
               </div>
             </div>
           </div>
-        </section>
+          </section>
+          <OrnamentalSectionEdge variant="scallop-stamp" />
+        </div>
 
         {/* ============================================================
             BOTTOM SPREAD ON CREAM: "THINGS TO REVISE" + AI AUNTY HANDOFF
             ============================================================ */}
         <div
-          className="ls-container ls-editorial-split"
+          data-ls-scroll-section
+          className="ls-container ls-editorial-split ls-motion-section-takeover"
           style={{
             display: "grid",
             gridTemplateColumns: "1.22fr 0.78fr",

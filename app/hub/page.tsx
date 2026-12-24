@@ -13,6 +13,7 @@ import {
 } from "@/components/FigmaArt";
 import { useLearning } from "@/components/LearningProvider";
 import { getSubjectsForClass } from "@/lib/curriculum";
+import { getSubjectAccentTheme } from "@/components/StreetIllustrations";
 import {
   computeRevisionRecommendation,
   readStoneSession,
@@ -347,14 +348,20 @@ export default function Hub() {
         {/* ============================================================
             1. EDGE-TO-EDGE EDITORIAL NEIGHBOURHOOD HERO
             ============================================================ */}
-        <section className="ls-hub-hero">
+        <section
+          data-ls-scroll-section
+          className="ls-hub-hero ls-motion-hero-recede"
+        >
           {/* Left: Full-Height Solid Royal Blue Editorial Block */}
           <div className="ls-hub-intro">
             <h1 className="ls-hub-title">
-              <span style={{ display: "block" }}>What would you like</span>
-              <span style={{ display: "block" }}>
-                to <span className="ls-hub-title-pink">revise</span> today?
+              <span style={{ display: "block", whiteSpace: "nowrap" }}>
+                What would you
               </span>
+              <span style={{ display: "block", whiteSpace: "nowrap" }}>
+                like to <span className="ls-hub-title-pink">revise</span>
+              </span>
+              <span style={{ display: "block" }}>today?</span>
             </h1>
 
             <p className="ls-hub-subtitle">
@@ -577,7 +584,7 @@ export default function Hub() {
             {/* Walking Cow Moving Through the Entire Street as the Mental Ability Character */}
             <Link
               href="/mental-ability"
-              className="ls-walking-cow-link"
+              className="ls-walking-cow-link ls-parallax-foreground"
               title="Catch the wandering street cow for Mental Ability Riddles!"
             >
               <span className="ls-walking-cow-badge">
@@ -597,7 +604,12 @@ export default function Hub() {
         {/* ============================================================
             2. OPEN ARCHITECTURAL SUBJECT NEIGHBOURHOOD ON WARM CREAM
             ============================================================ */}
-        <section id="subject-neighbourhood" className="ls-container">
+        <section
+          id="subject-neighbourhood"
+          data-ls-scroll-section
+          className="ls-container ls-hub-takeover-section ls-motion-section-takeover"
+        >
+          <div className="ls-motion-section-pushback ls-pushback-inner">
           <div style={{ marginBottom: 24 }}>
             <EditorialSectionHeader
               numeral="02"
@@ -641,13 +653,14 @@ export default function Hub() {
               const pos =
                 HOUSE_MAP_POSITIONS[subj.id] || HOUSE_MAP_POSITIONS.maths;
               const customSvg = customSvgMap[subj.id];
+              const subjTheme = getSubjectAccentTheme(subj.id);
 
               return (
                 <div
                   key={subj.id}
                   onClick={() => router.push(`/subjects/${subj.slug}`)}
                   className={`ls-house-spot ${pos.spotClass}`}
-                  style={{ opacity: isBuilt ? 1 : 0.78 }}
+                  style={{ opacity: isBuilt ? 1 : 0.84 }}
                 >
                   {/* Top Row: Editorial Index + Unboxed Subject Motif */}
                   <div
@@ -662,13 +675,15 @@ export default function Hub() {
                       style={{
                         display: "inline-flex",
                         alignItems: "center",
+                        gap: 7,
                         fontFamily: "var(--ls-font-display)",
                         fontSize: 22,
                         color: "rgba(22, 75, 131, 0.42)",
                         lineHeight: 1,
                       }}
                     >
-                      <span>0{idx + 1}</span>
+                      <span>{String(idx + 1).padStart(2, "0")}</span>
+                      <SubjectPrintStamp subjectId={subj.id} size={18} />
                     </span>
                     <FigmaSubjectMotifBadge subjectId={subj.id} />
                   </div>
@@ -699,7 +714,7 @@ export default function Hub() {
                     )}
                   </div>
 
-                  {/* House Title, Hairline Mastery Bar & Direct Text Actions */}
+                  {/* House Title, Subject-Coloured Mini Hopscotch Strip & Direct Text Actions */}
                   <div>
                     <div
                       style={{
@@ -717,7 +732,7 @@ export default function Hub() {
                         style={{
                           fontSize: 11.5,
                           fontWeight: 800,
-                          color: "var(--ls-royal)",
+                          color: subjTheme.ink,
                         }}
                       >
                         {pct}%
@@ -738,6 +753,7 @@ export default function Hub() {
 
                     {/* Thin Editorial Mastery Rule */}
                     <div
+                      className="ls-mastery-rule"
                       style={{
                         height: 3,
                         backgroundColor: "rgba(22, 75, 131, 0.14)",
@@ -746,10 +762,11 @@ export default function Hub() {
                       }}
                     >
                       <div
+                        className="ls-mastery-rule-fill"
                         style={{
                           width: `${Math.max(pct, 4)}%`,
                           height: "100%",
-                          backgroundColor: pct > 0 ? "var(--ls-ochre)" : "var(--ls-royal)",
+                          backgroundColor: pct > 0 ? subjTheme.stoneCompleted : "var(--ls-royal)",
                         }}
                       />
                     </div>
@@ -868,12 +885,16 @@ export default function Hub() {
               );
             })}
           </div>
+          </div>
         </section>
 
         {/* ============================================================
             3. ORGANIC BLOCK-PRINT TERRACE TRANSITION + AI AUNTY SPREAD
             ============================================================ */}
-        <div>
+        <div
+          data-ls-scroll-section
+          className="ls-royal-takeover-wrap ls-motion-royal-takeover"
+        >
           <div className="ls-container" style={{ marginBottom: 18 }}>
             <GeometricDivider />
           </div>
@@ -943,6 +964,7 @@ export default function Hub() {
                   03
                 </span>
                 <div
+                  data-ls-reveal="art"
                   style={{
                     width: 240,
                     height: 192,
@@ -994,8 +1016,8 @@ export default function Hub() {
                       color: "rgba(246, 244, 236, 0.82)",
                     }}
                   >
-                    Revision built around a familiar Indian neighbourhood for Class{" "}
-                    {classLevel} {board} learners.
+                    Revision built around a familiar Indian neighbourhood for
+                    learners up to 10th grade.
                   </p>
                 </div>
 
@@ -1174,7 +1196,9 @@ export default function Hub() {
               backgroundColor: "#ffffff",
               borderRadius: 24,
               padding: 28,
-              maxWidth: 540,
+              maxWidth: 620,
+              maxHeight: "86vh",
+              overflowY: "auto",
               width: "100%",
               boxShadow: "0 24px 60px rgba(0,0,0,0.18)",
             }}

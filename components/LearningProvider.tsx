@@ -44,13 +44,26 @@ const ID_TO_NAME: Record<string, string> = {
   english: "English",
   history: "Social Science",
   "social-science": "Social Science",
+  physics: "Physics",
+  chemistry: "Chemistry",
+  "computer-science": "Computer Science",
+  economics: "Economics & Geography",
 };
 
 const NAME_TO_ID: Record<string, string> = {
   Science: "biology",
+  Biology: "biology",
   Mathematics: "maths",
+  Maths: "maths",
   English: "english",
   "Social Science": "history",
+  History: "history",
+  Physics: "physics",
+  Chemistry: "chemistry",
+  "Computer Science": "computer-science",
+  "Economics & Geography": "economics",
+  Economics: "economics",
+  Geography: "economics",
 };
 
 function enrichLearner(raw: Learner | null): Learner | null {

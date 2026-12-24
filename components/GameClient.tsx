@@ -15,186 +15,44 @@ import {
   saveStudySession,
   type SessionRoundRecord,
 } from "@/lib/study-session";
-import {
-  FigmaHouseArt,
-  FigmaRunnerSprite,
-  FigmaSchoolBusArt,
-  FigmaSuspectSprite,
-} from "./FigmaArt";
 import { useLearning } from "./LearningProvider";
 import { ctaMap } from "@/lib/cta-map";
+import { SubjectPrintStamp } from "./IndianPatterns";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  BoltIcon,
+  ChatIcon,
+  ClockIcon,
+  SlidersIcon,
+  VolumeOffIcon,
+  VolumeOnIcon,
+} from "./StreetIcons";
+import {
+  CatchStreetChildSprite,
+  getSubjectAccentTheme,
+  HideSeekSpotIllustration,
+  KingPlatformCrownSvg,
+  KingPlayerCharacterSvg,
+  SimonActionMotif,
+  SimonLeaderSceneSvg,
+  StreetCheckpointVignette,
+  StreetFeedbackIllustration,
+  StreetPoliceSprite,
+  StreetRobberSprite,
+} from "./StreetIllustrations";
 
 const SIMON_ACTIONS = ["JUMP", "CLAP", "TURN", "STOMP"] as const;
+type SimonAction = (typeof SIMON_ACTIONS)[number];
 
-const OPTION_TINTS = [
-  { bg: "#EAEFE7", border: "#7A9472", label: "#2C412A" }, // muted sage
-  { bg: "#E6EDF3", border: "#6C89A3", label: "#164B83" }, // muted dusty blue
-  { bg: "#F5EFE0", border: "#B98B55", label: "#57461A" }, // muted ochre
-  { bg: "#F5E9E7", border: "#B07870", label: "#5E2B26" }, // muted dusty rose
+const STONE_SWATCHES = [
+  { bg: "#ECEFE7", edge: "#7B9573", ink: "#2A3E28" }, // muted botanical sage
+  { bg: "#E9EEF4", edge: "#6E89A3", ink: "#1B3D6B" }, // dusty slate indigo
+  { bg: "#F4EDE0", edge: "#B88C54", ink: "#564118" }, // warm sandstone ochre
+  { bg: "#F3E7E5", edge: "#AE7770", ink: "#5A2B27" }, // muted terracotta rose
 ];
 
-function StudyStreetCrownIcon({ size = 18 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 28 24"
-      aria-hidden="true"
-      style={{ display: "inline-block", verticalAlign: "middle" }}
-    >
-      <path
-        d="M3 20 L1 7 L8 13 L14 3 L20 13 L27 7 L25 20 Z"
-        fill="#D2AE68"
-        stroke="#4E3E34"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <circle cx="14" cy="3" r="2" fill="#C26C4A" stroke="#4E3E34" strokeWidth="1.2" />
-      <circle cx="1.5" cy="7" r="1.6" fill="#91A9BD" stroke="#4E3E34" strokeWidth="1.1" />
-      <circle cx="26.5" cy="7" r="1.6" fill="#C58F87" stroke="#4E3E34" strokeWidth="1.1" />
-    </svg>
-  );
-}
-
-function SimonSaysCharacterPose({
-  pose,
-}: {
-  pose: "idle" | "JUMP" | "CLAP" | "TURN" | "STOMP" | "stumble";
-}) {
-  const isJump = pose === "JUMP";
-  const isClap = pose === "CLAP";
-  const isTurn = pose === "TURN";
-  const isStomp = pose === "STOMP";
-  const isStumble = pose === "stumble";
-
-  return (
-    <svg
-      viewBox="0 0 110 124"
-      width="110"
-      height="120"
-      aria-label={`Character performing ${pose}`}
-      style={{ display: "block", overflow: "visible" }}
-    >
-      {/* Ground shadow */}
-      <ellipse
-        cx="55"
-        cy="114"
-        rx={isJump ? 14 : 22}
-        ry={isJump ? 4 : 6}
-        fill="rgba(44, 34, 30, 0.16)"
-      />
-
-      {/* Turn circular arc */}
-      {isTurn && (
-        <path
-          d="M24 102 C18 112 92 112 86 102"
-          fill="none"
-          stroke="#164B83"
-          strokeWidth="2.2"
-          strokeDasharray="4 3"
-          strokeLinecap="round"
-        />
-      )}
-
-      {/* Stomp ground impact ticks */}
-      {isStomp && (
-        <g stroke="#C26C4A" strokeWidth="2.2" strokeLinecap="round">
-          <line x1="64" y1="112" x2="72" y2="108" />
-          <line x1="66" y1="116" x2="75" y2="117" />
-          <line x1="42" y1="112" x2="34" y2="108" />
-        </g>
-      )}
-
-      {/* Character group — Lineless Image-2 flat-gouache Indian editorial character */}
-      <g
-        transform={`translate(0, ${isJump ? -16 : 0}) rotate(${isStumble ? -14 : 0} 55 80)`}
-        style={{ transition: "transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1)" }}
-      >
-        {/* Legs & chappal sandals (lineless warm brown skin) */}
-        {isJump ? (
-          <>
-            <path d="M49 80 L41 94 L45 103" fill="none" stroke="#C4865C" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M61 80 L69 94 L65 103" fill="none" stroke="#B6784F" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
-            <ellipse cx="45" cy="104.5" rx="3.8" ry="1.9" fill="#6E442C" />
-            <ellipse cx="65" cy="104.5" rx="3.8" ry="1.9" fill="#6E442C" />
-          </>
-        ) : isStomp ? (
-          <>
-            <line x1="48.5" y1="80" x2="47.5" y2="109" stroke="#C4865C" strokeWidth="5.2" strokeLinecap="round" />
-            <path d="M61.5 80 L73 91 L69.5 104" fill="none" stroke="#B6784F" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
-            <ellipse cx="47" cy="110.5" rx="4" ry="1.9" fill="#6E442C" />
-            <ellipse cx="70" cy="105.5" rx="4" ry="1.9" fill="#6E442C" />
-          </>
-        ) : (
-          <>
-            <line x1="48.5" y1="80" x2="47" y2="109" stroke="#C4865C" strokeWidth="5.2" strokeLinecap="round" />
-            <line x1="61.5" y1="80" x2="63" y2="109" stroke="#B6784F" strokeWidth="5.2" strokeLinecap="round" />
-            <ellipse cx="46.5" cy="110.5" rx="4" ry="1.9" fill="#6E442C" />
-            <ellipse cx="63.5" cy="110.5" rx="4" ry="1.9" fill="#6E442C" />
-          </>
-        )}
-
-        {/* Pinstriped Deep Indigo-Navy Pleated Skirt (Image-2 reference, zero black stroke) */}
-        <path d="M43 66 L67 66 L71 84 L39 84 Z" fill="#283558" />
-        <g stroke="rgba(196, 210, 240, 0.42)" strokeWidth="0.9">
-          <line x1="46" y1="67" x2="43.5" y2="83" />
-          <line x1="50.5" y1="67" x2="49.5" y2="83" />
-          <line x1="55" y1="67" x2="55" y2="83" />
-          <line x1="59.5" y1="67" x2="60.5" y2="83" />
-          <line x1="64" y1="67" x2="66.5" y2="83" />
-        </g>
-
-        {/* Arms matching the exact pose */}
-        {isJump ? (
-          <>
-            <line x1="43" y1="45" x2="28" y2="25" stroke="#C4865C" strokeWidth="4.8" strokeLinecap="round" />
-            <line x1="67" y1="45" x2="82" y2="25" stroke="#B6784F" strokeWidth="4.8" strokeLinecap="round" />
-          </>
-        ) : isClap ? (
-          <>
-            <path d="M43 45 L48 58 L54 54" fill="none" stroke="#C4865C" strokeWidth="4.8" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M67 45 L62 58 L56 54" fill="none" stroke="#B6784F" strokeWidth="4.8" strokeLinecap="round" strokeLinejoin="round" />
-            <g stroke="#E86C4A" strokeWidth="1.9" strokeLinecap="round">
-              <line x1="55" y1="45" x2="55" y2="39" />
-              <line x1="48" y1="48" x2="44" y2="43" />
-              <line x1="62" y1="48" x2="66" y2="43" />
-            </g>
-          </>
-        ) : isTurn ? (
-          <>
-            <line x1="43" y1="45" x2="29" y2="60" stroke="#C4865C" strokeWidth="4.8" strokeLinecap="round" />
-            <line x1="67" y1="45" x2="81" y2="56" stroke="#B6784F" strokeWidth="4.8" strokeLinecap="round" />
-          </>
-        ) : (
-          <>
-            <line x1="43" y1="45" x2="35" y2="66" stroke="#C4865C" strokeWidth="4.8" strokeLinecap="round" />
-            <line x1="67" y1="45" x2="75" y2="66" stroke="#B6784F" strokeWidth="4.8" strokeLinecap="round" />
-          </>
-        )}
-
-        {/* Coral-Vermilion Cotton Kurta Top with Ivory Trim (Image-2 reference, lineless) */}
-        <path d="M43 42 C43 40.5 67 40.5 67 42 L68.5 67 L41.5 67 Z" fill="#E86C4A" />
-        <path d="M52 41.2 L55 46.5 L58 41.2" fill="none" stroke="#F6EFE2" strokeWidth="1.3" strokeLinecap="round" />
-        <line x1="42" y1="65.5" x2="68" y2="65.5" stroke="#F6EFE2" strokeWidth="1.2" />
-
-        {/* Twin Jet-Black Braids & Coral Ribbons + Natural-Proportioned Lineless Head */}
-        <path d={`M${isTurn ? 50 : 47} 30 C${isTurn ? 46 : 43} 35 ${isTurn ? 45 : 42} 41 ${isTurn ? 46 : 43} 45 C${isTurn ? 48 : 45} 45 ${isTurn ? 49 : 46} 39 ${isTurn ? 51 : 48} 32 Z`} fill="#1A1B20" />
-        <path d={`M${isTurn ? 66 : 63} 30 C${isTurn ? 70 : 67} 35 ${isTurn ? 71 : 68} 41 ${isTurn ? 70 : 67} 45 C${isTurn ? 68 : 65} 45 ${isTurn ? 67 : 64} 39 ${isTurn ? 65 : 62} 32 Z`} fill="#1A1B20" />
-        <circle cx={isTurn ? 46.2 : 43.2} cy="44.5" r="2" fill="#DF9A3E" />
-        <circle cx={isTurn ? 69.8 : 66.8} cy="44.5" r="2" fill="#DF9A3E" />
-
-        <rect x={isTurn ? 56 : 52.5} y="36" width="5" height="6" rx="2" fill="#B6784F" />
-        <ellipse cx={isTurn ? 58.5 : 55} cy="27.5" rx="8.6" ry="9.5" fill="#C4865C" />
-        <path d={`M${isTurn ? 49.8 : 46.3} 27.5 C${isTurn ? 49.5 : 46} 19.5 ${isTurn ? 54 : 50.5} 17 ${isTurn ? 58.5 : 55} 17 C${isTurn ? 63 : 59.5} 17 ${isTurn ? 67.5 : 64} 19.5 ${isTurn ? 67.2 : 63.7} 27.5 C${isTurn ? 65 : 61.5} 23.5 ${isTurn ? 61.8 : 58.3} 22 ${isTurn ? 58.5 : 55} 22.5 C${isTurn ? 55.2 : 51.7} 22 ${isTurn ? 52 : 48.5} 23.5 ${isTurn ? 49.8 : 46.3} 27.5 Z`} fill="#1A1B20" />
-        {/* Minimalist Image-2 dark eye-slit arcs & warm smile */}
-        <path d={`M${isTurn ? 56.5 : 50.2} 27 Q${isTurn ? 58 : 51.8} 25.7 ${isTurn ? 59.5 : 53.4} 27`} fill="none" stroke="#1E1B1C" strokeWidth="1.3" strokeLinecap="round" />
-        <path d={`M${isTurn ? 61.8 : 56.6} 27 Q${isTurn ? 63.3 : 58.2} 25.7 ${isTurn ? 64.8 : 59.8} 27`} fill="none" stroke="#1E1B1C" strokeWidth="1.3" strokeLinecap="round" />
-        <path d={`M${isTurn ? 58.5 : 52.5} 31.5 Q${isTurn ? 60.8 : 55} 33.2 ${isTurn ? 63 : 57.5} 31.5`} fill="none" stroke="#8C3D32" strokeWidth="1.25" strokeLinecap="round" />
-      </g>
-    </svg>
-  );
-}
-type SimonAction = (typeof SIMON_ACTIONS)[number];
+const ROMAN_NUMERALS = ["I", "II", "III", "IV"];
 
 type RoundTask = {
   roundNumber: number;
@@ -204,19 +62,30 @@ type RoundTask = {
   correctAnswer: string;
   explanation: string;
   misconception: string;
-  // Simon Says specific fields
   simonCommandText?: string;
   simonTargetAction?: SimonAction;
   simonHasPrefix?: boolean;
 };
 
+const SUBJECT_FALLBACK_DISTRACTORS: Record<string, string[]> = {
+  science: ["Cell wall", "Cytoplasm", "Chloroplast", "Vacuole"],
+  mathematics: ["0", "1", "180°", "Undefined"],
+  english: ["Subordinate clause", "Metaphor", "Adverb", "Conjunction"],
+  "social-science": ["Gram Sabha", "Inscriptions", "Preamble", "Federalism"],
+  physics: ["Newton (N)", "Ohm (Ω)", "Joule (J)", "Watt (W)"],
+  chemistry: ["Covalent bond", "Distillation", "Neutralisation", "Alloy"],
+  "computer-science": ["Boolean", "O(log n)", "Primary Key", "Compiler"],
+  economics: ["Opportunity cost", "Tertiary sector", "RBI", "Kharif"],
+};
+
 /**
- * Ensures every question has 4 distinct curriculum options
+ * Ensures every question has 4 distinct curriculum options tailored to the active subject
  */
 function buildFourOptions(
   concept: Concept,
   allConcepts: Concept[],
-  roundIndex: number
+  roundIndex: number,
+  subjectSlug = "science"
 ): string[] {
   const base = [...concept.question.options];
   for (const other of allConcepts) {
@@ -226,13 +95,14 @@ function buildFourOptions(
       base.push(candidate);
     }
   }
-  const fallbacks = ["Cell wall", "Cytoplasm", "Chloroplast", "Vacuole"];
+  const fallbacks =
+    SUBJECT_FALLBACK_DISTRACTORS[subjectSlug] ||
+    SUBJECT_FALLBACK_DISTRACTORS.science;
   for (const fb of fallbacks) {
     if (base.length >= 4) break;
     if (!base.includes(fb)) base.push(fb);
   }
   const four = base.slice(0, 4);
-  // Deterministic rotation so the correct answer is not always first
   return four.map((_, idx) => four[(idx + roundIndex) % four.length]);
 }
 
@@ -240,14 +110,19 @@ function buildRoundTask(
   mode: string,
   roundIndex: number,
   concept: Concept,
-  allConcepts: Concept[]
+  allConcepts: Concept[],
+  subjectSlug = "science"
 ): RoundTask {
   const q = concept.question;
-  const fourOptions = buildFourOptions(concept, allConcepts, roundIndex);
+  const fourOptions = buildFourOptions(
+    concept,
+    allConcepts,
+    roundIndex,
+    subjectSlug
+  );
 
   if (mode === "simon-says") {
     const action = SIMON_ACTIONS[roundIndex % SIMON_ACTIONS.length];
-    // Alternate between "Simon says [ACTION]" and "[ACTION]" (without Simon says)
     const hasSimonPrefix = roundIndex % 3 !== 1;
     const commandText = hasSimonPrefix ? `Simon says ${action}` : `${action}`;
 
@@ -317,9 +192,12 @@ export default function GameClient({
     getSubject(subjectSlug, learner?.grade, learner?.board) ||
     getSubject("science", learner?.grade, learner?.board)!;
 
+  const subjectTheme = getSubjectAccentTheme(subject.slug);
+
   // Build ordered sequence of concepts for the session
   const orderedConcepts = useMemo(() => {
     const all = subject.concepts;
+    if (!all.length) return [];
     const primary =
       all.find((c) => c.id === conceptId) ||
       bestNextConcept(all, attempts) ||
@@ -346,10 +224,11 @@ export default function GameClient({
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [confirmRestart, setConfirmRestart] = useState(false);
   const [soundMuted, setSoundMuted] = useState(false);
+  const [justRestarted, setJustRestarted] = useState(false);
 
-  // Resume unfinished game session if ?resume=1 was passed from Scenario C
+  // Resume unfinished game session if ?resume=1 was passed
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !orderedConcepts.length) return;
     const params = new URLSearchParams(window.location.search);
     if (params.get("resume") !== "1") return;
     const saved = readStudySession();
@@ -363,29 +242,29 @@ export default function GameClient({
   }, [orderedConcepts.length]);
 
   // ============================================================
-  // GAME-SPECIFIC VISUAL MECHANIC STATES
+  // GAME-SPECIFIC VISUAL MECHANIC STATES (100% PRESERVED)
   // ============================================================
 
-  // 1. CATCH CATCH: 4 runners moving slowly across the screen (0..100%)
+  // 1. CATCH CATCH: 4 runners moving across the neighbourhood lane
   const [runnerX, setRunnerX] = useState<number[]>([6, 14, 4, 11]);
   const [runnerCaughtState, setRunnerCaughtState] = useState<
     "running" | "caught" | "escaped"
   >("running");
 
   // 2. COPS & ROBBERS: Police & Robber positions on the street chase scene
-  const [policePos, setPolicePos] = useState<number>(18);
-  const [robberPos, setRobberPos] = useState<number>(52);
+  const [policePos, setPolicePos] = useState<number>(16);
+  const [robberPos, setRobberPos] = useState<number>(50);
   const [chaseOutcome, setChaseOutcome] = useState<
     "chasing" | "caught" | "escaped"
   >("chasing");
 
-  // 3. SIMON SAYS: Central character pose + beat timer for non-"Simon says" commands
+  // 3. SIMON SAYS: Game leader pose + beat timer for non-"Simon says" commands
   const [simonPose, setSimonPose] = useState<
     "idle" | "JUMP" | "CLAP" | "TURN" | "STOMP" | "stumble"
   >("idle");
   const [simonWaitProgress, setSimonWaitProgress] = useState<number>(0);
 
-  // 4. KING: Learner progression steps toward the King's Throne (0..totalRounds)
+  // 4. KING: Learner progression steps toward the King's Chabutra (0..totalRounds)
   const [kingStep, setKingStep] = useState<number>(0);
   const [kingLastMove, setKingLastMove] = useState<
     "idle" | "forward" | "blocked"
@@ -403,8 +282,16 @@ export default function GameClient({
 
   const currentTask = useMemo(
     () =>
-      buildRoundTask(mode, roundIdx, currentConcept, subject.concepts),
-    [mode, roundIdx, currentConcept, subject.concepts]
+      currentConcept
+        ? buildRoundTask(
+            mode,
+            roundIdx,
+            currentConcept,
+            subject.concepts,
+            subject.slug
+          )
+        : null,
+    [mode, roundIdx, currentConcept, subject.concepts, subject.slug]
   );
 
   // Session clock (pauses cleanly when gamePaused)
@@ -421,8 +308,8 @@ export default function GameClient({
     setRoundStartedAt(Date.now());
     setRunnerX([5, 13, 3, 10]);
     setRunnerCaughtState("running");
-    setPolicePos(18);
-    setRobberPos(50);
+    setPolicePos(16);
+    setRobberPos(48);
     setChaseOutcome("chasing");
     setSimonPose("idle");
     setSimonWaitProgress(0);
@@ -432,59 +319,63 @@ export default function GameClient({
     setHadWrongPeekThisRound(false);
   }, [roundIdx]);
 
-  // ============================================================
-  // 1. CATCH CATCH ANIMATION LOOP (Slow, readable runner movement)
-  // ============================================================
+  // 1. CATCH CATCH ANIMATION LOOP (Playful organic movement, respects reduced motion)
   useEffect(() => {
     if (mode !== "catch-catch" || selected || gamePaused) return;
-    // Slow, comfortable speeds that scale gently with difficulty
-    const baseSpeeds = [0.24, 0.19, 0.27, 0.21].map(
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setRunnerX([14, 28, 19, 34]);
+      return;
+    }
+    const baseSpeeds = [0.23, 0.18, 0.26, 0.2].map(
       (s) => s * diffCfg.paceMultiplier
     );
     const interval = setInterval(() => {
       setRunnerX((prev) =>
         prev.map((x, idx) => {
           const next = x + baseSpeeds[idx % baseSpeeds.length];
-          // Loop gently from left if a runner reaches the far right edge
-          return next > 72 ? 4 : next;
+          return next > 68 ? 4 : next;
         })
       );
     }, 50);
     return () => clearInterval(interval);
   }, [mode, selected, gamePaused, diffCfg.paceMultiplier]);
 
-  // ============================================================
   // 2. COPS & ROBBERS AMBIENT CHASE LOOP
-  // ============================================================
   useEffect(() => {
     if (mode !== "cops-robbers" || selected || gamePaused) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     const interval = setInterval(() => {
       setRobberPos((r) => {
         const next = r + 0.12 * diffCfg.paceMultiplier;
-        return next > 74 ? 48 : next;
+        return next > 72 ? 46 : next;
       });
     }, 60);
     return () => clearInterval(interval);
   }, [mode, selected, gamePaused, diffCfg.paceMultiplier]);
 
-  // ============================================================
-  // 3. SIMON SAYS: MATCH CHARACTER DEMO POSE & AUTO-PASS TIMER
-  // ============================================================
+  // 3. SIMON SAYS: MATCH GAME LEADER DEMO POSE & AUTO-PASS TIMER
   useEffect(() => {
-    if (mode !== "simon-says" || selected || gamePaused) return;
+    if (mode !== "simon-says" || selected || gamePaused || !currentTask) return;
     if (currentTask.simonTargetAction) {
       const demoTimer = setTimeout(() => {
         setSimonPose(currentTask.simonTargetAction!);
-      }, 220);
+      }, 200);
       return () => clearTimeout(demoTimer);
     }
-  }, [mode, roundIdx, selected, gamePaused, currentTask.simonTargetAction]);
+  }, [mode, roundIdx, selected, gamePaused, currentTask]);
 
   useEffect(() => {
-    if (mode !== "simon-says" || selected || gamePaused) return;
+    if (mode !== "simon-says" || selected || gamePaused || !currentTask) return;
     if (currentTask.simonHasPrefix) return;
 
-    // When instruction does NOT contain "Simon says", waiting 4.5s without pressing the action counts as passing!
     const totalWaitMs = Math.round(4500 / diffCfg.paceMultiplier);
     const stepMs = 100;
     let elapsed = 0;
@@ -506,20 +397,43 @@ export default function GameClient({
     roundIdx,
     selected,
     gamePaused,
-    currentTask.simonHasPrefix,
+    currentTask?.simonHasPrefix,
     diffCfg.paceMultiplier,
   ]);
 
   if (!ready) {
-    return <main className="page-loading">Setting up your street game…</main>;
+    return (
+      <main
+        className="page-loading"
+        style={{ backgroundColor: "var(--ls-bg)", color: "var(--ls-royal)" }}
+      >
+        Setting up your neighbourhood street game…
+      </main>
+    );
   }
 
-  if (!learner || !hasGroundedContent(learner, subject)) {
+  // "No more questions available" / empty curriculum state with illustrated feedback
+  if (!hasGroundedContent(learner, subject) || !currentTask) {
     return (
-      <main className="empty-state">
-        <h1>Choose your subject house first.</h1>
-        <Link className="black-button" href="/hub">
-          Back to Learning Street →
+      <main
+        className="empty-state"
+        style={{
+          backgroundColor: "var(--ls-bg)",
+          gap: 16,
+          fontFamily: "var(--ls-font-sans)",
+        }}
+      >
+        <StreetFeedbackIllustration kind="no-questions" size={76} />
+        <h1 className="ls-h1" style={{ maxWidth: 540 }}>
+          No more questions available in this house right now.
+        </h1>
+        <p className="ls-body" style={{ maxWidth: 460 }}>
+          Step back onto Study Street to pick an active subject house and begin
+          revising its hopscotch concept stones.
+        </p>
+        <Link className="ls-btn ls-btn-primary" href="/hub">
+          <span>Back to Learning Street</span>
+          <ArrowRightIcon size={15} />
         </Link>
       </main>
     );
@@ -536,8 +450,8 @@ export default function GameClient({
     setRoundStartedAt(Date.now());
     setRunnerX([5, 13, 3, 10]);
     setRunnerCaughtState("running");
-    setPolicePos(18);
-    setRobberPos(50);
+    setPolicePos(16);
+    setRobberPos(48);
     setChaseOutcome("chasing");
     setSimonPose("idle");
     setSimonWaitProgress(0);
@@ -549,34 +463,38 @@ export default function GameClient({
     setConfirmRestart(false);
     setSettingsOpen(false);
     setGamePaused(false);
+    setJustRestarted(true);
+    window.setTimeout(() => setJustRestarted(false), 2600);
   }
 
   function toggleHidingSpot(option: string) {
     if (selected || gamePaused) return;
     setOpenedSpots((prev) =>
-      prev.includes(option) ? prev.filter((o) => o !== option) : [...prev, option]
+      prev.includes(option)
+        ? prev.filter((o) => o !== option)
+        : [...prev, option]
     );
   }
 
   function handleCommitAnswer(answer: string, forceIncorrect = false) {
-    if (selected || gamePaused) return;
+    if (selected || gamePaused || !currentTask) return;
     setSelected(answer);
+    setJustRestarted(false);
 
     const isCorrect = !forceIncorrect && answer === currentTask.correctAnswer;
     const responseTimeMs = Math.max(300, Date.now() - roundStartedAt);
     const difficultyNum =
       difficultyMode === "hard" ? 4 : difficultyMode === "intermediate" ? 2 : 1;
 
-    // Update game-specific visual outcomes
     if (mode === "catch-catch") {
       setRunnerCaughtState(isCorrect ? "caught" : "escaped");
     } else if (mode === "cops-robbers") {
       if (isCorrect) {
         setChaseOutcome("caught");
-        setPolicePos(robberPos - 4);
+        setPolicePos(Math.max(18, robberPos - 9));
       } else {
         setChaseOutcome("escaped");
-        setRobberPos(90);
+        setRobberPos(86);
       }
     } else if (mode === "simon-says") {
       if (isCorrect) {
@@ -655,7 +573,7 @@ export default function GameClient({
   }
 
   function handleSearchHidingSpot(option: string) {
-    if (selected || gamePaused) return;
+    if (selected || gamePaused || !currentTask) return;
     if (!openedSpots.includes(option)) {
       setOpenedSpots((prev) => [...prev, option]);
     }
@@ -667,12 +585,10 @@ export default function GameClient({
       return;
     }
 
-    // Wrong hiding place selected!
-    // On SIMPLE mode, give the user 1 opportunity to keep seeking while recording that they needed a retry
     if (difficultyMode === "simple" && !hadWrongPeekThisRound) {
       setHadWrongPeekThisRound(true);
       setHideSeekHintMsg(
-        `Wrong hiding place! "${option}" was hiding here, not the answer. Try searching one more hiding spot!`
+        `"${option}" was hiding behind this spot, not the answer — peek behind one more hiding place!`
       );
       return;
     }
@@ -753,77 +669,110 @@ export default function GameClient({
   };
 
   const correctSoFar = roundRecords.filter((r) => r.correct).length;
+  const lastRecord = roundRecords[roundRecords.length - 1];
+  const isLastRound = roundIdx + 1 >= totalRounds;
 
   return (
-    <main
-      style={{
-        height: "100vh",
-        maxHeight: "100vh",
-        overflow: "hidden",
-        backgroundColor: "#ffffff",
-        fontFamily: "'DM Sans', sans-serif",
-        display: "flex",
-        flexDirection: "column",
-      }}
-    >
+    <main className="ls-game-viewport">
       {/* ============================================================
-          TOP NAVIGATION / SESSION PROGRESS BAR (FIGMA DESIGN SYSTEM)
+          PART 5 — STANDARDISED NEIGHBOURHOOD GAMEPLAY TOP BAR
+          (Exit, Subject Stamp, Question Stones Indicator, Score, Clock, Settings)
           ============================================================ */}
-      <header
-        style={{
-          height: 58,
-          borderBottom: "1px solid rgba(22, 75, 131, 0.14)",
-          padding: "0 var(--ls-page-pad-x)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "flex-end",
-          gap: 14,
-          backgroundColor: "var(--ls-cream)",
-          flexShrink: 0,
-        }}
-      >
-        <span
-          style={{
-            fontSize: 13.5,
-            fontWeight: 800,
-            color: "#164B83",
-            fontVariantNumeric: "tabular-nums",
-            backgroundColor: "#F7F4EC",
-            padding: "6px 12px",
-            borderRadius: 999,
-            border: "1px solid rgba(22, 75, 131, 0.16)",
-          }}
+      <header className="ls-game-header">
+        <div className="ls-game-header-left">
+          <Link
+            href={`/subjects/${subject.slug}?concept=${currentConcept.id}`}
+            className="ls-game-exit-link"
+            title={`Exit to ${subject.house}`}
+          >
+            <ArrowLeftIcon size={15} />
+            <span className="ls-hide-mobile">{subject.house}</span>
+          </Link>
+
+          <span className="ls-game-header-sep" aria-hidden="true" />
+
+          <div className="ls-game-title-cluster">
+            <SubjectPrintStamp subjectId={subject.slug} size={19} />
+            <span className="ls-game-numeral">{config.number}</span>
+            <strong className="ls-game-name">{config.name}</strong>
+          </div>
+        </div>
+
+        {/* Center: Standardised Chalk Stone Question Indicator */}
+        <div
+          className="ls-game-progress-cluster"
+          aria-label={`Question ${roundIdx + 1} of ${totalRounds}`}
         >
-          ◴ {formatClock(sessionElapsedSec)}
-        </span>
-        <button
-          type="button"
-          aria-label="Game Settings"
-          title="Game Settings (Pause, Restart, Instructions, Sound)"
-          onClick={() => {
-            setSettingsOpen((o) => !o);
-            setGamePaused(true);
-            setConfirmRestart(false);
-          }}
-          style={{
-            width: 36,
-            height: 36,
-            borderRadius: 999,
-            border: "1.5px solid #164B83",
-            backgroundColor: settingsOpen ? "#164B83" : "#FDFCF8",
-            color: settingsOpen ? "#FDFCF8" : "#164B83",
-            fontSize: 16,
-            fontWeight: 800,
-            cursor: "pointer",
-            display: "grid",
-            placeItems: "center",
-          }}
-        >
-          ⚙
-        </button>
+          <span className="ls-game-q-label">
+            Task {roundIdx + 1}/{totalRounds}
+          </span>
+          <div className="ls-game-stone-pips" aria-hidden="true">
+            {Array.from({ length: totalRounds }).map((_, i) => {
+              const rec = roundRecords[i];
+              const isCurrentPip = i === roundIdx;
+              return (
+                <span
+                  key={i}
+                  style={{
+                    width: isCurrentPip ? 16 : 9,
+                    height: 9,
+                    borderRadius: 4,
+                    backgroundColor: rec
+                      ? rec.correct
+                        ? "#688B61"
+                        : "#C28B3B"
+                      : isCurrentPip
+                        ? "#164B83"
+                        : "#DFD3BC",
+                    border: isCurrentPip
+                      ? "1.5px solid #164B83"
+                      : "1px solid rgba(92, 71, 56, 0.3)",
+                    transition: "all 0.2s ease",
+                  }}
+                />
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Right: Score, Clock, Quick Restart & Settings */}
+        <div className="ls-game-header-right">
+          <span className="ls-game-stat-chip" title="Session XP & accuracy">
+            <BoltIcon size={13} color={subjectTheme.stoneEdge} />
+            <span>
+              +{xpEarned} XP{" "}
+              <small style={{ opacity: 0.72 }}>
+                ({correctSoFar}/{roundRecords.length})
+              </small>
+            </span>
+          </span>
+
+          <span className="ls-game-stat-chip ls-hide-xs" title="Elapsed time">
+            <ClockIcon size={13} />
+            <span style={{ fontVariantNumeric: "tabular-nums" }}>
+              {formatClock(sessionElapsedSec)}
+            </span>
+          </span>
+
+          <button
+            type="button"
+            aria-label="Game Settings and Pause"
+            title="Pause, Restart, Instructions & Sound"
+            onClick={() => {
+              setSettingsOpen((o) => !o);
+              setGamePaused(true);
+              setConfirmRestart(false);
+            }}
+            className={`ls-game-icon-btn ${settingsOpen ? "is-active" : ""}`}
+          >
+            <SlidersIcon size={15} />
+          </button>
+        </div>
       </header>
 
-      {/* Compact Game Settings & Pause Modal */}
+      {/* ============================================================
+          PAUSE & SETTINGS MODAL WITH ILLUSTRATED FEEDBACK VIGNETTES
+          ============================================================ */}
       {(settingsOpen || gamePaused) && (
         <div
           role="dialog"
@@ -833,7 +782,7 @@ export default function GameClient({
             position: "fixed",
             inset: 0,
             zIndex: 60,
-            backgroundColor: "rgba(22, 34, 52, 0.36)",
+            backgroundColor: "rgba(26, 32, 44, 0.38)",
             display: "grid",
             placeItems: "center",
             padding: 16,
@@ -841,21 +790,50 @@ export default function GameClient({
         >
           <div
             style={{
-              width: "min(380px, 100%)",
-              backgroundColor: "#FFF8DC",
+              width: "min(400px, 100%)",
+              backgroundColor: "#FAF6EC",
               border: "2px solid #164B83",
-              borderRadius: 18,
+              borderRadius: 20,
               padding: "22px 24px",
               display: "flex",
               flexDirection: "column",
               gap: 12,
-              boxShadow: "0 18px 40px rgba(15, 23, 42, 0.22)",
+              boxShadow: "0 18px 40px rgba(24, 32, 48, 0.22)",
             }}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h2 style={{ margin: 0, fontSize: 20, fontFamily: "var(--ls-font-display)", color: "#164B83" }}>
-                {config.name} • Settings
-              </h2>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 12,
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <StreetFeedbackIllustration
+                  kind={confirmRestart ? "restarted" : "paused"}
+                  size={44}
+                />
+                <div>
+                  <span
+                    className="ls-ed-kicker"
+                    style={{ fontSize: 10, color: "var(--ls-muted)" }}
+                  >
+                    {confirmRestart ? "WIPE SLATE FRESH" : "GAME PAUSED"}
+                  </span>
+                  <h2
+                    style={{
+                      margin: 0,
+                      fontSize: 21,
+                      fontFamily: "var(--ls-font-display)",
+                      color: "#164B83",
+                    }}
+                  >
+                    {config.name}
+                  </h2>
+                </div>
+              </div>
+
               <button
                 type="button"
                 aria-label="Resume game"
@@ -878,22 +856,33 @@ export default function GameClient({
             </div>
 
             {showHintInBar && (
-              <p style={{ margin: 0, fontSize: 13, lineHeight: 1.45, color: "#252D35", backgroundColor: "#F6F4EC", padding: "10px 12px", borderRadius: 10, border: "1px solid rgba(22,75,131,0.18)" }}>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: 13,
+                  lineHeight: 1.48,
+                  color: "#252D35",
+                  backgroundColor: "#F2EBDD",
+                  padding: "10px 12px",
+                  borderRadius: 12,
+                  border: "1px solid rgba(92, 71, 56, 0.24)",
+                }}
+              >
                 <strong>How to play:</strong> {config.purpose}
               </p>
             )}
 
             <button
               type="button"
-              className="ls-btn"
+              className="ls-btn ls-btn-primary"
               onClick={() => {
                 setSettingsOpen(false);
                 setGamePaused(false);
                 setConfirmRestart(false);
               }}
-              style={{ backgroundColor: "#164B83", color: "#FFF8DC", borderColor: "#164B83", justifyContent: "center" }}
+              style={{ justifyContent: "center" }}
             >
-              ▶ Resume Game
+              Resume Street Game
             </button>
 
             <button
@@ -912,12 +901,26 @@ export default function GameClient({
                 const next = !soundMuted;
                 setSoundMuted(next);
                 if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("ls-toggle-sound", { detail: { muted: next } }));
+                  window.dispatchEvent(
+                    new CustomEvent("ls-toggle-sound", {
+                      detail: { muted: next },
+                    })
+                  );
                 }
               }}
-              style={{ justifyContent: "center" }}
+              style={{ justifyContent: "center", gap: 8 }}
             >
-              {soundMuted ? "🔇 Sound: Off (Tap to Unmute)" : "🔊 Sound: On (Tap to Mute)"}
+              {soundMuted ? (
+                <>
+                  <VolumeOffIcon size={15} />
+                  <span>Street Sound: Off (Tap to Unmute)</span>
+                </>
+              ) : (
+                <>
+                  <VolumeOnIcon size={15} />
+                  <span>Street Sound: On (Tap to Mute)</span>
+                </>
+              )}
             </button>
 
             {!confirmRestart ? (
@@ -925,21 +928,40 @@ export default function GameClient({
                 type="button"
                 className="ls-btn ls-btn-ghost"
                 onClick={() => setConfirmRestart(true)}
-                style={{ justifyContent: "center", color: "#9C4238" }}
+                style={{ justifyContent: "center", color: "#8C4328" }}
               >
-                ↺ Restart Session
+                Restart Session
               </button>
             ) : (
-              <div style={{ padding: "10px 12px", borderRadius: 10, backgroundColor: "#FCE7EB", display: "flex", flexDirection: "column", gap: 8 }}>
-                <span style={{ fontSize: 12.5, fontWeight: 700, color: "#7A2020" }}>
-                  Reset current round &amp; session score? Saved subject mastery stays safe.
+              <div
+                style={{
+                  padding: "11px 13px",
+                  borderRadius: 12,
+                  backgroundColor: "#F3E2D9",
+                  border: "1px solid rgba(140, 67, 40, 0.3)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                }}
+              >
+                <span
+                  style={{ fontSize: 12.5, fontWeight: 700, color: "#6E2E18" }}
+                >
+                  Wipe current round &amp; session score clean? Saved house
+                  progress stays safe.
                 </span>
                 <div style={{ display: "flex", gap: 8 }}>
                   <button
                     type="button"
                     className="ls-btn ls-btn-sm"
                     onClick={handleRestartSession}
-                    style={{ flex: 1, backgroundColor: "#9C4238", color: "#fff", borderColor: "#9C4238", justifyContent: "center" }}
+                    style={{
+                      flex: 1,
+                      backgroundColor: "#964B2E",
+                      color: "#FAF6EC",
+                      borderColor: "#964B2E",
+                      justifyContent: "center",
+                    }}
                   >
                     Yes, Restart
                   </button>
@@ -960,193 +982,245 @@ export default function GameClient({
               className="ls-btn ls-btn-ghost ls-btn-sm"
               style={{ justifyContent: "center" }}
             >
-              ← Exit to {subject.house}
+              <ArrowLeftIcon size={14} />
+              <span>Exit to {subject.house}</span>
             </Link>
           </div>
         </div>
       )}
 
       {/* ============================================================
-          MAIN STAGE CONTAINER (No Scrolling)
+          MAIN NEIGHBOURHOOD STREET GAME STAGE
           ============================================================ */}
-      <div
-        style={{
-          flex: 1,
-          maxWidth: "100%",
-          width: "100%",
-          margin: 0,
-          padding: "12px clamp(20px, 3vw, 40px) 16px",
-          boxSizing: "border-box",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          gap: 10,
-          overflow: "hidden",
-        }}
-      >
-        {/* ==========================================================
-            GAME 1: CATCH CATCH
-            4 Playful Runner Characters moving slowly across the street
-            ========================================================== */}
-        {mode === "catch-catch" && (
-          <>
-            <div style={{ textAlign: "center", flexShrink: 0 }}>
-              <h1
-                style={{
-                  margin: "0 auto",
-                  maxWidth: 680,
-                  padding: "10px 18px",
-                  borderRadius: 12,
-                  backgroundColor: "#F7F4EC",
-                  borderLeft: "4px solid #164B83",
-                  fontFamily: "var(--ls-font-display)",
-                  fontSize: "clamp(20px, 2.2vw, 27px)",
-                  fontWeight: 700,
-                  color: "#164B83",
-                }}
-              >
-                {currentTask.prompt}
-              </h1>
-            </div>
+      <div className="ls-game-main-stage">
+        {/* Standardised Open Editorial Instruction & Question Prompt */}
+        <div className="ls-game-prompt-block">
+          <span className="ls-game-prompt-kicker">
+            {subject.name} • {currentConcept.title} • {diffCfg.label}
+          </span>
 
-            {/* 4-Lane Street Running Environment */}
-            <div
+          {mode === "simon-says" ? (
+            <>
+              <h1 className="ls-game-prompt-heading is-simon">
+                &ldquo;{currentTask.simonCommandText}&rdquo;
+              </h1>
+              <p className="ls-game-prompt-sub">
+                Concept check — <strong>{currentConcept.title}:</strong>{" "}
+                {currentConcept.explanation}
+              </p>
+            </>
+          ) : (
+            <h1 className="ls-game-prompt-heading">{currentTask.prompt}</h1>
+          )}
+
+          {mode === "hide-seek" && hideSeekHintMsg && (
+            <p
               style={{
-                flex: 1,
-                position: "relative",
-                borderRadius: 24,
-                backgroundColor: "#f7f9fc",
-                border: "1px solid #e2e7f2",
-                overflow: "hidden",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-evenly",
-                padding: "8px 24px",
+                margin: "4px auto 0",
+                fontSize: 12.5,
+                fontWeight: 700,
+                color: "#8C4328",
               }}
             >
-              {/* Street Finish / Escape Edge */}
-              <div
-                style={{
-                  position: "absolute",
-                  right: 22,
-                  top: 10,
-                  bottom: 10,
-                  width: 26,
-                  borderRadius: 8,
-                  backgroundColor: "#fce7eb",
-                  border: "1px dashed #e08b9d",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  writingMode: "vertical-rl",
-                  fontSize: 10,
-                  fontWeight: 800,
-                  letterSpacing: "0.12em",
-                  color: "#9c2b4c",
-                }}
-              >
-                STREET EXIT 🏁
-              </div>
+              {hideSeekHintMsg}
+            </p>
+          )}
+        </div>
 
+        {/* ==========================================================
+            GAME 1: CATCH CATCH
+            Illustrated Indian street scene with 4 distinct schoolchildren
+            moving organically with dust trails & gentle perspective scale
+            ========================================================== */}
+        {mode === "catch-catch" && (
+          <div className="ls-street-canvas ls-catch-scene">
+            {/* Illustrated Neighbourhood Street Backdrop: Compound Wall, Neem Branch, Pots & Gully Post */}
+            <svg
+              viewBox="0 0 960 360"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              className="ls-scene-bg-svg"
+            >
+              {/* Warm morning sky/wall band along top of street */}
+              <rect x="0" y="0" width="960" height="58" fill="#EFE4CE" />
+              <rect x="0" y="54" width="960" height="6" fill="#C9B391" />
+              {/* Diagonal soft wall shadow onto earth lane */}
+              <polygon
+                points="0,60 960,60 945,78 0,82"
+                fill="rgba(74, 54, 36, 0.065)"
+              />
+
+              {/* Hanging neem foliage in top-left & terracotta pots along wall */}
+              <g opacity="0.88">
+                <circle cx="52" cy="14" r="32" fill="#789B70" />
+                <circle cx="92" cy="10" r="26" fill="#63865C" />
+                <circle cx="128" cy="6" r="20" fill="#89AC80" />
+              </g>
+              {[230, 560, 770].map((px, idx) => (
+                <g key={px} transform={`translate(${px}, 54) scale(0.9)`}>
+                  <polygon
+                    points="-8,-12 8,-12 5.5,0 -5.5,0"
+                    fill="#C8684B"
+                    stroke="#4E3829"
+                    strokeWidth="1"
+                  />
+                  <ellipse
+                    cx="-4"
+                    cy="-16"
+                    rx="5"
+                    ry="3"
+                    transform="rotate(-22 -4 -16)"
+                    fill="#587D52"
+                  />
+                  <ellipse
+                    cx="4"
+                    cy="-15.5"
+                    rx="5"
+                    ry="3"
+                    transform="rotate(22 4 -15.5)"
+                    fill="#6C9264"
+                  />
+                  <circle
+                    cx="0"
+                    cy="-18"
+                    r="2.2"
+                    fill={idx % 2 === 0 ? "#E4A646" : "#DE6D4B"}
+                  />
+                </g>
+              ))}
+
+              {/* Subtle hand-chalked footpath stripes & courtyard stone seams */}
+              {[136, 212, 288].map((ly) => (
+                <line
+                  key={ly}
+                  x1="28"
+                  y1={ly}
+                  x2="890"
+                  y2={ly - 6}
+                  stroke="rgba(104, 82, 56, 0.16)"
+                  strokeWidth="1.4"
+                  strokeDasharray="12 10"
+                />
+              ))}
+
+              {/* Right-side Wooden Gully Corner Boundary Post & Cloth Pennants (replaces pink box) */}
+              <g transform="translate(918, 44)">
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="304"
+                  stroke="#7D5438"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                />
+                <circle cx="0" cy="0" r="5" fill="#D9A248" stroke="#423329" strokeWidth="1.2" />
+                {[38, 114, 190, 264].map((py, idx) => (
+                  <polygon
+                    key={py}
+                    points={`0,${py} -16,${py + 7} 0,${py + 14}`}
+                    fill={idx % 2 === 0 ? "#CE6A4B" : "#D9A248"}
+                    opacity="0.82"
+                  />
+                ))}
+              </g>
+            </svg>
+
+            {/* Wooden Gully Corner Sign */}
+            <div className="ls-catch-corner-sign" aria-hidden="true">
+              GULLY CORNER
+            </div>
+
+            {/* 4 Staggered Street Runners with Depth Scale & Dust Trails */}
+            <div className="ls-catch-lanes">
               {currentTask.options.map((option, i) => {
                 const isSelected = selected === option;
                 const isCorrect =
                   !!selected && option === currentTask.correctAnswer;
                 const isWrongSelected = isSelected && !isCorrect;
+                const swatch = STONE_SWATCHES[i % STONE_SWATCHES.length];
 
-                // If user selected a wrong runner, that wrong runner escapes to the right edge (84%)!
                 const rawPos = runnerX[i % runnerX.length] || 10;
-                const displayLeft = isWrongSelected ? 82 : Math.min(rawPos, 70);
-                const lanePills = ["#e4ebf8", "#e5f9ed", "#fce7eb", "#fff3b0"];
+                const displayLeft = isWrongSelected ? 78 : Math.min(rawPos, 68);
+                // Perspective depth: top lane slightly smaller, foreground lane larger + recedes gently as runner moves away!
+                const laneBaseScale = 0.92 + i * 0.035;
+                const perspectiveScale = Math.max(
+                  0.86,
+                  laneBaseScale - (displayLeft / 100) * 0.09
+                );
+                const slightSlopeY = -(displayLeft * 0.09);
+
+                const spriteState = isCorrect
+                  ? "caught"
+                  : isWrongSelected
+                    ? "escaped"
+                    : "running";
 
                 return (
-                  <div
-                    key={option}
-                    style={{
-                      position: "relative",
-                      height: 70,
-                      borderBottom:
-                        i < 3 ? "1px dashed rgba(13,14,17,0.08)" : "none",
-                      display: "flex",
-                      alignItems: "center",
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontSize: 10,
-                        fontWeight: 800,
-                        color: "#8c919c",
-                        letterSpacing: "0.08em",
-                      }}
-                    >
-                      LANE {i + 1}
-                    </span>
-
+                  <div key={option} className="ls-catch-lane-row">
                     <button
                       type="button"
                       disabled={!!selected}
                       onClick={() => handleCommitAnswer(option)}
+                      className={`ls-catch-runner-target ${
+                        isCorrect
+                          ? "is-correct"
+                          : isWrongSelected
+                            ? "is-wrong"
+                            : ""
+                      }`}
                       style={{
-                        position: "absolute",
                         left: `${displayLeft}%`,
+                        transform: `translateY(${slightSlopeY.toFixed(
+                          1
+                        )}px) scale(${perspectiveScale.toFixed(3)})`,
                         transition: isWrongSelected
                           ? "left 0.45s cubic-bezier(0.22, 1, 0.36, 1)"
                           : "left 0.08s linear",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 12,
-                        padding: "7px 18px 7px 10px",
-                        borderRadius: 18,
-                        border: isCorrect
-                          ? "2.5px solid #2b8a3e"
-                          : isWrongSelected
-                            ? "2.5px solid #e03131"
-                            : `1.5px solid ${OPTION_TINTS[i % OPTION_TINTS.length].border}`,
-                        backgroundColor: isCorrect
-                          ? "#e5f9ed"
-                          : isWrongSelected
-                            ? "#ffe3e3"
-                            : OPTION_TINTS[i % OPTION_TINTS.length].bg,
-                        color: "#252D35",
-                        cursor: selected ? "default" : "pointer",
-                        boxShadow: "0 6px 16px rgba(13, 14, 17, 0.08)",
-                        zIndex: isSelected ? 5 : 2,
+                        zIndex: isSelected ? 8 : i + 2,
                       }}
                     >
+                      {/* Illustrated Schoolchild Sprite */}
+                      <div className="ls-catch-sprite-box">
+                        <CatchStreetChildSprite
+                          variant={i}
+                          state={spriteState}
+                        />
+                      </div>
+
+                      {/* Hand-Crafted Parchment / Chalk Slate Answer Banner Carried Beside Runner */}
                       <div
+                        className="ls-catch-slate"
                         style={{
-                          width: 42,
-                          height: 50,
-                          borderRadius: 12,
-                          backgroundColor: "#ffffff",
-                          padding: 2,
-                          flexShrink: 0,
+                          backgroundColor: isCorrect
+                            ? "#DFEBD9"
+                            : isWrongSelected
+                              ? "#F4E0D6"
+                              : "#FBF8F0",
+                          borderColor: isCorrect
+                            ? "#4D6F47"
+                            : isWrongSelected
+                              ? "#A84E32"
+                              : swatch.edge,
                         }}
                       >
-                        <FigmaRunnerSprite index={i} />
-                      </div>
-                      <div style={{ textAlign: "left" }}>
                         <span
+                          className="ls-catch-slate-tag"
                           style={{
-                            display: "block",
-                            fontSize: 10,
-                            fontWeight: 800,
-                            letterSpacing: "0.06em",
                             color: isCorrect
-                              ? "#14532d"
+                              ? "#2F542A"
                               : isWrongSelected
-                                ? "#c92a2a"
-                                : "#555861",
+                                ? "#8C3B22"
+                                : swatch.ink,
                           }}
                         >
-                          RUNNER {i + 1} →{" "}
                           {isCorrect
-                            ? "CAUGHT! ✓"
+                            ? "Caught ✓"
                             : isWrongSelected && runnerCaughtState === "escaped"
-                              ? "ESCAPED! 💨"
-                              : "TAP TO CATCH"}
+                              ? "Ran off!"
+                              : `Child ${i + 1} • Tap to catch`}
                         </span>
-                        <strong style={{ fontSize: 15, fontWeight: 700 }}>
+                        <strong className="ls-catch-slate-answer">
                           {option}
                         </strong>
                       </div>
@@ -1155,771 +1229,600 @@ export default function GameClient({
                 );
               })}
             </div>
-          </>
+          </div>
         )}
 
         {/* ==========================================================
             GAME 2: COPS & ROBBERS
-            Police chasing Robber on the street; correct answer catches
-            the Robber, wrong answer lets the Robber escape!
+            Neighbourhood street chase scene with Hawaldar police character,
+            bicycle, kirana house, chai stall & 4 illustrated street corners
             ========================================================== */}
         {mode === "cops-robbers" && (
-          <>
-            <div style={{ textAlign: "center", flexShrink: 0 }}>
-              <h1
-                style={{
-                  margin: "0 auto",
-                  maxWidth: 680,
-                  padding: "10px 18px",
-                  borderRadius: 12,
-                  backgroundColor: "#F7F4EC",
-                  borderLeft: "4px solid #164B83",
-                  fontFamily: "var(--ls-font-display)",
-                  fontSize: "clamp(20px, 2.2vw, 27px)",
-                  fontWeight: 700,
-                  color: "#164B83",
-                }}
-              >
-                {currentTask.prompt}
-              </h1>
-            </div>
-
+          <div className="ls-chase-layout">
+            {/* Upper Stage: Miniature Indian Neighbourhood Chase Diorama */}
             <div
-              style={{
-                flex: 1,
-                display: "flex",
-                flexDirection: "column",
-                gap: 12,
-              }}
+              className={`ls-street-canvas ls-chase-diorama ${
+                chaseOutcome === "caught"
+                  ? "is-caught"
+                  : chaseOutcome === "escaped"
+                    ? "is-escaped"
+                    : ""
+              }`}
             >
-              {/* Interactive Police vs Robber Street Chase Scene */}
-              <div
-                style={{
-                  height: 145,
-                  borderRadius: 22,
-                  backgroundColor:
-                    chaseOutcome === "caught"
-                      ? "#e5f9ed"
-                      : chaseOutcome === "escaped"
-                        ? "#ffe3e3"
-                        : "#f7f9fc",
-                  border: "1px solid #e2e7f2",
-                  position: "relative",
-                  overflow: "hidden",
-                  padding: "12px 24px",
-                  transition: "background-color 0.3s ease",
-                }}
+              {/* Neighbourhood Buildings, Bicycle, Tree & Getaway Arch Backdrop */}
+              <svg
+                viewBox="0 0 920 155"
+                preserveAspectRatio="xMidYMax slice"
+                aria-hidden="true"
+                className="ls-scene-bg-svg"
               >
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    fontSize: 11,
-                    fontWeight: 800,
-                    color: "#555861",
-                  }}
-                >
-                  <span>🚔 POLICE PATROL STATION</span>
-                  <span>
-                    {chaseOutcome === "caught"
-                      ? "🎯 ROBBER CAUGHT BY POLICE!"
-                      : chaseOutcome === "escaped"
-                        ? "💨 WRONG ANSWER — ROBBER ESCAPED!"
-                        : "STREET CHASE IN PROGRESS..."}
-                  </span>
-                  <span>🏃‍♂️ ROBBER GETAWAY ALLEY</span>
-                </div>
+                {/* Sky / distant terrace */}
+                <rect x="0" y="0" width="920" height="98" fill="#F4ECDA" />
 
-                {/* Street Road Line */}
-                <div
-                  style={{
-                    position: "absolute",
-                    left: 24,
-                    right: 24,
-                    bottom: 26,
-                    height: 4,
-                    background:
-                      "repeating-linear-gradient(to right, #cbd3e3 0 18px, transparent 18px 32px)",
-                  }}
+                {/* Left: Little Lime-Washed Neighbourhood Kirana / Chowki Corner */}
+                <g transform="translate(26, 20)">
+                  <rect
+                    x="0"
+                    y="16"
+                    width="108"
+                    height="64"
+                    rx="3"
+                    fill="#EFE2C8"
+                    stroke="#5C4738"
+                    strokeWidth="1.3"
+                  />
+                  <polygon
+                    points="-6,16 114,16 106,4 2,4"
+                    fill="#C96A4B"
+                    stroke="#5C4738"
+                    strokeWidth="1.2"
+                  />
+                  <rect
+                    x="16"
+                    y="32"
+                    width="24"
+                    height="26"
+                    rx="2"
+                    fill="#8BA6B9"
+                    stroke="#5C4738"
+                    strokeWidth="1.1"
+                  />
+                  <rect
+                    x="56"
+                    y="34"
+                    width="32"
+                    height="46"
+                    rx="2"
+                    fill="#7D5438"
+                    stroke="#422B1B"
+                    strokeWidth="1.1"
+                  />
+                </g>
+
+                {/* Courtyard Neem Tree & Parked Bicycle in Midground */}
+                <g transform="translate(268, 22)" opacity="0.9">
+                  <rect x="20" y="38" width="9" height="42" fill="#7D5438" />
+                  <circle cx="14" cy="28" r="19" fill="#6D9165" />
+                  <circle cx="34" cy="30" r="18" fill="#5A7D53" />
+                  <circle cx="24" cy="17" r="20" fill="#7FA277" />
+                </g>
+                <g transform="translate(332, 74)" opacity="0.82">
+                  <circle cx="0" cy="16" r="8.5" fill="none" stroke="#283558" strokeWidth="1.6" />
+                  <circle cx="26" cy="16" r="8.5" fill="none" stroke="#283558" strokeWidth="1.6" />
+                  <path
+                    d="M0 16 L11 16 L19 5 L6 5 Z M19 5 L26 16"
+                    stroke="#B85C3E"
+                    strokeWidth="1.7"
+                    fill="none"
+                  />
+                </g>
+
+                {/* Small Striped Chai Stall & Streetlamp */}
+                <g transform="translate(565, 34)" opacity="0.9">
+                  <line x1="8" y1="16" x2="8" y2="64" stroke="#6E472E" strokeWidth="2.4" />
+                  <line x1="74" y1="16" x2="74" y2="64" stroke="#6E472E" strokeWidth="2.4" />
+                  <polygon points="2,18 12,4 70,4 80,18" fill="#D99B3E" stroke="#5C4738" strokeWidth="1.1" />
+                  <rect x="6" y="42" width="70" height="22" rx="2" fill="#E3D1B2" stroke="#5C4738" strokeWidth="1.1" />
+                </g>
+
+                {/* Right: Narrow Sandstone Getaway Gully Archway */}
+                <g transform="translate(808, 16)">
+                  <path
+                    d="M0 82 V12 H88 V82 H66 V38 C66 24, 22 24, 22 38 V82 Z"
+                    fill="#DFCCB0"
+                    stroke="#5C4738"
+                    strokeWidth="1.3"
+                  />
+                </g>
+
+                {/* Sandstone Street Road & Hand-Chalked Centre Dashes */}
+                <rect x="0" y="98" width="920" height="57" fill="#E8DAC0" />
+                <line x1="0" y1="98" x2="920" y2="98" stroke="#B8A282" strokeWidth="1.5" />
+                <line
+                  x1="28"
+                  y1="128"
+                  x2="892"
+                  y2="128"
+                  stroke="#FAF6EC"
+                  strokeWidth="2.2"
+                  strokeDasharray="16 12"
+                  strokeLinecap="round"
                 />
+              </svg>
 
-                {/* Police Character */}
-                <div
+              {/* Subtle Status Banner on Top of Street Scene */}
+              <div className="ls-chase-status-strip">
+                <span>CHOWKI CORNER</span>
+                <strong
                   style={{
-                    position: "absolute",
-                    left: `${policePos}%`,
-                    bottom: 18,
-                    transition: "left 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 8,
-                    padding: "6px 12px",
-                    borderRadius: 14,
-                    backgroundColor: "#e4ebf8",
-                    border: "2px solid #0d0e11",
-                    zIndex: 3,
-                  }}
-                >
-                  <div style={{ width: 42, height: 48 }}>
-                    <FigmaSuspectSprite index={0} />
-                  </div>
-                  <div>
-                    <span
-                      style={{
-                        display: "block",
-                        fontSize: 9,
-                        fontWeight: 800,
-                        color: "#234bb5",
-                      }}
-                    >
-                      👮 POLICE
-                    </span>
-                    <strong style={{ fontSize: 12, color: "#0d0e11" }}>
-                      {chaseOutcome === "caught" ? "Gotcha! 🚔" : "In Pursuit!"}
-                    </strong>
-                  </div>
-                </div>
-
-                {/* Robber Character */}
-                <div
-                  style={{
-                    position: "absolute",
-                    left: `${robberPos}%`,
-                    bottom: 18,
-                    transition: "left 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 8,
-                    padding: "6px 12px",
-                    borderRadius: 14,
-                    backgroundColor:
-                      chaseOutcome === "caught" ? "#e5f9ed" : "#fce7eb",
-                    border: "2px solid #0d0e11",
-                    zIndex: 2,
-                  }}
-                >
-                  <div style={{ width: 42, height: 48 }}>
-                    <FigmaRunnerSprite index={2} />
-                  </div>
-                  <div>
-                    <span
-                      style={{
-                        display: "block",
-                        fontSize: 9,
-                        fontWeight: 800,
-                        color: "#9c2b4c",
-                      }}
-                    >
-                      🥷 ROBBER
-                    </span>
-                    <strong style={{ fontSize: 12, color: "#0d0e11" }}>
-                      {chaseOutcome === "caught"
-                        ? "Caught! 🛑"
+                    color:
+                      chaseOutcome === "caught"
+                        ? "#2E5429"
                         : chaseOutcome === "escaped"
-                          ? "Escaped! 💨"
-                          : "Fleeing..."}
-                    </strong>
-                  </div>
-                </div>
+                          ? "#8C3B22"
+                          : "#164B83",
+                  }}
+                >
+                  {chaseOutcome === "caught"
+                    ? "Intercepted! The hawaldar caught the trickster."
+                    : chaseOutcome === "escaped"
+                      ? "Wrong corner — the trickster slipped down the gully!"
+                      : "Direct the neighbourhood police to the right street corner"}
+                </strong>
+                <span>NARROW GULLY</span>
               </div>
 
-              {/* 4 Street Checkpoints / Answers to direct the Police */}
+              {/* Illustrated Neighbourhood Police Character */}
               <div
+                className="ls-chase-actor"
                 style={{
-                  flex: 1,
-                  display: "grid",
-                  gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-                  gap: 12,
+                  left: `${policePos}%`,
+                  zIndex: 4,
                 }}
               >
-                {currentTask.options.map((option, i) => {
-                  const isSelected = selected === option;
-                  const isCorrect =
-                    !!selected && option === currentTask.correctAnswer;
-                  const isWrong = isSelected && !isCorrect;
-                  const checkpointLabels = [
-                    " STREET CORNER A",
-                    " MARKET GATE B",
-                    " BANYAN LANE C",
-                    " SCHOOL CROSSING D",
-                  ];
+                <div style={{ width: 62, height: 74 }}>
+                  <StreetPoliceSprite outcome={chaseOutcome} />
+                </div>
+                <span className="ls-chase-actor-tag is-police">
+                  {chaseOutcome === "caught" ? "Intercepted!" : "Hawaldar"}
+                </span>
+              </div>
 
-                  return (
-                    <button
-                      key={option}
-                      type="button"
-                      disabled={!!selected}
-                      onClick={() => handleCommitAnswer(option)}
-                      style={{
-                        padding: 16,
-                        borderRadius: 18,
-                        border: isCorrect
-                          ? "2.5px solid #2b8a3e"
-                          : isWrong
-                            ? "2.5px solid #e03131"
-                            : `1.5px solid ${OPTION_TINTS[i % OPTION_TINTS.length].border}`,
-                        backgroundColor: isCorrect
-                          ? "#e5f9ed"
-                          : isWrong
-                            ? "#ffe3e3"
-                            : OPTION_TINTS[i % OPTION_TINTS.length].bg,
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "space-between",
-                        textAlign: "left",
-                        cursor: selected ? "default" : "pointer",
-                      }}
-                    >
-                      <span
-                        style={{
-                          fontSize: 10,
-                          fontWeight: 800,
-                          color: "#6b7079",
-                          letterSpacing: "0.06em",
-                        }}
-                      >
-                        📍{checkpointLabels[i % checkpointLabels.length]}
-                      </span>
-
-                      <strong
-                        style={{
-                          fontSize: 17,
-                          fontWeight: 700,
-                          color: "#0d0e11",
-                          margin: "8px 0",
-                        }}
-                      >
-                        {option}
-                      </strong>
-
-                      <span
-                        style={{
-                          padding: "7px 10px",
-                          borderRadius: 10,
-                          backgroundColor: isCorrect
-                            ? "#2b8a3e"
-                            : isWrong
-                              ? "#e03131"
-                              : "#0d0e11",
-                          color: "#ffffff",
-                          fontSize: 11,
-                          fontWeight: 700,
-                          textAlign: "center",
-                        }}
-                      >
-                        {isCorrect
-                          ? "🚔 POLICE CAUGHT ROBBER!"
-                          : isWrong
-                            ? "💨 ROBBER ESCAPED!"
-                            : "👮 Send Police Here →"}
-                      </span>
-                    </button>
-                  );
-                })}
+              {/* Illustrated Misconception Runner Character */}
+              <div
+                className="ls-chase-actor"
+                style={{
+                  left: `${robberPos}%`,
+                  zIndex: 3,
+                }}
+              >
+                <div style={{ width: 60, height: 72 }}>
+                  <StreetRobberSprite outcome={chaseOutcome} />
+                </div>
+                <span className="ls-chase-actor-tag is-robber">
+                  {chaseOutcome === "caught"
+                    ? "Stopped"
+                    : chaseOutcome === "escaped"
+                      ? "Slipped past"
+                      : "Running"}
+                </span>
               </div>
             </div>
-          </>
+
+            {/* Lower Stage: 4 Illustrated Street Corner Checkpoints */}
+            <div className="ls-game-grid-4">
+              {currentTask.options.map((option, i) => {
+                const isSelected = selected === option;
+                const isCorrect =
+                  !!selected && option === currentTask.correctAnswer;
+                const isWrong = isSelected && !isCorrect;
+                const swatch = STONE_SWATCHES[i % STONE_SWATCHES.length];
+                const cornerNames = [
+                  "Banyan Corner",
+                  "Market Gate",
+                  "Cycle & Chai Stand",
+                  "School Crossing",
+                ];
+
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    disabled={!!selected}
+                    onClick={() => handleCommitAnswer(option)}
+                    className={`ls-street-choice-tile ${
+                      isCorrect ? "is-correct" : isWrong ? "is-wrong" : ""
+                    }`}
+                    style={{
+                      backgroundColor: isCorrect
+                        ? "#E0ECD9"
+                        : isWrong
+                          ? "#F4E2D8"
+                          : "#FBF8F0",
+                      borderColor: isCorrect
+                        ? "#4D6F47"
+                        : isWrong
+                          ? "#A84E32"
+                          : swatch.edge,
+                    }}
+                  >
+                    <div style={{ width: "100%" }}>
+                      <StreetCheckpointVignette index={i} />
+                      <span
+                        className="ls-choice-kicker"
+                        style={{ color: swatch.ink, marginTop: 4 }}
+                      >
+                        {cornerNames[i % cornerNames.length]}
+                      </span>
+                    </div>
+
+                    <strong className="ls-choice-answer">{option}</strong>
+
+                    <span
+                      className="ls-choice-cta"
+                      style={{
+                        backgroundColor: isCorrect
+                          ? "#4D6F47"
+                          : isWrong
+                            ? "#9E4B31"
+                            : swatch.bg,
+                        color: isCorrect || isWrong ? "#FAF6EC" : swatch.ink,
+                        borderColor: isCorrect
+                          ? "#4D6F47"
+                          : isWrong
+                            ? "#9E4B31"
+                            : swatch.edge,
+                      }}
+                    >
+                      {isCorrect
+                        ? "Caught at this corner ✓"
+                        : isWrong
+                          ? "Empty corner"
+                          : "Send Hawaldar here →"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         )}
 
         {/* ==========================================================
             GAME 3: SIMON SAYS
-            Playful character in the centre surrounded by 4 actions:
-            JUMP, CLAP, TURN, STOMP. Only act when "Simon says"!
+            Consistent illustrated Game Leader ("Didi") on courtyard chabutra
+            demonstrating exact body poses matching the written instruction
             ========================================================== */}
         {mode === "simon-says" && (
-          <>
-            <div style={{ textAlign: "center", flexShrink: 0 }}>
-              <h1
-                style={{
-                  margin: "0 auto 6px",
-                  maxWidth: 620,
-                  padding: "10px 18px",
-                  borderRadius: 12,
-                  backgroundColor: "#F7F4EC",
-                  borderLeft: "4px solid #164B83",
-                  fontFamily: "var(--ls-font-display)",
-                  fontSize: "clamp(24px, 2.8vw, 34px)",
-                  fontWeight: 700,
-                  color: "#164B83",
-                }}
-              >
-                &ldquo;{currentTask.simonCommandText}&rdquo;
-              </h1>
-              <span style={{ fontSize: 12, color: "#555861" }}>
-                Revising <strong>{currentConcept.title}</strong>:{" "}
-                {currentConcept.explanation}
-              </span>
-            </div>
-
-            {/* Two-Column Split: All Options on Left, Character Visual on Right */}
-            <div
-              style={{
-                flex: 1,
-                borderRadius: 24,
-                backgroundColor: "#F7F4EC",
-                border: "1px solid rgba(22, 75, 131, 0.14)",
-                padding: "18px 26px",
-                display: "grid",
-                gridTemplateColumns: "minmax(0, 1.08fr) minmax(0, 0.92fr)",
-                gap: 22,
-                alignItems: "stretch",
-              }}
-            >
-              {/* Left Column: All Action Options + Hold Still */}
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 12,
-                  justifyContent: "center",
-                }}
-              >
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
-                    gap: 12,
-                  }}
-                >
-                  {(["JUMP", "TURN", "CLAP", "STOMP"] as const).map((act, idx) => {
+          <div className="ls-street-canvas ls-simon-stage">
+            {/* Left Column: 4 Illustrated Action Stones + Hold Still Sandstone Bar */}
+            <div className="ls-simon-controls">
+              <div className="ls-simon-grid-2x2">
+                {(["JUMP", "TURN", "CLAP", "STOMP"] as const).map(
+                  (act, idx) => {
                     const isSelected = selected === act;
                     const isCorrect =
                       !!selected && act === currentTask.correctAnswer;
                     const isWrong = isSelected && !isCorrect;
-                    const tint = OPTION_TINTS[idx];
+                    const swatch = STONE_SWATCHES[idx];
+
                     return (
                       <button
                         key={act}
                         type="button"
                         disabled={!!selected}
                         onClick={() => handleCommitAnswer(act)}
+                        className={`ls-simon-action-tile ${
+                          isCorrect ? "is-correct" : isWrong ? "is-wrong" : ""
+                        }`}
                         style={{
-                          padding: "20px 18px",
-                          borderRadius: 18,
-                          border: isCorrect
-                            ? "2.5px solid #2b8a3e"
-                            : isWrong
-                              ? "2.5px solid #e03131"
-                              : `1.5px solid ${tint.border}`,
                           backgroundColor: isCorrect
-                            ? "#e5f9ed"
+                            ? "#E0ECD9"
                             : isWrong
-                              ? "#ffe3e3"
-                              : tint.bg,
-                          color: tint.label,
-                          fontSize: 19,
-                          fontWeight: 800,
-                          cursor: selected ? "default" : "pointer",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
+                              ? "#F4E2D8"
+                              : swatch.bg,
+                          borderColor: isCorrect
+                            ? "#4D6F47"
+                            : isWrong
+                              ? "#A84E32"
+                              : swatch.edge,
+                          color: isCorrect
+                            ? "#2A4726"
+                            : isWrong
+                              ? "#7C3019"
+                              : swatch.ink,
                         }}
                       >
-                        <span>{act}</span>
-                        <span style={{ fontSize: 13 }}>Tap →</span>
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 10,
+                          }}
+                        >
+                          <SimonActionMotif action={act} />
+                          <span style={{ fontSize: 19, fontWeight: 800 }}>
+                            {act}
+                          </span>
+                        </div>
+                        <span style={{ fontSize: 12, fontWeight: 700, opacity: 0.82 }}>
+                          {isCorrect ? "Matched ✓" : "Perform →"}
+                        </span>
                       </button>
                     );
-                  })}
-                </div>
+                  }
+                )}
+              </div>
 
-                {/* Hold Still / Don't Act button for when "Simon says" is NOT in the prompt */}
-                <button
-                  type="button"
-                  disabled={!!selected}
-                  onClick={() => handleCommitAnswer("DO_NOT_ACT")}
-                  style={{
-                    width: "100%",
-                    padding: "13px 16px",
-                    borderRadius: 14,
-                    border: "1.5px solid #164B83",
-                    backgroundColor:
-                      selected === "DO_NOT_ACT"
-                        ? currentTask.correctAnswer === "DO_NOT_ACT"
-                          ? "#e5f9ed"
-                          : "#ffe3e3"
-                        : "#164B83",
-                    color: selected === "DO_NOT_ACT" ? "#0d0e11" : "#FDFCF8",
-                    fontSize: 13,
-                    fontWeight: 700,
-                    cursor: selected ? "default" : "pointer",
-                  }}
-                >
+              {/* Tactile Sandstone "Hold Still — Simon Didn't Say!" Control */}
+              <button
+                type="button"
+                disabled={!!selected}
+                onClick={() => handleCommitAnswer("DO_NOT_ACT")}
+                className="ls-simon-hold-btn"
+                style={{
+                  backgroundColor:
+                    selected === "DO_NOT_ACT"
+                      ? currentTask.correctAnswer === "DO_NOT_ACT"
+                        ? "#4D6F47"
+                        : "#9E4B31"
+                      : "#164B83",
+                }}
+              >
+                {/* Subtle progress fill bar when waiting out a non-Simon command */}
+                {!currentTask.simonHasPrefix &&
+                  !selected &&
+                  simonWaitProgress > 0 && (
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        position: "absolute",
+                        left: 0,
+                        top: 0,
+                        bottom: 0,
+                        width: `${simonWaitProgress}%`,
+                        backgroundColor: "rgba(250, 246, 236, 0.16)",
+                        transition: "width 0.1s linear",
+                      }}
+                    />
+                  )}
+                <span style={{ position: "relative", zIndex: 1 }}>
                   Hold Still — Simon Didn&apos;t Say!
                   {!currentTask.simonHasPrefix &&
                     !selected &&
                     simonWaitProgress > 0 &&
                     ` (${100 - simonWaitProgress}%)`}
-                </button>
+                </span>
+              </button>
+            </div>
+
+            {/* Right Column: Courtyard Chabutra & Consistent Game Leader Character */}
+            <div className="ls-simon-leader-card">
+              <div className="ls-simon-speech-pill">
+                <span>LEADER POSE: {simonPose.toUpperCase()}</span>
               </div>
 
-              {/* Right Column: Street Player Pose Visual */}
-              <div
-                style={{
-                  height: "100%",
-                  borderRadius: 22,
-                  backgroundColor: "#ffffff",
-                  border: "1.5px solid #dfe3ec",
-                  padding: "18px 20px",
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 14,
-                  textAlign: "center",
-                }}
-              >
-                <span
-                  style={{
-                    padding: "5px 12px",
-                    borderRadius: 999,
-                    backgroundColor: "#f4f6fb",
-                    fontSize: 10.5,
-                    fontWeight: 800,
-                    letterSpacing: "0.04em",
-                    color: "#3d548f",
-                  }}
-                >
-                  STREET PLAYER POSE: {simonPose.toUpperCase()}
-                </span>
-
-                <div style={{ width: 132, height: 144 }}>
-                  <SimonSaysCharacterPose pose={simonPose} />
-                </div>
+              <div style={{ width: "100%", maxWidth: 235, flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <SimonLeaderSceneSvg
+                  pose={simonPose}
+                  hasPrefix={currentTask.simonHasPrefix}
+                />
               </div>
             </div>
-          </>
+          </div>
         )}
 
         {/* ==========================================================
             GAME 4: KING
-            Learner progresses step-by-step along the Street Path
-            toward the King's Throne with each correct answer!
+            Traditional street-play stepping stones leading up to a raised
+            Chabutra platform, RAJA signboard, marigold garland & street crown
             ========================================================== */}
         {mode === "king" && (
-          <>
-            <div style={{ textAlign: "center", flexShrink: 0 }}>
-              <h1
-                style={{
-                  margin: "0 auto",
-                  maxWidth: 680,
-                  padding: "10px 18px",
-                  borderRadius: 12,
-                  backgroundColor: "#F7F4EC",
-                  borderLeft: "4px solid #164B83",
-                  fontFamily: "var(--ls-font-display)",
-                  fontSize: "clamp(20px, 2.2vw, 27px)",
-                  fontWeight: 700,
-                  color: "#164B83",
-                }}
-              >
-                {currentTask.prompt}
-              </h1>
-            </div>
-
-            <div
-              style={{
-                flex: 1,
-                display: "flex",
-                flexDirection: "column",
-                gap: 12,
-              }}
-            >
-              {/* Visual Progression Track Toward Becoming the King */}
-              <div
-                style={{
-                  height: 145,
-                  borderRadius: 22,
-                  backgroundColor: "#f7f9fc",
-                  border: "1px solid #e2e7f2",
-                  padding: "14px 26px",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                }}
-              >
-                <div
+          <div className="ls-chase-layout">
+            {/* Upper Stage: Illustrated Courtyard Path to the King's Chabutra */}
+            <div className="ls-street-canvas ls-king-courtyard">
+              <div className="ls-chase-status-strip">
+                <span>
+                  COURTYARD PATH: STONE {kingStep} OF {totalRounds}
+                </span>
+                <strong
                   style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    fontSize: 11,
-                    fontWeight: 800,
-                    color: "#555861",
+                    color:
+                      kingLastMove === "forward"
+                        ? "#2E5429"
+                        : kingLastMove === "blocked"
+                          ? "#8C3B22"
+                          : "#164B83",
                   }}
                 >
-                  <span>
-                    🚶 YOUR PROGRESSION: STEP {kingStep} OF {totalRounds}
-                  </span>
-                  <span
-                    style={{
-                      color:
-                        kingLastMove === "forward"
-                          ? "#2b8a3e"
-                          : kingLastMove === "blocked"
-                            ? "#e03131"
-                            : "#0d0e11",
-                    }}
-                  >
-                    {kingLastMove === "forward"
-                      ? "✓ STEPPED FORWARD TOWARD THE CROWN!"
-                      : kingLastMove === "blocked"
-                        ? "✕ STOPPED ON THIS STONE!"
-                        : "Advance across every stone to reach the Crown!"}
-                  </span>
-                  <span>👑 GOAL: BECOME KING OF THE STREET</span>
-                </div>
-
-                {/* Stepping Stones from 0 to totalRounds */}
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: `repeat(${totalRounds + 1}, minmax(0, 1fr))`,
-                    gap: 8,
-                    alignItems: "end",
-                  }}
-                >
-                  {Array.from({ length: totalRounds + 1 }).map((_, stepIdx) => {
-                    const isLearnerHere = kingStep === stepIdx;
-                    const isPassed = stepIdx < kingStep;
-                    const isKingGoal = stepIdx === totalRounds;
-
-                    return (
-                      <div
-                        key={stepIdx}
-                        style={{
-                          display: "flex",
-                          flexDirection: "column",
-                          alignItems: "center",
-                          gap: 4,
-                        }}
-                      >
-                        {/* Learner Character or Crown Above the Stone */}
-                        <div
-                          style={{
-                            height: 52,
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                          }}
-                        >
-                          {isLearnerHere ? (
-                            <div
-                              style={{
-                                width: 44,
-                                height: 50,
-                                transform: "translateY(-2px)",
-                              }}
-                            >
-                              <FigmaRunnerSprite index={0} />
-                            </div>
-                          ) : isKingGoal ? (
-                            <span style={{ fontSize: 28 }}>👑</span>
-                          ) : null}
-                        </div>
-
-                        {/* Stone Block */}
-                        <div
-                          style={{
-                            width: "100%",
-                            padding: "8px 6px",
-                            borderRadius: 10,
-                            border: isLearnerHere
-                              ? "2px solid #0d0e11"
-                              : "1px solid #d5d9e2",
-                            backgroundColor: isKingGoal
-                              ? "#fff3b0"
-                              : isLearnerHere
-                                ? "#e4ebf8"
-                                : isPassed
-                                  ? "#e5f9ed"
-                                  : "#ffffff",
-                            textAlign: "center",
-                            fontSize: 10,
-                            fontWeight: 800,
-                            color: "#0d0e11",
-                          }}
-                        >
-                        <div
-                          style={{
-                            fontSize: 10,
-                            fontWeight: 800,
-                            color: isKingGoal ? "#57461A" : "#6b7079",
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: 4,
-                          }}
-                        >
-                          {isKingGoal ? (
-                            <>
-                              <StudyStreetCrownIcon size={12} />
-                              <span>KING</span>
-                            </>
-                          ) : stepIdx === 0 ? (
-                            "START"
-                          ) : (
-                            `STEP ${stepIdx}`
-                          )}
-                        </div>
-                      </div>
-                      </div>
-                    );
-                  })}
-                </div>
+                  {kingLastMove === "forward"
+                    ? "Stepped forward toward the Raja Chabutra!"
+                    : kingLastMove === "blocked"
+                      ? "Paused on this stone — try the next question!"
+                      : "Conquer each stone to climb onto the King's platform"}
+                </strong>
+                <span>RAJA CHABUTRA</span>
               </div>
 
-              {/* 4 Answer Choices That Drive the Learner's Movement */}
               <div
+                className="ls-king-stones-track"
                 style={{
-                  flex: 1,
-                  display: "grid",
-                  gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-                  gap: 12,
+                  gridTemplateColumns: `repeat(${totalRounds + 1}, minmax(0, 1fr))`,
                 }}
               >
-                {currentTask.options.map((option, i) => {
-                  const isSelected = selected === option;
-                  const isCorrect =
-                    !!selected && option === currentTask.correctAnswer;
-                  const isWrong = isSelected && !isCorrect;
+                {Array.from({ length: totalRounds + 1 }).map((_, stepIdx) => {
+                  const isLearnerHere = kingStep === stepIdx;
+                  const isPassed = stepIdx < kingStep;
+                  const isKingGoal = stepIdx === totalRounds;
 
                   return (
-                    <button
-                      key={option}
-                      type="button"
-                      disabled={!!selected}
-                      onClick={() => handleCommitAnswer(option)}
-                      style={{
-                        padding: 16,
-                        borderRadius: 18,
-                        border: isCorrect
-                          ? "2.5px solid #2b8a3e"
-                          : isWrong
-                            ? "2.5px solid #e03131"
-                            : `1.5px solid ${OPTION_TINTS[i % OPTION_TINTS.length].border}`,
-                        backgroundColor: isCorrect
-                          ? "#e5f9ed"
-                          : isWrong
-                            ? "#ffe3e3"
-                            : OPTION_TINTS[i % OPTION_TINTS.length].bg,
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "space-between",
-                        textAlign: "left",
-                        cursor: selected ? "default" : "pointer",
-                      }}
-                    >
-                      <span
-                        style={{
-                          fontSize: 10,
-                          fontWeight: 800,
-                          color: "#6b7079",
-                        }}
-                      >
-                        STEP CHOICE {i + 1}
-                      </span>
+                    <div key={stepIdx} className="ls-king-step-col">
+                      {/* Character or Raja Crown + Signboard above the stone */}
+                      <div className="ls-king-actor-slot">
+                        {isLearnerHere ? (
+                          <div style={{ width: 46, height: 60 }}>
+                            <KingPlayerCharacterSvg
+                              crowned={isKingGoal}
+                              moveState={kingLastMove}
+                            />
+                          </div>
+                        ) : isKingGoal ? (
+                          <KingPlatformCrownSvg active={kingStep >= totalRounds} />
+                        ) : null}
+                      </div>
 
-                      <strong
+                      {/* Carved Irregular Courtyard Stepping Stone / Raised Chabutra */}
+                      <div
+                        className={`ls-king-stone-slab ${
+                          isKingGoal ? "is-throne" : ""
+                        } ${isLearnerHere ? "is-here" : ""} ${
+                          isPassed ? "is-passed" : ""
+                        }`}
                         style={{
-                          fontSize: 17,
-                          fontWeight: 700,
-                          color: "#0d0e11",
-                          margin: "8px 0",
+                          height: isKingGoal ? 46 : 36 + (stepIdx % 2) * 3,
+                          backgroundColor: isKingGoal
+                            ? "#F3E2B8"
+                            : isLearnerHere
+                              ? "#E4ECF5"
+                              : isPassed
+                                ? "#DCEAD7"
+                                : "#EFE5D1",
+                          borderColor: isKingGoal
+                            ? "#966B22"
+                            : isLearnerHere
+                              ? "#164B83"
+                              : isPassed
+                                ? "#55784E"
+                                : "#B8A282",
                         }}
                       >
-                        {option}
-                      </strong>
-
-                      <span
-                        style={{
-                          padding: "7px 10px",
-                          borderRadius: 10,
-                          backgroundColor: isCorrect
-                            ? "#2b8a3e"
-                            : isWrong
-                              ? "#e03131"
-                              : "#0d0e11",
-                          color: "#ffffff",
-                          fontSize: 11,
-                          fontWeight: 700,
-                          textAlign: "center",
-                        }}
-                      >
-                        {isCorrect
-                          ? "👑 MOVED FORWARD +1 STEP!"
-                          : isWrong
-                            ? "✕ BLOCKED!"
-                            : "Step Forward with This →"}
-                      </span>
-                    </button>
+                        <span>
+                          {isKingGoal
+                            ? "KING"
+                            : stepIdx === 0
+                              ? "START"
+                              : `STONE ${stepIdx}`}
+                        </span>
+                      </div>
+                    </div>
                   );
                 })}
               </div>
             </div>
-          </>
+
+            {/* Lower Stage: 4 Carved Sandstone Stepping-Stone Choices */}
+            <div className="ls-game-grid-4">
+              {currentTask.options.map((option, i) => {
+                const isSelected = selected === option;
+                const isCorrect =
+                  !!selected && option === currentTask.correctAnswer;
+                const isWrong = isSelected && !isCorrect;
+                const swatch = STONE_SWATCHES[i % STONE_SWATCHES.length];
+
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    disabled={!!selected}
+                    onClick={() => handleCommitAnswer(option)}
+                    className={`ls-street-choice-tile ${
+                      isCorrect ? "is-correct" : isWrong ? "is-wrong" : ""
+                    }`}
+                    style={{
+                      backgroundColor: isCorrect
+                        ? "#E0ECD9"
+                        : isWrong
+                          ? "#F4E2D8"
+                          : "#FBF8F0",
+                      borderColor: isCorrect
+                        ? "#4D6F47"
+                        : isWrong
+                          ? "#A84E32"
+                          : swatch.edge,
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        width: "100%",
+                      }}
+                    >
+                      <span
+                        className="ls-choice-kicker"
+                        style={{ color: swatch.ink }}
+                      >
+                        STEPPING STONE {ROMAN_NUMERALS[i]}
+                      </span>
+                      <span
+                        style={{
+                          width: 24,
+                          height: 24,
+                          borderRadius: "50%",
+                          backgroundColor: swatch.bg,
+                          border: `1.2px solid ${swatch.edge}`,
+                          color: swatch.ink,
+                          fontSize: 11,
+                          fontWeight: 800,
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        {ROMAN_NUMERALS[i]}
+                      </span>
+                    </div>
+
+                    <strong className="ls-choice-answer">{option}</strong>
+
+                    <span
+                      className="ls-choice-cta"
+                      style={{
+                        backgroundColor: isCorrect
+                          ? "#4D6F47"
+                          : isWrong
+                            ? "#9E4B31"
+                            : swatch.bg,
+                        color: isCorrect || isWrong ? "#FAF6EC" : swatch.ink,
+                        borderColor: isCorrect
+                          ? "#4D6F47"
+                          : isWrong
+                            ? "#9E4B31"
+                            : swatch.edge,
+                      }}
+                    >
+                      {isCorrect
+                        ? "Stepped forward +1 ✓"
+                        : isWrong
+                          ? "Stone blocked"
+                          : "Step onto this stone →"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         )}
 
         {/* ==========================================================
             GAME 5: HIDE & SEEK
-            Concepts/answers are hiding around the Learning Street
-            (behind a house, behind a tree, behind a wall, around a bus)
+            Miniature illustrated neighbourhood hiding spots (Haveli Door,
+            Banyan Tree, Chai Stall Curtain, School Bus) that physically
+            open/close to reveal their contents!
             ========================================================== */}
         {mode === "hide-seek" && (
-          <>
-            <div style={{ textAlign: "center", flexShrink: 0 }}>
-              <h1
-                style={{
-                  margin: "0 auto",
-                  maxWidth: 680,
-                  padding: "10px 18px",
-                  borderRadius: 12,
-                  backgroundColor: "#F7F4EC",
-                  borderLeft: "4px solid #164B83",
-                  fontFamily: "var(--ls-font-display)",
-                  fontSize: "clamp(20px, 2.2vw, 27px)",
-                  fontWeight: 700,
-                  color: "#164B83",
-                }}
-              >
-                {currentTask.prompt}
-              </h1>
-              {hideSeekHintMsg && (
-                <div
-                  style={{
-                    marginTop: 4,
-                    fontSize: 12,
-                    fontWeight: 700,
-                    color: "#c92a2a",
-                  }}
-                >
-                  {hideSeekHintMsg}
-                </div>
-              )}
-            </div>
-
-            {/* 4 Clean Editorial Hiding Place Flap Cards (No Illustrations or Icons) */}
-            <div
-              style={{
-                flex: 1,
-                borderRadius: 24,
-                backgroundColor: "#F7F4EC",
-                border: "1px solid rgba(22, 75, 131, 0.14)",
-                padding: "18px 20px",
-                display: "grid",
-                gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-                gap: 14,
-                alignItems: "stretch",
-              }}
-            >
+          <div className="ls-street-canvas ls-hideseek-courtyard">
+            <div className="ls-game-grid-4" style={{ height: "100%" }}>
               {currentTask.options.map((option, i) => {
                 const hidingPlaces = [
-                  { label: "Behind a House", badge: "HIDING PLACE 1" },
-                  { label: "Behind a Tree", badge: "HIDING PLACE 2" },
-                  { label: "Behind a Wall", badge: "HIDING PLACE 3" },
-                  { label: "Around a Street Bus", badge: "HIDING PLACE 4" },
+                  { label: "Haveli Shutter Door", hint: "Tap door to open" },
+                  { label: "Courtyard Banyan Tree", hint: "Tap branches to peek" },
+                  { label: "Chai Stall Curtain", hint: "Tap cloth to lift" },
+                  { label: "Yellow School Bus", hint: "Tap bus to slide open" },
                 ];
                 const place = hidingPlaces[i % hidingPlaces.length];
-                const tint = OPTION_TINTS[i % OPTION_TINTS.length];
-                const isOpened =
-                  openedSpots.includes(option) || !!selected;
+                const swatch = STONE_SWATCHES[i % STONE_SWATCHES.length];
+                const isOpened = openedSpots.includes(option) || !!selected;
                 const isSelected = selected === option;
                 const isCorrect =
                   !!selected && option === currentTask.correctAnswer;
@@ -1931,6 +1834,9 @@ export default function GameClient({
                     role="button"
                     tabIndex={0}
                     aria-expanded={isOpened}
+                    aria-label={`${place.label} — ${
+                      isOpened ? `Revealed: ${option}` : place.hint
+                    }`}
                     onClick={() => toggleHidingSpot(option)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
@@ -1938,108 +1844,44 @@ export default function GameClient({
                         toggleHidingSpot(option);
                       }
                     }}
+                    className={`ls-hideseek-spot-card ${
+                      isOpened ? "is-opened" : ""
+                    } ${isCorrect ? "is-correct" : isWrong ? "is-wrong" : ""}`}
                     style={{
-                      borderRadius: 20,
-                      padding: 16,
                       backgroundColor: isCorrect
-                        ? "#e5f9ed"
+                        ? "#E0ECD9"
                         : isWrong
-                          ? "#ffe3e3"
-                          : tint.bg,
-                      border: isCorrect
-                        ? "2.5px solid #2b8a3e"
+                          ? "#F4E2D8"
+                          : swatch.bg,
+                      borderColor: isCorrect
+                        ? "#4D6F47"
                         : isWrong
-                          ? "2px solid #e03131"
+                          ? "#A84E32"
                           : isOpened
-                            ? "2px solid #164B83"
-                            : `1.5px solid ${tint.border}`,
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "space-between",
-                      cursor: selected ? "default" : "pointer",
-                      position: "relative",
-                      overflow: "hidden",
-                      transform: isOpened && !selected ? "translateY(-4px)" : "none",
-                      transition: "transform 0.24s ease, border-color 0.24s ease",
+                            ? "#164B83"
+                            : swatch.edge,
                     }}
                   >
-                    {/* Hiding Place Tag */}
-                    <div
-                      style={{
-                        padding: "6px 10px",
-                        borderRadius: 10,
-                        backgroundColor: "rgba(255, 255, 255, 0.72)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        gap: 6,
-                      }}
-                    >
-                      <span
-                        style={{
-                          fontSize: 10,
-                          fontWeight: 800,
-                          color: tint.label,
-                        }}
-                      >
-                        {place.badge}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: 11,
-                          fontWeight: 700,
-                          color: "#555861",
-                        }}
-                      >
+                    {/* Header Label */}
+                    <div className="ls-hideseek-spot-head">
+                      <span style={{ color: swatch.ink, fontWeight: 800 }}>
                         {place.label}
                       </span>
+                      <small style={{ color: "#5C4B3B", fontWeight: 700 }}>
+                        {isOpened ? "Opened" : "Tap to peek"}
+                      </small>
                     </div>
 
-                    {/* Hidden Concept Revealed Only When Flap Is Opened */}
-                    <div
-                      style={{
-                        flex: 1,
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        padding: "14px 6px",
-                        textAlign: "center",
-                      }}
-                    >
-                      <div
-                        style={{
-                          padding: "14px 12px",
-                          borderRadius: 12,
-                          backgroundColor: isOpened ? "#FDFCF8" : "rgba(253, 252, 248, 0.65)",
-                          border: isOpened ? "1.5px solid #164B83" : `1px dashed ${tint.border}`,
-                          width: "100%",
-                          transition: "all 0.24s ease",
-                        }}
-                      >
-                        <span
-                          style={{
-                            display: "block",
-                            fontSize: 9.5,
-                            fontWeight: 800,
-                            color: isOpened ? "#164B83" : tint.label,
-                            marginBottom: 4,
-                          }}
-                        >
-                          {isOpened ? "REVEALED (TAP CARD TO CLOSE):" : "TAP TO PEEK BEHIND:"}
-                        </span>
-                        <strong
-                          style={{
-                            fontSize: 16,
-                            fontWeight: 700,
-                            color: isOpened ? "#164B83" : "#555861",
-                          }}
-                        >
-                          {isOpened ? option : "Hidden Concept"}
-                        </strong>
-                      </div>
-                    </div>
+                    {/* Interactive Illustrated Hiding Object That Physically Swings/Slides/Rolls Open */}
+                    <HideSeekSpotIllustration
+                      spotIndex={i}
+                      isOpen={isOpened}
+                      optionText={option}
+                      isCorrect={isCorrect}
+                      isWrong={isWrong}
+                    />
 
+                    {/* Commit Answer Button */}
                     <button
                       type="button"
                       disabled={!!selected || !isOpened}
@@ -2047,87 +1889,70 @@ export default function GameClient({
                         e.stopPropagation();
                         handleSearchHidingSpot(option);
                       }}
+                      className="ls-choice-cta"
                       style={{
                         width: "100%",
-                        padding: "10px 12px",
-                        borderRadius: 10,
-                        border: "none",
                         backgroundColor: isCorrect
-                          ? "#2b8a3e"
+                          ? "#4D6F47"
                           : isWrong
-                            ? "#e03131"
+                            ? "#9E4B31"
                             : isOpened
                               ? "#164B83"
-                              : "rgba(37, 45, 53, 0.14)",
-                        color: isOpened || selected ? "#FDFCF8" : "#475569",
-                        fontSize: 12,
-                        fontWeight: 700,
+                              : "rgba(66, 51, 41, 0.1)",
+                        color:
+                          isOpened || selected
+                            ? "#FAF6EC"
+                            : "rgba(44, 38, 32, 0.65)",
+                        borderColor: isOpened ? "#164B83" : "transparent",
                         cursor: selected || !isOpened ? "default" : "pointer",
                       }}
                     >
                       {isCorrect
-                        ? "CONCEPT FOUND"
+                        ? "Found the right concept ✓"
                         : isWrong
-                          ? "WRONG HIDING PLACE"
+                          ? "Not hiding here"
                           : isOpened
-                            ? "Pick This Answer →"
-                            : `Peek ${place.label} First`}
+                            ? "Found it! Pick this answer →"
+                            : place.hint}
                     </button>
                   </div>
                 );
               })}
             </div>
-          </>
+          </div>
         )}
 
         {/* ============================================================
-            IMMEDIATE FEEDBACK & NEXT QUESTION BAR (FIGMA DESIGN SYSTEM)
+            PART 5 — STANDARDISED ILLUSTRATED FEEDBACK & NEXT TASK BAR
             ============================================================ */}
         <div
+          className="ls-game-feedback-bar"
           style={{
-            minHeight: 60,
-            borderRadius: 18,
-            padding: "10px 20px",
             backgroundColor: selected
-              ? roundRecords[roundRecords.length - 1]?.correct
-                ? "var(--ls-mint)"
-                : "var(--ls-yellow-soft)"
-              : "var(--ls-surface-muted)",
-            border: selected
-              ? roundRecords[roundRecords.length - 1]?.correct
-                ? "1.5px solid #9be2b8"
-                : "1.5px solid #f5d882"
-              : "1px solid var(--ls-line)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 16,
-            flexShrink: 0,
+              ? lastRecord?.correct
+                ? "#E5EFE1"
+                : "#F5EBDD"
+              : "#F2ECE0",
+            borderColor: selected
+              ? lastRecord?.correct
+                ? "#7E9E77"
+                : "#C79C5E"
+              : "rgba(116, 93, 66, 0.28)",
           }}
         >
           {selected ? (
             <>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <span
-                  style={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: "50%",
-                    backgroundColor: roundRecords[roundRecords.length - 1]
-                      ?.correct
-                      ? "#15803d"
-                      : "#d9480f",
-                    color: "#ffffff",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: 15,
-                    fontWeight: 800,
-                    flexShrink: 0,
-                  }}
-                >
-                  {roundRecords[roundRecords.length - 1]?.correct ? "✓" : "!"}
-                </span>
+                <StreetFeedbackIllustration
+                  kind={
+                    lastRecord?.correct
+                      ? isLastRound
+                        ? "round-complete"
+                        : "correct"
+                      : "incorrect"
+                  }
+                  size={44}
+                />
                 <div>
                   <strong
                     style={{
@@ -2136,16 +1961,19 @@ export default function GameClient({
                       color: "var(--ls-ink)",
                     }}
                   >
-                    {roundRecords[roundRecords.length - 1]?.correct
-                      ? `Correct! (+${diffCfg.xpPerCorrect} XP earned)`
+                    {lastRecord?.correct
+                      ? isLastRound
+                        ? `Final street task complete! (+${diffCfg.xpPerCorrect} XP)`
+                        : `Well spotted! (+${diffCfg.xpPerCorrect} XP earned)`
                       : roundRecords.filter((r) => !r.correct).length >= 2
-                        ? "Let's try a different approach."
-                        : "Not quite! Let's look at that again."}
+                        ? "Let's steady our footing and look closely."
+                        : "Almost! Let's look at why."}
                   </strong>
                   <span
                     style={{
                       fontSize: 12.5,
                       color: "var(--ls-ink-secondary)",
+                      lineHeight: 1.4,
                     }}
                   >
                     {feedback}
@@ -2160,14 +1988,21 @@ export default function GameClient({
                         color: "var(--ls-royal)",
                       }}
                     >
-                      Hint: {currentConcept.misconception}
+                      Street Note: {currentConcept.misconception}
                     </span>
                   )}
                 </div>
               </div>
 
-              <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                {!roundRecords[roundRecords.length - 1]?.correct && (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  flexWrap: "wrap",
+                }}
+              >
+                {!lastRecord?.correct && (
                   <>
                     <button
                       type="button"
@@ -2175,20 +2010,26 @@ export default function GameClient({
                       className="ls-btn ls-btn-ghost ls-btn-sm"
                       style={{ minHeight: 36, padding: "0 12px", fontSize: 12 }}
                     >
-                      {showHintInBar ? "Hide Hint" : "See a Hint"}
+                      {showHintInBar ? "Hide Note" : "See a Hint"}
                     </button>
                     <Link
                       href={`/subjects/${subject.slug}?concept=${currentConcept.id}&stage=2`}
                       className="ls-btn ls-btn-secondary ls-btn-sm"
                       style={{ minHeight: 36, padding: "0 12px", fontSize: 12 }}
                     >
-                      Review Concept
+                      Review Stone
                     </Link>
                     {roundRecords.filter((r) => !r.correct).length >= 2 && (
                       <Link
-                        href={`/ai-screen?q=${encodeURIComponent(`Help me understand ${currentConcept.title}`)}`}
+                        href={`/ai-screen?q=${encodeURIComponent(
+                          `Help me understand ${currentConcept.title}`
+                        )}`}
                         className="ls-btn ls-btn-pink ls-btn-sm"
-                        style={{ minHeight: 36, padding: "0 12px", fontSize: 12 }}
+                        style={{
+                          minHeight: 36,
+                          padding: "0 12px",
+                          fontSize: 12,
+                        }}
                       >
                         Ask AI Aunty
                       </Link>
@@ -2202,34 +2043,56 @@ export default function GameClient({
                   className="ls-btn ls-btn-primary ls-btn-sm"
                   style={{ minHeight: 40, padding: "0 20px", fontSize: 13 }}
                 >
-                  {roundIdx + 1 >= totalRounds
-                    ? "Complete Game & View Summary →"
-                    : "Next Question →"}
+                  <span>
+                    {isLastRound
+                      ? "Complete Game & View Summary"
+                      : "Next Street Task"}
+                  </span>
+                  <ArrowRightIcon size={14} />
                 </button>
               </div>
             </>
           ) : (
             <>
-              <span
-                style={{
-                  fontSize: 12.5,
-                  color: "var(--ls-ink-secondary)",
-                }}
-              >
-                <strong style={{ color: "var(--ls-ink)" }}>
-                  Street Game Rule:
-                </strong>{" "}
-                Every move directly affects the game on screen and updates your
-                revision summary.
-              </span>
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                {justRestarted && (
+                  <StreetFeedbackIllustration kind="restarted" size={34} />
+                )}
+                <span
+                  style={{
+                    fontSize: 12.5,
+                    color: "var(--ls-ink-secondary)",
+                  }}
+                >
+                  {justRestarted ? (
+                    <strong style={{ color: "var(--ls-royal)" }}>
+                      Chalk slate wiped fresh — ready from Task 1!
+                    </strong>
+                  ) : (
+                    <>
+                      <strong style={{ color: "var(--ls-ink)" }}>
+                        On the street:
+                      </strong>{" "}
+                      {config.purpose}
+                    </>
+                  )}
+                </span>
+              </div>
+
               <Link
                 href={`/ai-screen?q=${encodeURIComponent(
                   `Explain ${currentConcept.title}`
                 )}`}
-                className="ls-btn ls-btn-pink ls-btn-sm"
-                style={{ minHeight: 32, padding: "0 14px", fontSize: 12 }}
+                className="ls-btn ls-btn-ghost ls-btn-sm"
+                style={{
+                  minHeight: 34,
+                  padding: "0 14px",
+                  fontSize: 12,
+                  gap: 6,
+                }}
               >
-                👩‍🏫 Need a hint? Ask AI Aunty →
+                <ChatIcon size={13} />
+                <span>Ask AI Aunty for a clue</span>
               </Link>
             </>
           )}

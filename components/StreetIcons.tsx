@@ -282,7 +282,7 @@ export function SubjectIcon({
   strokeWidth?: number;
   color?: string;
 }) {
-  const id = subjectId ?? subject ?? "biology";
+  const id = (subjectId ?? subject ?? "biology").toLowerCase();
   if (id === "maths" || id === "mathematics") {
     return <MathOpsIcon size={size} strokeWidth={strokeWidth} color={color} />;
   }
@@ -291,6 +291,18 @@ export function SubjectIcon({
   }
   if (id === "history" || id === "social-science") {
     return <LandmarkIcon size={size} strokeWidth={strokeWidth} color={color} />;
+  }
+  if (id === "physics") {
+    return <BoltIcon size={size} strokeWidth={strokeWidth} color={color} />;
+  }
+  if (id === "chemistry") {
+    return <TargetIcon size={size} strokeWidth={strokeWidth} color={color} />;
+  }
+  if (id === "computer-science" || id === "cs") {
+    return <PuzzleIcon size={size} strokeWidth={strokeWidth} color={color} />;
+  }
+  if (id === "economics" || id === "geography") {
+    return <CompassIcon size={size} strokeWidth={strokeWidth} color={color} />;
   }
   return <LeafIcon size={size} strokeWidth={strokeWidth} color={color} />;
 }

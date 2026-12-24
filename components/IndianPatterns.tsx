@@ -223,12 +223,17 @@ export function DiamondTextileMotif({
 }
 
 /* --------------------------------------------------------------------------
-   3. SUBTLE PIXEL-LIKE BORDER (Double-Rail Woven Indian Trim — Ref 01)
+   3. SUBTLE PIXEL-LIKE BORDER (Animated Double-Rail Woven Indian Trim — Ref 01)
+      Phase-staggered 6-tile period (6 × 48px = 288px) repeated 12× (3456px)
+      for a mathematically seamless horizontal weave drift & diamond-knot pulse.
    -------------------------------------------------------------------------- */
+const WEAVE_TILE_COUNT = 72; // 72 * 48 = 3456px (12 full 6-tile wave periods)
+const WEAVE_INDICES = Array.from({ length: WEAVE_TILE_COUNT }, (_, i) => i);
+
 export function PixelWeaveBorder({
   color = "var(--ls-earth-brown, #5E432C)",
   accentColor = "var(--ls-indian-red, #93272C)",
-  opacity = 0.42,
+  opacity = 0.46,
   className = "",
   style,
 }: {
@@ -238,14 +243,14 @@ export function PixelWeaveBorder({
   className?: string;
   style?: React.CSSProperties;
 }) {
-  const patId = useId().replace(/:/g, "");
   return (
     <div
       aria-hidden="true"
+      data-ls-reveal="texture"
       className={`ls-pixel-weave-border ${className}`.trim()}
       style={{
         width: "100%",
-        height: 9,
+        height: 11,
         opacity,
         pointerEvents: "none",
         userSelect: "none",
@@ -253,38 +258,47 @@ export function PixelWeaveBorder({
         ...style,
       }}
     >
-      <svg width="100%" height="9" preserveAspectRatio="none">
-        <defs>
-          <pattern
-            id={`pw-${patId}`}
-            x="0"
-            y="0"
-            width="48"
-            height="9"
-            patternUnits="userSpaceOnUse"
-          >
-            {/* Top & bottom stepped pixel rails */}
-            <rect x="0" y="1" width="10" height="2" fill={color} />
-            <rect x="12" y="1" width="10" height="2" fill={color} />
-            <rect x="34" y="1" width="10" height="2" fill={color} />
+      <div className="ls-weave-drift-track">
+        <svg
+          width="3456"
+          height="11"
+          viewBox="0 0 3456 11"
+          style={{ display: "block", flexShrink: 0 }}
+        >
+          {WEAVE_INDICES.map((i) => {
+            const phase = i % 6;
+            return (
+              <g key={i} transform={`translate(${i * 48}, 1)`}>
+                {/* Top & bottom stepped pixel rails with subtle alternating breath */}
+                <g className={`ls-weave-rail ls-phase-${phase}`}>
+                  <rect x="0" y="1" width="10" height="2" fill={color} />
+                  <rect x="12" y="1" width="10" height="2" fill={color} />
+                  <rect x="34" y="1" width="10" height="2" fill={color} />
 
-            <rect x="0" y="6" width="10" height="2" fill={color} />
-            <rect x="12" y="6" width="10" height="2" fill={color} />
-            <rect x="34" y="6" width="10" height="2" fill={color} />
+                  <rect x="0" y="6" width="10" height="2" fill={color} />
+                  <rect x="12" y="6" width="10" height="2" fill={color} />
+                  <rect x="34" y="6" width="10" height="2" fill={color} />
 
-            {/* Woven middle bridge stitches */}
-            <rect x="10" y="3.5" width="2" height="2" fill={color} opacity="0.65" />
-            <rect x="44" y="3.5" width="2" height="2" fill={color} opacity="0.65" />
+                  {/* Woven middle bridge stitches */}
+                  <rect x="10" y="3.5" width="2" height="2" fill={color} opacity="0.65" />
+                  <rect x="44" y="3.5" width="2" height="2" fill={color} opacity="0.65" />
+                </g>
 
-            {/* Stepped Indian red diamond knot at x=28 */}
-            <rect x="27" y="0.5" width="2" height="2" fill={accentColor} />
-            <rect x="25" y="3.5" width="2" height="2" fill={accentColor} />
-            <rect x="29" y="3.5" width="2" height="2" fill={accentColor} />
-            <rect x="27" y="6.5" width="2" height="2" fill={accentColor} />
-          </pattern>
-        </defs>
-        <rect width="100%" height="9" fill={`url(#pw-${patId})`} />
-      </svg>
+                {/* Stepped Indian red diamond knot at x=28 with staggered ripple & micro-turn */}
+                <g
+                  className={`ls-weave-knot ls-phase-${phase}`}
+                  style={{ transformOrigin: "28px 4.5px" }}
+                >
+                  <rect x="27" y="0.5" width="2" height="2" fill={accentColor} />
+                  <rect x="25" y="3.5" width="2" height="2" fill={accentColor} />
+                  <rect x="29" y="3.5" width="2" height="2" fill={accentColor} />
+                  <rect x="27" y="6.5" width="2" height="2" fill={accentColor} />
+                </g>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
     </div>
   );
 }
@@ -411,19 +425,23 @@ export function OrganicBlockStamp({
 }
 
 /* --------------------------------------------------------------------------
-   6. REPEATING DECORATIVE EDGE PATTERNS & ORGANIC SECTION TRANSITIONS (Part 3)
-      Three distinct architectural/textile transitions (never one generic wave!):
-      - "scallop-stamp": Block-print scalloped parapet & diamond punch apron
-        (transitions from Deep Blue hero band down into Warm Ivory)
-      - "terrace-top": Asymmetric stepped Indian block-print terrace & Woven thread
-        (transitions from Warm Ivory down into Deep Blue band, e.g. AI Aunty)
-      - "vertical-selvedge": Vertical hand-stamped block-print border strip
-        (bridges Left Royal Blue hero intro & Right Warm Ivory street on /hub)
+   6. LIVING ANIMATED GEOMETRIC SECTION EDGES & ORGANIC TRANSITIONS
+      Phase-staggered 6-tile wave period (6 × 96px = 576px) repeated 6× (3456px)
+      so every tile ripples in a gentle horizontal travelling wave while the
+      whole ornamental textile drifts seamlessly (-576px loop) with zero reset:
+        - Stepped haveli merlon silhouette: slow ±1.35px travelling sine ripple
+        - Central cream diamond punch: independent ±1.6px float, opacity breath,
+          and occasional restrained 14° micro-rotation around its exact center
+        - Sand-ochre dots: alternating counter-phase sway & warm shimmer
+        - Indian-red pixel stitch: secondary follow-through settle & micro-turn
    -------------------------------------------------------------------------- */
+const EDGE_TILE_COUNT = 36; // 36 * 96 = 3456px (6 exact repeats of 576px 6-tile wave period)
+const EDGE_INDICES = Array.from({ length: EDGE_TILE_COUNT }, (_, i) => i);
+
 export function OrnamentalSectionEdge({
   variant = "scallop-stamp",
   fill = "var(--ls-royal, #164B83)",
-  bg = "var(--ls-cream, #F6F4EC)",
+  bg = "var(--ls-cream, #FDFCF8)",
   className = "",
   style,
 }: {
@@ -433,8 +451,6 @@ export function OrnamentalSectionEdge({
   className?: string;
   style?: React.CSSProperties;
 }) {
-  const patId = useId().replace(/:/g, "");
-
   if (variant === "terrace-top") {
     return (
       <div
@@ -443,47 +459,80 @@ export function OrnamentalSectionEdge({
         style={{
           position: "relative",
           width: "100%",
-          height: 26,
+          height: 28,
           backgroundColor: bg,
           overflow: "hidden",
           pointerEvents: "none",
           userSelect: "none",
           lineHeight: 0,
-          marginBottom: -1,
+          marginBottom: -2,
+          zIndex: 3,
           ...style,
         }}
       >
-        <svg width="100%" height="26" style={{ display: "block" }} preserveAspectRatio="none">
-          <defs>
-            <pattern
-              id={`tt-${patId}`}
-              x="0"
-              y="0"
-              width="96"
-              height="30"
-              patternUnits="userSpaceOnUse"
-            >
-              {/* Stepped Indian block-print merlon / haveli terrace edge rising into cream */}
-              <path
-                d="M0 26 V15 H18 V10 H34 V6 H62 V10 H78 V15 H96 V26 Z"
-                fill={fill}
-              />
-              {/* Tiny block-print diamond & dot punches along the terrace */}
-              <path d="M48 11 L51.5 14.5 L48 18 L44.5 14.5 Z" fill={bg} opacity="0.82" />
-              <circle cx="24" cy="18" r="1.8" fill="#DFBA8D" opacity="0.55" />
-              <circle cx="72" cy="18" r="1.8" fill="#DFBA8D" opacity="0.55" />
-              {/* Subtle muted Indian red pixel stitch above terrace */}
-              <rect x="47" y="1" width="2.2" height="2.2" fill="#93272C" opacity="0.58" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="26" fill={`url(#tt-${patId})`} />
-        </svg>
+        <div className="ls-edge-drift-track ls-edge-drift-reverse">
+          <svg
+            width="3456"
+            height="28"
+            viewBox="0 0 3456 28"
+            style={{ display: "block", flexShrink: 0, overflow: "visible" }}
+          >
+            {/* Solid bottom anchor band preventing any subpixel seam during upward wave crests */}
+            <rect x="0" y="25.5" width="3456" height="6" fill={fill} />
+
+            {EDGE_INDICES.map((i) => {
+              const phase = i % 6;
+              return (
+                <g key={i} transform={`translate(${i * 96}, 0)`}>
+                  {/* Muted Indian red pixel stitch above terrace — independent secondary follow-through */}
+                  <rect
+                    className={`ls-edge-stitch ls-edge-stitch-top ls-phase-${phase}`}
+                    x="46.9"
+                    y="2"
+                    width="2.2"
+                    height="2.2"
+                    fill="#93272C"
+                    style={{ transformOrigin: "48px 3.1px" }}
+                  />
+
+                  {/* Stepped haveli merlon + inner block-print punches moving in a gentle travelling ripple */}
+                  <g className={`ls-edge-tile-wave ls-phase-${phase}`}>
+                    <path
+                      d="M-0.4 33 V16 H18 V11 H34 V7 H62 V11 H78 V16 H96.4 V33 Z"
+                      fill={fill}
+                    />
+                    <path
+                      className={`ls-edge-diamond ls-phase-${phase}`}
+                      d="M48 12 L51.5 15.5 L48 19 L44.5 15.5 Z"
+                      fill={bg}
+                      style={{ transformOrigin: "48px 15.5px" }}
+                    />
+                    <circle
+                      className={`ls-edge-dot-l ls-phase-${phase}`}
+                      cx="24"
+                      cy="19"
+                      r="1.8"
+                      fill="#DFBA8D"
+                    />
+                    <circle
+                      className={`ls-edge-dot-r ls-phase-${phase}`}
+                      cx="72"
+                      cy="19"
+                      r="1.8"
+                      fill="#DFBA8D"
+                    />
+                  </g>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
       </div>
     );
   }
 
-  // Bottom transition ("scallop-stamp" / "terrace-bottom"):
-  // Inverted stepped Indian haveli terrace edge descending cleanly into Warm Ivory
+  // Bottom transition ("scallop-stamp"):
+  // Inverted stepped Indian haveli terrace edge descending cleanly from Royal Blue into Warm Cream
   return (
     <div
       aria-hidden="true"
@@ -491,41 +540,74 @@ export function OrnamentalSectionEdge({
       style={{
         position: "relative",
         width: "100%",
-        height: 26,
+        height: 28,
         backgroundColor: bg,
         overflow: "hidden",
         pointerEvents: "none",
         userSelect: "none",
         lineHeight: 0,
-        marginTop: -1,
+        marginTop: -2,
+        zIndex: 3,
         ...style,
       }}
     >
-      <svg width="100%" height="26" style={{ display: "block" }} preserveAspectRatio="none">
-        <defs>
-          <pattern
-            id={`sc-${patId}`}
-            x="0"
-            y="0"
-            width="96"
-            height="30"
-            patternUnits="userSpaceOnUse"
-          >
-            {/* Inverted stepped Indian haveli terrace merlon matching terrace-top everywhere */}
-            <path
-              d="M0 0 H96 V11 H78 V16 H62 V20 H34 V16 H18 V11 H0 Z"
-              fill={fill}
-            />
-            {/* Tiny diamond & dot punches along the stepped blue terrace */}
-            <path d="M48 8 L51.5 11.5 L48 15 L44.5 11.5 Z" fill={bg} opacity="0.82" />
-            <circle cx="24" cy="8" r="1.8" fill="#DFBA8D" opacity="0.55" />
-            <circle cx="72" cy="8" r="1.8" fill="#DFBA8D" opacity="0.55" />
-            {/* Subtle muted Indian red pixel stitch below stepped merlon */}
-            <rect x="47" y="22.5" width="2.2" height="2.2" fill="#93272C" opacity="0.58" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="26" fill={`url(#sc-${patId})`} />
-      </svg>
+      <div className="ls-edge-drift-track">
+        <svg
+          width="3456"
+          height="28"
+          viewBox="0 0 3456 28"
+          style={{ display: "block", flexShrink: 0, overflow: "visible" }}
+        >
+          {/* Solid top anchor band preventing any subpixel seam during downward wave troughs */}
+          <rect x="0" y="-4" width="3456" height="6.5" fill={fill} />
+
+          {EDGE_INDICES.map((i) => {
+            const phase = i % 6;
+            return (
+              <g key={i} transform={`translate(${i * 96}, 0)`}>
+                {/* Stepped haveli merlon + inner motifs rippling in a calm horizontal travelling wave */}
+                <g className={`ls-edge-tile-wave ls-phase-${phase}`}>
+                  <path
+                    d="M-0.4 -5 H96.4 V11 H78 V16 H62 V20 H34 V16 H18 V11 H-0.4 Z"
+                    fill={fill}
+                  />
+                  <path
+                    className={`ls-edge-diamond ls-phase-${phase}`}
+                    d="M48 8 L51.5 11.5 L48 15 L44.5 11.5 Z"
+                    fill={bg}
+                    style={{ transformOrigin: "48px 11.5px" }}
+                  />
+                  <circle
+                    className={`ls-edge-dot-l ls-phase-${phase}`}
+                    cx="24"
+                    cy="8"
+                    r="1.8"
+                    fill="#DFBA8D"
+                  />
+                  <circle
+                    className={`ls-edge-dot-r ls-phase-${phase}`}
+                    cx="72"
+                    cy="8"
+                    r="1.8"
+                    fill="#DFBA8D"
+                  />
+                </g>
+
+                {/* Muted Indian red pixel stitch below merlon — secondary follow-through & subtle micro-turn */}
+                <rect
+                  className={`ls-edge-stitch ls-phase-${phase}`}
+                  x="46.9"
+                  y="22.8"
+                  width="2.2"
+                  height="2.2"
+                  fill="#93272C"
+                  style={{ transformOrigin: "48px 23.9px" }}
+                />
+              </g>
+            );
+          })}
+        </svg>
+      </div>
     </div>
   );
 }
@@ -684,6 +766,104 @@ export function SubjectPrintStamp({
         <circle cx="14" cy="5" r="1.8" fill="#5E432C" />
         <circle cx="9.5" cy="14" r="1.3" fill="#93272C" />
         <circle cx="18.5" cy="14" r="1.3" fill="#93272C" />
+      </svg>
+    );
+  }
+
+  // Physics: Radial prism & wave block-print stamp
+  if (s === "physics") {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 28 28"
+        fill="none"
+        aria-hidden="true"
+        style={{ opacity, pointerEvents: "none", flexShrink: 0 }}
+      >
+        <polygon
+          points="14,3 25,22 3,22"
+          stroke="#364E68"
+          strokeWidth="1.8"
+          fill="rgba(91, 120, 150, 0.14)"
+        />
+        <circle cx="14" cy="15.5" r="2.6" fill="#C26E4D" />
+      </svg>
+    );
+  }
+
+  // Chemistry: Hexagonal lattice ring block-print stamp
+  if (s === "chemistry") {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 28 28"
+        fill="none"
+        aria-hidden="true"
+        style={{ opacity, pointerEvents: "none", flexShrink: 0 }}
+      >
+        <polygon
+          points="14,3 23,8.5 23,19.5 14,25 5,19.5 5,8.5"
+          stroke="#683F4C"
+          strokeWidth="1.8"
+          fill="rgba(155, 105, 120, 0.14)"
+        />
+        <circle cx="14" cy="14" r="3" fill="#9B6978" />
+      </svg>
+    );
+  }
+
+  // Computer Science: Woven binary logic grid stamp
+  if (s === "computer-science" || s === "cs") {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 28 28"
+        fill="none"
+        aria-hidden="true"
+        style={{ opacity, pointerEvents: "none", flexShrink: 0 }}
+      >
+        <rect
+          x="4.5"
+          y="4.5"
+          width="19"
+          height="19"
+          rx="3"
+          stroke="#2D5250"
+          strokeWidth="1.8"
+          fill="rgba(79, 126, 123, 0.12)"
+        />
+        <rect x="9" y="9" width="4" height="4" fill="#2D5250" />
+        <rect x="15" y="15" width="4" height="4" fill="#2D5250" />
+        <circle cx="17" cy="11" r="1.8" fill="#C26E4D" />
+        <circle cx="11" cy="17" r="1.8" fill="#C26E4D" />
+      </svg>
+    );
+  }
+
+  // Economics & Geography: Compass wheel & coin block-print stamp
+  if (s === "economics" || s === "geography") {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 28 28"
+        fill="none"
+        aria-hidden="true"
+        style={{ opacity, pointerEvents: "none", flexShrink: 0 }}
+      >
+        <circle
+          cx="14"
+          cy="14"
+          r="10"
+          stroke="#5D5126"
+          strokeWidth="1.8"
+          fill="rgba(142, 127, 71, 0.14)"
+        />
+        <path d="M14 6 L17 14 L14 22 L11 14 Z" fill="#8E7F47" />
+        <circle cx="14" cy="14" r="1.8" fill="#5D5126" />
       </svg>
     );
   }

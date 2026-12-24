@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { StreetShell } from "@/components/StreetShell";
 import { FigmaHouseArt, FigmaSubjectMotifBadge } from "@/components/FigmaArt";
+import { getSubjectAccentTheme } from "@/components/StreetIllustrations";
 import { useLearning } from "@/components/LearningProvider";
 import { getSubjectsForClass } from "@/lib/curriculum";
 import {
@@ -62,7 +63,7 @@ export default function Subjects() {
     <StreetShell fullBleed bg="var(--ls-cream)" backHref="/hub" backLabel="Back to Street">
       <div style={{ display: "flex", flexDirection: "column", gap: "clamp(32px, 4.5vw, 56px)" }}>
         {/* Full-Bleed Royal Blue Directory Band + Organic Block-Print Scallop Transition */}
-        <div>
+        <div data-ls-scroll-section className="ls-motion-hero-recede">
           <section
             className="ls-band-royal-spread"
             style={{ padding: "clamp(32px, 4vw, 52px) 0" }}
@@ -106,7 +107,10 @@ export default function Subjects() {
         </div>
 
         {/* Open 4-Column Architectural Subject Houses Elevation directly on Warm Cream */}
-        <section className="ls-container">
+        <section
+          data-ls-scroll-section
+          className="ls-container ls-motion-section-takeover"
+        >
           <div className="ls-neighbourhood-strip">
             {allSubjects.map((subj, index) => {
               const isBuilt = enrolledIds.includes(subj.id);
@@ -122,9 +126,10 @@ export default function Subjects() {
                 concepts.find(
                   (c) => !progress.masteredConcepts.includes(c.id)
                 ) || concepts[0];
+              const houseNumeral = String(index + 1).padStart(2, "0");
               const theme = HOUSE_THEME[subj.id] || {
-                spotClass: "ls-house-spot-maths",
-                number: `0${index + 1}`,
+                spotClass: `ls-house-spot-${subj.id}`,
+                number: houseNumeral,
                 badgeClass: "ls-badge-blue",
               };
 
@@ -155,7 +160,7 @@ export default function Subjects() {
                         lineHeight: 1,
                       }}
                     >
-                      <span>{theme.number}</span>
+                      <span>{houseNumeral}</span>
                       <SubjectPrintStamp subjectId={subj.id} size={19} />
                     </span>
                     <FigmaSubjectMotifBadge subjectId={subj.id} />
@@ -192,7 +197,7 @@ export default function Subjects() {
                         style={{
                           fontSize: 12,
                           fontWeight: 800,
-                          color: "var(--ls-royal)",
+                          color: getSubjectAccentTheme(subj.id).ink,
                           flexShrink: 0,
                         }}
                       >
@@ -214,20 +219,25 @@ export default function Subjects() {
                       {subj.syllabusTag})
                     </p>
 
-                    {/* Thin Hairline Mastery Bar */}
+                    {/* Thin Editorial Mastery Rule */}
                     <div
+                      className="ls-mastery-rule"
                       style={{
                         height: 3,
-                        backgroundColor: "rgba(7, 80, 170, 0.14)",
+                        backgroundColor: "rgba(22, 75, 131, 0.14)",
                         overflow: "hidden",
                         marginBottom: 12,
                       }}
                     >
                       <div
+                        className="ls-mastery-rule-fill"
                         style={{
                           width: `${Math.max(pct, 4)}%`,
                           height: "100%",
-                          backgroundColor: "var(--ls-royal)",
+                          backgroundColor:
+                            pct > 0
+                              ? getSubjectAccentTheme(subj.id).stoneCompleted
+                              : "var(--ls-royal)",
                         }}
                       />
                     </div>
